@@ -39,6 +39,30 @@
     {
       "name": "Skyscanner",
       "logo": "images/logos/skyscanner.svg"
+    },
+    {
+      "name": "Jose Cuervo",
+      "logo": "images/logos/jose-cuervo.svg"
+    },
+    {
+      "name": "The Music Republic",
+      "logo": "images/logos/the-music-republic.svg"
+    },
+    {
+      "name": "Medusa",
+      "logo": "images/logos/medusa.svg"
+    },
+    {
+      "name": "Wander Expeditions",
+      "logo": "images/logos/wander-expeditions.svg"
+    },
+    {
+      "name": "Dowylo",
+      "logo": "images/logos/dowylo.svg"
+    },
+    {
+      "name": "Amix",
+      "logo": "images/logos/amix.svg"
     }
   ],
   "capabilities": [

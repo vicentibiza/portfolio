@@ -104,5 +104,30 @@
       "name": "Vicent Ibiza"
     }
   ],
-  "disclaimer": "Concept campaign created as part of a recruitment exercise. Any recognisable public-figure likenesses are used only as fictional creative references and imply no endorsement, participation or affiliation."
+  "disclaimer": "Concept campaign created as part of a recruitment exercise. Any recognisable public-figure likenesses are used only as fictional creative references and imply no endorsement, participation or affiliation.",
+  "process": [
+    {
+      "caption": "Real location → AI environment sheet → final frame. The cooking studio keeps its stained glass, workstation layout and dark stone surfaces.",
+      "images": [
+        "images/luxury-wellness-resort/process-kitchen-real.webp",
+        "images/luxury-wellness-resort/process-kitchen-sheet.webp",
+        "images/luxury-wellness-resort/frame-04.webp"
+      ]
+    },
+    {
+      "caption": "Character and environment sheets keep faces, outfits and spaces consistent from shot to shot.",
+      "images": [
+        "images/luxury-wellness-resort/process-chef-sheet.webp",
+        "images/luxury-wellness-resort/process-suite-sheet.webp",
+        "images/luxury-wellness-resort/frame-07.webp"
+      ]
+    },
+    {
+      "caption": "Environments are built once and reused across scenes: the dining room set, then the frame shot inside it.",
+      "images": [
+        "images/luxury-wellness-resort/process-dining-environment.webp",
+        "images/luxury-wellness-resort/frame-10.webp"
+      ]
+    }
+  ]
 }

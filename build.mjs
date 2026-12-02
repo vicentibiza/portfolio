@@ -168,7 +168,7 @@ function home() {
   </div>
   ${heroMedia}
 </section>
-${site.brands?.length ? `<section class="brands" aria-label="Brands and collaborations"><p>Brands & collaborations</p><ul>${site.brands.map((b) => (typeof b === "string" ? { name: b } : b)).map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" loading="lazy">` : esc(b.name)}</li>`).join("")}</ul></section>` : ""}
+${site.brands?.length ? `<section class="brands" aria-label="Brands and collaborations"><p>Brands & collaborations</p><ul>${site.brands.map((b) => (typeof b === "string" ? { name: b } : b)).map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : b.invert ? ' class="inv"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" loading="lazy">` : esc(b.name)}</li>`).join("")}</ul></section>` : ""}
 <section class="band" aria-labelledby="work-h">
   <div class="wrap">
     <div class="head-row"><h2 id="work-h">Selected work</h2><a class="arrow" href="${L("work/")}">All work</a></div>
@@ -235,8 +235,11 @@ function projectPage(p, i) {
   const sections = (p.sections || [])
     .map((s) => `<div class="story-row"><h2>${esc(s.heading)}</h2><div>${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>`)
     .join("");
-  const process = p.process?.images?.length
-    ? `<figure class="process"><div class="n${p.process.images.length}">${p.process.images.map((src) => `<img src="${esc(asset(src, L))}" alt="" loading="lazy" data-lb>`).join("")}</div>${p.process.caption ? `<figcaption>${esc(p.process.caption)}</figcaption>` : ""}</figure>`
+  const procRows = Array.isArray(p.process) ? p.process : p.process?.images?.length ? [p.process] : [];
+  const process = procRows.length
+    ? `<h2 class="gal-h">From reference to frame</h2>${procRows
+        .map((r) => `<figure class="process"><div class="n${r.images.length}">${r.images.map((src) => `<img src="${esc(asset(src, L))}" alt="" loading="lazy" data-lb>`).join("")}</div>${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ""}</figure>`)
+        .join("")}`
     : "";
   const gallery = p.gallery?.length
     ? `<h2 class="gal-h">Selected frames</h2><div class="gallery">${p.gallery
