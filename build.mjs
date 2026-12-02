@@ -240,9 +240,9 @@ function home() {
   const sr = site.showreel || {};
   const heroMedia = sr.src
     ? `<div class="reel">${videoEmbed(sr, { autoplay: true, L })}</div>`
-    : `<div class="frames" aria-hidden="true">${featured
+    : `<div class="frames">${featured
         .slice(0, 3)
-        .map((p) => `<figure><img src="${esc(asset(p.cover, L))}" alt=""><figcaption>${esc(p.title)}</figcaption></figure>`)
+        .map((p) => `<a class="frame" href="${L(`work/${p.slug}/`)}"><img src="${esc(asset(p.cover, L))}" alt="${esc(p.title)}"><span>${esc(p.title)}</span></a>`)
         .join("")}</div>`;
   const caps = (site.capabilities || [])
     .map((c) => {

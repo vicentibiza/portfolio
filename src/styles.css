@@ -66,12 +66,12 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .hero .lead { color: var(--sand); max-width: 46ch; }
 .reel .vid, .reel .embed { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; }
 .frames { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
-.frames figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; background: #222; }
-.frames figure:first-child { grid-column: 1 / -1; }
-.frames img { width: 100%; aspect-ratio: 2.39/1; object-fit: cover; animation: drift 18s ease-in-out infinite alternate; }
-.frames figure:not(:first-child) img { aspect-ratio: 16/10; }
-.frames figcaption { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: var(--paper); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
-@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateX(-1.5%); } }
+.frames .frame { display: block; position: relative; overflow: hidden; border-radius: 3px; background: #222; text-decoration: none; }
+.frames .frame:first-child { grid-column: 1 / -1; }
+.frames img { width: 100%; aspect-ratio: 2.39/1; object-fit: cover; transition: opacity .3s; }
+.frames .frame:hover img { opacity: .82; }
+.frames .frame:not(:first-child) img { aspect-ratio: 16/10; }
+.frames .frame span { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: var(--paper); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 
 
 /* Tarjetas de trabajo */
@@ -254,9 +254,9 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .masonry figcaption, .grid-gal figcaption { font-size: 14px; color: var(--stone); margin-top: 8px; }
 
 /* Posts de redes */
-.social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 12px; }
+.social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 12px; }
 .social-grid figure { margin: 0; }
-.social-grid iframe { width: 100%; aspect-ratio: 9 / 16; min-height: 540px; border: 0; border-radius: 6px; background: #fff; }
+.social-grid iframe { width: 100%; aspect-ratio: 1 / 2; min-height: 560px; border: 0; border-radius: 6px; background: #fff; }
 
 /* About */
 .about-rows { display: grid; gap: 0; }

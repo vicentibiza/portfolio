@@ -97,13 +97,20 @@
     {
       "group": "Generative AI",
       "items": [
-        "Claude & Claude Code",
-        "ChatGPT (OpenAI)",
-        "Higgsfield",
+        "Higgsfield (Kling, Veo, Seedance)",
         "Nano Banana Pro",
-        "Seedance",
+        "Google Flow & AI Studio",
         "Magnific",
-        "ElevenLabs"
+        "ElevenLabs",
+        "ChatGPT",
+        "Midjourney"
+      ]
+    },
+    {
+      "group": "AI systems & automation",
+      "items": [
+        "Claude",
+        "Claude Code"
       ]
     },
     {
@@ -116,10 +123,20 @@
       ]
     },
     {
-      "group": "Workflow",
+      "group": "Social media",
+      "items": [
+        "Metricool",
+        "Buffer"
+      ]
+    },
+    {
+      "group": "Collaboration",
       "items": [
         "Notion",
+        "Slack",
         "Google Workspace",
+        "Zoom",
+        "Loom",
         "Apple ecosystem"
       ]
     }
