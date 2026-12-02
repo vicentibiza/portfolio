@@ -22,6 +22,8 @@ const projects = fs
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const year = new Date().getFullYear();
+// Versión de los estilos/scripts: cambia en cada publicación para que el navegador no use una copia antigua
+const V = Date.now().toString(36);
 // Tamaño de imagen leído de la cabecera del archivo (WebP, PNG, JPEG) para equilibrar las galerías
 const dimCache = new Map();
 function imageRatio(rel) {
@@ -179,7 +181,7 @@ ${site.url ? `<meta property="og:url" content="${esc(site.url.replace(/\/$/, "")
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${L("assets/styles.css")}">
+<link rel="stylesheet" href="${L("assets/styles.css")}?v=${V}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -198,7 +200,7 @@ ${contactBand(L)}
 </footer>
 <button class="to-top" aria-label="Back to top" hidden>↑</button>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><button class="lb-prev" aria-label="Previous">‹</button><img alt=""><button class="lb-next" aria-label="Next">›</button></div>
-<script src="${L("assets/main.js")}" defer></script>
+<script src="${L("assets/main.js")}?v=${V}" defer></script>
 </body>
 </html>`;
 }
