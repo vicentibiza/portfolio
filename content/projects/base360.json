@@ -9,7 +9,7 @@
   "role": "Video Editor · Motion & AI Production",
   "format": "Landing page film & social cuts",
   "year": "2026",
-  "label": "Recruitment test",
+  "label": "Spec ad",
   "tags": [
     "film",
     "genai",
@@ -28,18 +28,18 @@
   "clipsIntro": "Rebuilt for vertical, not cropped: each chapter recomposed at 1080×1920, with animated captions on the beat of the voice for sound-off scrolling.",
   "clips": [
     {
-      "src": "media/base360-clip-opening.mp4",
-      "poster": "media/base360-clip-opening-poster.jpg",
+      "type": "vimeo",
+      "src": "https://vimeo.com/1250314136",
       "caption": "Opening"
     },
     {
-      "src": "media/base360-clip-guests.mp4",
-      "poster": "media/base360-clip-guests-poster.jpg",
+      "type": "vimeo",
+      "src": "https://vimeo.com/1250314191",
       "caption": "01 · Guests"
     },
     {
-      "src": "media/base360-clip-claude.mp4",
-      "poster": "media/base360-clip-claude-poster.jpg",
+      "type": "vimeo",
+      "src": "https://vimeo.com/1250314208",
       "caption": "06 · Claude"
     }
   ],

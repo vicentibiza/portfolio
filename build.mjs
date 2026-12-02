@@ -355,7 +355,7 @@ function projectPage(p, i) {
     : "";
   const clips = p.clips?.length
     ? `<h2 class="gal-h">${esc(p.clipsTitle || "Social cuts")}</h2>${p.clipsIntro ? `<p class="note">${esc(p.clipsIntro)}</p>` : ""}<div class="clips">${p.clips
-        .map((c) => `<figure><video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`)
+        .map((c) => `<figure>${c.type === "vimeo" ? `<div class="vclip"><iframe src="https://player.vimeo.com/video/${esc((c.src.match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1] || c.src)}?dnt=1" title="${esc(c.caption || "Video")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : `<video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>`}${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`)
         .join("")}</div>`
     : "";
   const credits = p.credits?.length
