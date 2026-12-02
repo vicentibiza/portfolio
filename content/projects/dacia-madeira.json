@@ -1,0 +1,108 @@
+{
+  "slug": "dacia-madeira",
+  "order": 3,
+  "featured": true,
+  "title": "The Island Unfolds",
+  "subtitle": "An independent automotive spec film in Madeira, where a road trip becomes a story about exploration, friendship and adventure.",
+  "brand": "Dacia",
+  "sector": "Automotive & travel",
+  "role": "Producer & Assistant Director",
+  "format": "Spec ad · 59 s",
+  "year": "",
+  "label": "Spec film",
+  "tags": [
+    "film"
+  ],
+  "metric": "Published by the rental partner",
+  "cover": "images/dacia-madeira/cover.webp",
+  "videos": [
+    {
+      "type": "mp4",
+      "src": "media/dacia-madeira.mp4",
+      "poster": "media/dacia-madeira-poster.jpg",
+      "caption": ""
+    }
+  ],
+  "results": [],
+  "resultsNote": "",
+  "sections": [
+    {
+      "heading": "Challenge",
+      "body": [
+        "A self-initiated portfolio film by a small group of creatives. The main challenge: make something cinematic across Madeira while keeping travel costs under control.",
+        "We offered local rental companies a content-for-service deal and closed a barter partnership: audiovisual content in exchange for the car. The partner published the film on its channels and Dacia Portugal engaged with it."
+      ]
+    },
+    {
+      "heading": "Concept",
+      "body": [
+        "A group of friends explores the island, from coastal roads to mountain landscapes. The car is part of the journey that connects people, places and experiences, not just the subject of the shot."
+      ]
+    },
+    {
+      "heading": "My role",
+      "body": [
+        "The concept came from director Gustavo. I helped develop the story and adapt it to Madeira's locations and production needs.",
+        "Pre-production: location research, travel itineraries, crew responsibilities, shot lists, scene requirements and logistics. On set: working alongside the director, following the production documents, tracking planned shots and supporting decisions on location. Post: creative review of the edit, colour and sound, feedback and sourcing extra resources.",
+        "The constant was balancing creative ambition with practical execution for a small team across many locations."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "images/dacia-madeira/frame-01.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-02.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-03.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-04.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-05.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-06.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-07.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-08.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-09.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/frame-10.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/dacia-madeira/behind-the-scenes.webp",
+      "caption": "Behind the scenes"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Director",
+      "name": "Gustavo"
+    },
+    {
+      "role": "Producer & Assistant Director",
+      "name": "Vicent Ibiza"
+    }
+  ],
+  "disclaimer": "Independent spec film made through a barter collaboration with a local rental company. Not commissioned by Dacia."
+}

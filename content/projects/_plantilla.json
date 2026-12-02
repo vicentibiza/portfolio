@@ -1,0 +1,36 @@
+{
+  "slug": "nombre-del-proyecto",
+  "order": 5,
+  "featured": false,
+  "draft": true,
+  "title": "Título del caso",
+  "subtitle": "Una frase que resuma el proyecto.",
+  "brand": "Marca o cliente",
+  "sector": "Sector",
+  "role": "Tu rol",
+  "format": "Formato (Brand film, Social, Spec ad...)",
+  "year": "2026",
+  "label": "Etiqueta corta opcional (Spec ad, In-house...)",
+  "tags": ["film"],
+  "metric": "Dato de impacto para la tarjeta (opcional)",
+  "cover": "images/nombre-del-proyecto/portada.jpg",
+  "videos": [
+    { "type": "vimeo", "src": "https://vimeo.com/123456789", "caption": "" }
+  ],
+  "results": [
+    { "value": "1M+", "label": "views" }
+  ],
+  "resultsNote": "",
+  "sections": [
+    { "heading": "Challenge", "body": ["Párrafo 1", "Párrafo 2"] },
+    { "heading": "Approach", "body": ["Párrafo"] },
+    { "heading": "Result", "body": ["Párrafo"] }
+  ],
+  "gallery": [
+    { "src": "images/nombre-del-proyecto/01.jpg", "caption": "" }
+  ],
+  "credits": [
+    { "role": "Director", "name": "Nombre" }
+  ],
+  "disclaimer": ""
+}

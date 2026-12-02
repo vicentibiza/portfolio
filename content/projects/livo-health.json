@@ -1,0 +1,117 @@
+{
+  "slug": "livo-health",
+  "order": 2,
+  "featured": true,
+  "title": "The People Behind Care",
+  "subtitle": "Social-first storytelling, brand campaigns and multidisciplinary creative production for a growing health-tech company.",
+  "brand": "Livo",
+  "sector": "Healthcare tech",
+  "role": "Content Creator & Video Producer",
+  "format": "Social content & campaigns",
+  "year": "",
+  "label": "In-house",
+  "tags": [
+    "social",
+    "film",
+    "photo"
+  ],
+  "metric": "10M+ social views",
+  "cover": "images/livo-health/cover.webp",
+  "videos": [],
+  "results": [
+    {
+      "value": "10M+",
+      "label": "social views"
+    },
+    {
+      "value": "378K+",
+      "label": "interactions"
+    },
+    {
+      "value": "13K",
+      "label": "combined followers"
+    },
+    {
+      "value": "343",
+      "label": "publications"
+    }
+  ],
+  "resultsNote": "Instagram and TikTok over one year, driven mainly by organic content. Several posts approached or passed one million views.",
+  "sections": [
+    {
+      "heading": "Challenge",
+      "body": [
+        "Livo connects healthcare professionals with jobs and healthcare organisations. It needed a recognisable, engaging presence among healthcare workers that went beyond job listings and product messaging, while covering the everyday marketing needs of a fast-growing company."
+      ]
+    },
+    {
+      "heading": "Approach",
+      "body": [
+        "I built an iterative content workflow grounded in audience research, creative experimentation and performance analysis: editorial calendars, planning, production, publishing and community management.",
+        "Formats were tested continuously and the creative approach refined with the data. I worked across departments and brought in external creative specialists when the team needed extra capacity or specific skills, balancing hands-on execution with resource management."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "images/livo-health/run-club.webp",
+      "caption": "Livo Run Club"
+    },
+    {
+      "src": "images/livo-health/cover.webp",
+      "caption": "Co-founder of Livo, live on national television"
+    },
+    {
+      "src": "images/livo-health/run-club-poster.webp",
+      "caption": "Run Club campaign key visual"
+    },
+    {
+      "src": "images/livo-health/tardeo.webp",
+      "caption": "Tardeo Livo"
+    },
+    {
+      "src": "images/livo-health/event-stand.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/livo-health/stationery.webp",
+      "caption": "Stationery"
+    },
+    {
+      "src": "images/livo-health/merch.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/livo-health/screening.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/livo-health/campaign-1.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/livo-health/campaign-2.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/livo-health/app.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/livo-health/behind-the-scenes.webp",
+      "caption": ""
+    }
+  ],
+  "credits": [],
+  "disclaimer": "Some productions involved external creative specialists coordinated by me; credit for their work belongs to them.",
+  "charts": [
+    {
+      "src": "images/livo-health/chart-views.png",
+      "caption": "Cumulative content views, Instagram and TikTok (approximate)"
+    },
+    {
+      "src": "images/livo-health/chart-followers.png",
+      "caption": "Audience growth, Instagram and TikTok (approximate)"
+    }
+  ]
+}

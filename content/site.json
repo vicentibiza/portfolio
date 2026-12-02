@@ -1,0 +1,72 @@
+{
+  "name": "Vicent Ibiza",
+  "role": "Creative Producer & Brand Content Director",
+  "tagline": "Film, Photography & Generative AI.",
+  "intro": "I develop and produce branded visual work from concept to final delivery, combining hands-on production with generative AI.",
+  "location": "Valencia, Spain · Open to Switzerland & remote",
+  "url": "",
+  "email": "hello.vicentibiza@gmail.com",
+  "instagram": "https://instagram.com/vicibi_",
+  "linkedin": "https://linkedin.com/in/vicibi",
+  "cv": "",
+  "languages": [
+    "Spanish (native)",
+    "Valencian (native)",
+    "English (C1)",
+    "French (learning)"
+  ],
+  "showreel": {
+    "type": "",
+    "src": "",
+    "poster": ""
+  },
+  "portrait": "images/portrait.webp",
+  "ogImage": "images/luxury-wellness-resort/cover.webp",
+  "brands": [
+    {
+      "name": "Dacia",
+      "logo": "images/logos/dacia.svg"
+    },
+    {
+      "name": "Xiaomi",
+      "logo": "images/logos/xiaomi.svg",
+      "mono": false
+    },
+    {
+      "name": "Livo",
+      "logo": "images/logos/livo.svg"
+    },
+    {
+      "name": "Skyscanner",
+      "logo": "images/logos/skyscanner.svg"
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Creative direction",
+      "text": "Concepts, visual language and narrative for brand films and campaigns, from first idea to final cut.",
+      "proof": "seiko-prospex"
+    },
+    {
+      "title": "Audiovisual production",
+      "text": "Planning, logistics, crews and on-set coordination for films and branded content, including editing and post.",
+      "proof": "dacia-madeira"
+    },
+    {
+      "title": "Generative AI production",
+      "text": "AI filmmaking with real-production discipline: consistent worlds, characters and continuity across every shot.",
+      "proof": "luxury-wellness-resort"
+    },
+    {
+      "title": "Brand content & social",
+      "text": "Social-first storytelling, editorial calendars, photography and AI-assisted content systems for recurring brand output.",
+      "proof": "livo-health"
+    }
+  ],
+  "about": [
+    "I'm a multidisciplinary creative producer from Valencia with more than four years of experience in branded content, film, photography and live productions.",
+    "I've worked across automotive, healthcare, hospitality, music and live events, taking projects from concept to delivery: brand content, audiovisual productions and campaigns.",
+    "Today I bring that production experience and creative discipline to generative AI, using new tools to expand what a small team can make while keeping storytelling, craft and brand identity at the centre.",
+    "I'm also building modular, AI-assisted workflows for recurring brand content that connect ideation, scripting, production, human review and publishing."
+  ]
+}

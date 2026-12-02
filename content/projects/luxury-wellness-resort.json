@@ -1,0 +1,108 @@
+{
+  "slug": "luxury-wellness-resort",
+  "order": 1,
+  "featured": true,
+  "title": "The Art of Renewal",
+  "subtitle": "A recruitment challenge for a luxury wellness resort, turned into a complete GenAI campaign system in a ~48-hour production sprint.",
+  "brand": "Luxury wellness resort",
+  "sector": "Wellness & hospitality",
+  "role": "Creative Direction · AI Filmmaking · Editing",
+  "format": "Brand film & social campaign",
+  "year": "",
+  "label": "Concept · ~48 h",
+  "tags": [
+    "genai",
+    "film"
+  ],
+  "metric": "Campaign + brand film in ~48 h",
+  "cover": "images/luxury-wellness-resort/cover.webp",
+  "videos": [
+    {
+      "type": "mp4",
+      "src": "media/art-of-renewal-film.mp4",
+      "poster": "media/art-of-renewal-film-poster.jpg",
+      "caption": "Extended narrative film"
+    },
+    {
+      "type": "mp4",
+      "src": "media/art-of-renewal-vertical.mp4",
+      "poster": "media/art-of-renewal-vertical-poster.jpg",
+      "caption": "Vertical social campaign"
+    }
+  ],
+  "results": [],
+  "resultsNote": "",
+  "sections": [
+    {
+      "heading": "Challenge",
+      "body": [
+        "The brief asked for a short vertical social ad for a new programme focused on emotional wellbeing and mood. AI wasn't part of the brief; I chose it as the production solution.",
+        "In about 48 hours I delivered the requested campaign plus a wider visual system: an extended narrative film and full character and environment development."
+      ]
+    },
+    {
+      "heading": "Concept",
+      "body": [
+        "The programme is framed as a transformation rather than a treatment, told through an aspirational, wellness-conscious couple close to the resort's audience.",
+        "The long film travels from everyday emotional friction to the retreat and a simple payoff. The short cut drops most of the setup and focuses on arrival, treatment, atmosphere and emotional change."
+      ]
+    },
+    {
+      "heading": "Process",
+      "body": [
+        "The visual language is quiet luxury: slow rhythm, natural light, refined materials, generous compositions. Experiential rather than overtly promotional.",
+        "I treated it as world-building rather than generating isolated shots. I studied the resort's architecture, interiors, materials and light, then built consistent AI environments that could be seen from several angles and reused across scenes. Some spaces reconstruct real places; others are new locations designed in the same language.",
+        "Character continuity relied on anchor portraits, outfit-specific reference sheets and scene-by-scene application instead of regenerating each shot from scratch."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "images/luxury-wellness-resort/frame-01.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-02.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-03.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-04.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-05.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-06.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-07.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-08.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-09.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/luxury-wellness-resort/frame-10.webp",
+      "caption": ""
+    }
+  ],
+  "credits": [
+    {
+      "role": "Creative direction, AI filmmaking, editing",
+      "name": "Vicent Ibiza"
+    }
+  ],
+  "disclaimer": "Concept campaign created as part of a recruitment exercise. Any recognisable public-figure likenesses are used only as fictional creative references and imply no endorsement, participation or affiliation."
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "seiko-prospex",
+  "order": 4,
+  "featured": true,
+  "title": "Beneath The Surface",
+  "subtitle": "An independent AI-generated spec film about time, human purpose and ocean conservation.",
+  "brand": "Seiko Prospex",
+  "sector": "Watches & luxury goods",
+  "role": "Creative Direction · AI Filmmaking · Editing",
+  "format": "Spec ad · Generative AI",
+  "year": "",
+  "label": "Unofficial spec ad",
+  "tags": [
+    "genai",
+    "film"
+  ],
+  "metric": "Concept to final cut, solo",
+  "cover": "images/seiko-prospex/cover.webp",
+  "videos": [
+    {
+      "type": "mp4",
+      "src": "media/seiko-prospex.mp4",
+      "poster": "media/seiko-prospex-poster.jpg",
+      "caption": ""
+    }
+  ],
+  "results": [],
+  "resultsNote": "",
+  "sections": [
+    {
+      "heading": "Challenge",
+      "body": [
+        "Make a dive watch essential to the story instead of relying on conventional product close-ups. A self-initiated brief built around exploration, precision and environmental responsibility."
+      ]
+    },
+    {
+      "heading": "Concept",
+      "body": [
+        "A diver reaches a remote coastline, checks his watch and enters the ocean. Underwater he explores a coral reef and performs a symbolic act of care before returning to the surface. The watch is the visual thread: time matters most when it's given a purpose."
+      ]
+    },
+    {
+      "heading": "Process",
+      "body": [
+        "Raw volcanic textures against luminous blues and organic underwater detail. Naturalistic light, restrained camera movement and deliberate pacing, with product moments built into the character's actions. The film moves from anticipation to a quieter, contemplative ending.",
+        "I developed the concept, references and shot-by-shot sequence before editing. Tools: Nano Banana Pro for reference development, Higgsfield and Seedance for video generation, then traditional post. The hardest part was continuity across the diver, the watch, the coastline and the underwater world."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "images/seiko-prospex/coast.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/seiko-prospex/diver.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/seiko-prospex/watch.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/seiko-prospex/entering.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/seiko-prospex/underwater.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/seiko-prospex/conservation.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/seiko-prospex/surface.webp",
+      "caption": ""
+    }
+  ],
+  "credits": [
+    {
+      "role": "Creative direction, AI filmmaking, editing",
+      "name": "Vicent Ibiza"
+    }
+  ],
+  "disclaimer": "Independent speculative project. Not commissioned, endorsed by or affiliated with Seiko. The underwater conservation sequence is fictional and does not represent a verified marine restoration procedure.",
+  "process": {
+    "caption": "Reference sheets (top) for the diver, the watch and the reef, built before generation to hold continuity across every shot (bottom).",
+    "images": [
+      "images/seiko-prospex/process-model-reference.webp",
+      "images/seiko-prospex/process-product-reference.webp",
+      "images/seiko-prospex/process-coralreef-reference.webp",
+      "images/seiko-prospex/process-model-result.webp",
+      "images/seiko-prospex/process-product-result.webp",
+      "images/seiko-prospex/process-coralreef-result.webp"
+    ]
+  }
+}

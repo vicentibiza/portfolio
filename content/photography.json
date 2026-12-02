@@ -1,0 +1,42 @@
+{
+  "intro": "Photography rooted in real moments, from the road to live music and nightlife.",
+  "galleries": [
+    {
+      "slug": "travel",
+      "title": "Travel",
+      "images": [
+        "travel-01.webp",
+        "travel-02.webp",
+        "travel-03.webp",
+        "travel-04.webp",
+        "travel-05.webp",
+        "travel-06.webp",
+        "travel-07.webp",
+        "travel-08.webp",
+        "travel-09.webp",
+        "travel-10.webp",
+        "travel-11.webp",
+        "travel-12.webp",
+        "travel-13.webp",
+        "travel-14.webp",
+        "travel-15.webp"
+      ]
+    },
+    {
+      "slug": "live-music",
+      "title": "Live music",
+      "images": [
+        "live-music-01.webp",
+        "live-music-02.webp",
+        "live-music-03.webp",
+        "live-music-04.webp",
+        "live-music-05.webp",
+        "live-music-06.webp",
+        "live-music-07.webp",
+        "live-music-08.webp"
+      ]
+    }
+  ],
+  "imageBase": "images/photography/",
+  "imageSuffix": ""
+}
