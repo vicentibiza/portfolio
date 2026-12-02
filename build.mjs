@@ -350,7 +350,7 @@ function projectPage(p, i) {
   const social = p.social?.length
     ? `<h2 class="gal-h">${esc(p.socialTitle || "On social")}</h2>${p.socialIntro ? `<p class="note">${esc(p.socialIntro)}</p>` : ""}<div class="h-scroll"><button class="hs-btn hs-prev" aria-label="Previous posts">‹</button><div class="social-scroller">${p.social
         .map((s) => (typeof s === "string" ? { url: s } : s))
-        .map((s) => { const e = igEmbed(s.url); return e ? `<div class="ig-card"><div class="ig-clip${s.likes === false ? " no-likes" : ""}"><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div></div>` : ""; })
+        .map((s) => { const e = igEmbed(s.url); return e ? `<div class="ig-card"><div class="ig-clip${s.likes === false ? " no-likes" : ""}"><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a class="ig-open" href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a></div>` : ""; })
         .join("")}</div><button class="hs-btn hs-next" aria-label="Next posts">›</button></div>`
     : "";
   const credits = p.credits?.length

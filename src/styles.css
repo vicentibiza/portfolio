@@ -258,8 +258,10 @@ p { margin: 0 0 1em; max-width: 68ch; }
    Se recorta justo debajo de los "Me gusta" para ocultar la caja de comentarios. */
 .h-scroll { position: relative; margin-top: 8px; }
 .social-scroller { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 14px; scrollbar-width: thin; }
-.ig-card { flex: none; width: 280px; height: 513px; background: #fff; border-radius: 8px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 1px 0 rgba(20,20,20,.08); }
-.ig-clip { height: 513px; overflow: hidden; }
+.ig-card { flex: none; width: 280px; height: 557px; display: flex; flex-direction: column; background: #fff; border-radius: 8px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 1px 0 rgba(20,20,20,.08); }
+.ig-clip { height: 513px; overflow: hidden; flex: none; }
+.ig-open { margin-top: auto; display: block; padding: 12px 14px; border-top: 1px solid #eee; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink); }
+.ig-open:hover { color: var(--red); }
 .ig-clip.no-likes { height: 489px; }
 .ig-clip iframe { display: block; width: 280px; height: 720px; border: 0; }
 .hs-btn { position: absolute; top: 230px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); font: 400 26px/1 var(--font); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); }

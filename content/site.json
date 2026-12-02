@@ -117,15 +117,26 @@
       "items": [
         "Adobe Premiere Pro",
         "DaVinci Resolve",
+        "CapCut",
         "Adobe Photoshop",
         "Adobe Lightroom"
       ]
     },
     {
-      "group": "Social media",
+      "group": "Design",
       "items": [
+        "Canva",
+        "Figma"
+      ]
+    },
+    {
+      "group": "Social media & analytics",
+      "items": [
+        "Meta Business Suite",
+        "TikTok Studio",
         "Metricool",
-        "Buffer"
+        "Buffer",
+        "Google Analytics"
       ]
     },
     {
@@ -134,6 +145,8 @@
         "Notion",
         "Slack",
         "Google Workspace",
+        "Asana",
+        "Trello",
         "Zoom",
         "Loom"
       ]
