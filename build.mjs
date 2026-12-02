@@ -353,6 +353,11 @@ function projectPage(p, i) {
         .map((s) => { const e = igEmbed(s.url); return e ? `<div class="ig-card"><div class="ig-clip${s.likes === false ? " no-likes" : ""}"><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a class="ig-open" href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a></div>` : ""; })
         .join("")}</div><button class="hs-btn hs-next" aria-label="Next posts">›</button></div>`
     : "";
+  const clips = p.clips?.length
+    ? `<h2 class="gal-h">${esc(p.clipsTitle || "Social cuts")}</h2>${p.clipsIntro ? `<p class="note">${esc(p.clipsIntro)}</p>` : ""}<div class="clips">${p.clips
+        .map((c) => `<figure><video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`)
+        .join("")}</div>`
+    : "";
   const credits = p.credits?.length
     ? `<dl class="credits">${p.credits.map((c) => `<div><dt>${esc(c.role)}</dt><dd>${esc(c.name)}</dd></div>`).join("")}</dl>`
     : "";
@@ -373,6 +378,7 @@ ${videos ? `<section class="band ink tight"><div class="wrap videos${p.videos.le
   ${charts}
   ${social}
   <div class="story">${sections}</div>
+  ${clips}
   ${process}
   ${gallery}
   ${credits}

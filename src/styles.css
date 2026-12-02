@@ -307,3 +307,12 @@ p { margin: 0 0 1em; max-width: 68ch; }
   .marquee-track ul[aria-hidden] { display: none; }
   .marquee-track ul { flex-wrap: wrap; padding: 0 var(--pad); }
 }
+
+/* Clips verticales */
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 900px; margin-top: 8px; }
+.clips figure { margin: 0; }
+.clips video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 8px; display: block; }
+.clips figcaption { font-size: 14px; color: var(--stone); margin-top: 8px; }
+.process > div.n1 { grid-template-columns: 1fr; }
+.process > div.n1 img { aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 720px) { .clips { grid-template-columns: repeat(3, minmax(160px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; } .clips figure { scroll-snap-align: start; } }

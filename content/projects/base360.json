@@ -1,0 +1,165 @@
+{
+  "slug": "base360",
+  "order": 2,
+  "featured": true,
+  "title": "Already Done",
+  "subtitle": "A 2:40 landing page film and three social cuts for Base360, an AI platform for short-term rental operators, made in 48 hours from raw footage to delivery.",
+  "brand": "Base360",
+  "sector": "Proptech · short-term rentals",
+  "role": "Video Editor · Motion & AI Production",
+  "format": "Landing page film & social cuts",
+  "year": "2026",
+  "label": "Recruitment test",
+  "tags": [
+    "film",
+    "genai",
+    "social"
+  ],
+  "metric": "2:40 film + 3 social cuts in 48 hours",
+  "cover": "images/base360/cover.webp",
+  "videos": [
+    {
+      "type": "vimeo",
+      "src": "https://vimeo.com/1250310642",
+      "caption": ""
+    }
+  ],
+  "clipsTitle": "Social cuts (9:16)",
+  "clipsIntro": "Rebuilt for vertical, not cropped: each chapter recomposed at 1080×1920, with animated captions on the beat of the voice for sound-off scrolling.",
+  "clips": [
+    {
+      "src": "media/base360-clip-opening.mp4",
+      "poster": "media/base360-clip-opening-poster.jpg",
+      "caption": "Opening"
+    },
+    {
+      "src": "media/base360-clip-guests.mp4",
+      "poster": "media/base360-clip-guests-poster.jpg",
+      "caption": "01 · Guests"
+    },
+    {
+      "src": "media/base360-clip-claude.mp4",
+      "poster": "media/base360-clip-claude-poster.jpg",
+      "caption": "06 · Claude"
+    }
+  ],
+  "results": [
+    {
+      "value": "2:40",
+      "label": "landing page film"
+    },
+    {
+      "value": "3",
+      "label": "vertical social cuts"
+    },
+    {
+      "value": "48 h",
+      "label": "raw footage to delivery"
+    },
+    {
+      "value": "3,998",
+      "label": "frames reviewed"
+    }
+  ],
+  "resultsNote": "",
+  "sections": [
+    {
+      "heading": "Challenge",
+      "body": [
+        "A selection test for a Video Content Editor role: turn the founder's voice-over and raw 4K footage into a landing page film for base360.ai. The motion design brief link was broken, so the live website became the brief: its product, its components and its brand.",
+        "Before starting, I broke down 13 reference product films every half second (pacing, camera moves, how UI is revealed), keeping the technique and never the look, and mirrored 40 pages of the site to work with the real components."
+      ]
+    },
+    {
+      "heading": "Concept",
+      "body": [
+        "\"Already done.\" Every chapter opens on a real moment in an operator's day (a guest messaging at 2 am, an extension, a clean, the end of the quarter) and by the time we see it, Base360 has already handled it. One guest from the site's own demo threads the whole film.",
+        "The founder opens and closes; in between, the software is the hero. Hard cuts only between his world and the product; inside the product, one continuous virtual camera."
+      ]
+    },
+    {
+      "heading": "Process",
+      "body": [
+        "Voice first: every take transcribed word by word, a paper edit with the best take per line, then a radio edit with room to read each screen.",
+        "Every screen is the live UI, recorded as high-resolution plates and choreographed to the voice. The motion graphics were coded with Claude under my direction: a web page per chapter, rendered frame by frame in Chrome at 25 fps with real motion blur, exported as separate ProRes 4444 layers into DaVinci Resolve.",
+        "I graded the founder's S-Log3 footage and balanced the voice and final mix by hand (−14 LUFS), with 200+ sound effects cut to the picture. A frame-by-frame review of all 3,998 frames flagged 23 points; the real problems were fixed, re-rendered and re-checked."
+      ]
+    }
+  ],
+  "process": [
+    {
+      "caption": "Real product, never mock-ups: the live component on base360.ai → recorded as a 2880 px plate → choreographed to the voice.",
+      "images": [
+        "images/base360/process-live.webp",
+        "images/base360/process-plate.webp",
+        "images/base360/process-final.webp"
+      ]
+    },
+    {
+      "caption": "The motion engine: each chapter is a web page coded with Claude, rendered in Chrome and edited as separate layers in DaVinci Resolve.",
+      "images": [
+        "images/base360/process-engine.webp",
+        "images/base360/process-davinci.webp"
+      ]
+    },
+    {
+      "caption": "Feedback rounds: a live counter for \"billion-dollar\", and the logo turned into a hub that hands off between chapters.",
+      "images": [
+        "images/base360/cover.webp",
+        "images/base360/process-hub.webp"
+      ]
+    },
+    {
+      "caption": "Quality control, before / after: doubled text during a transition, caught in the frame-by-frame review.",
+      "images": [
+        "images/base360/process-qc.webp"
+      ]
+    }
+  ],
+  "galleryTitle": "Chapters",
+  "gallery": [
+    {
+      "src": "images/base360/frame-01.webp",
+      "caption": "Opening"
+    },
+    {
+      "src": "images/base360/frame-02.webp",
+      "caption": "01 · Guests"
+    },
+    {
+      "src": "images/base360/frame-03.webp",
+      "caption": "02 · Bookings"
+    },
+    {
+      "src": "images/base360/frame-04.webp",
+      "caption": "03 · Cleaning"
+    },
+    {
+      "src": "images/base360/frame-05.webp",
+      "caption": "04 · AI agents"
+    },
+    {
+      "src": "images/base360/frame-06.webp",
+      "caption": "05 · Finance"
+    },
+    {
+      "src": "images/base360/frame-07.webp",
+      "caption": "06 · Claude"
+    },
+    {
+      "src": "images/base360/frame-08.webp",
+      "caption": "Closing"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Edit, motion, grade & sound",
+      "name": "Vicent Ibiza"
+    },
+    {
+      "role": "On camera",
+      "name": "Raouf Yousfi, founder of Base360"
+    }
+  ],
+  "disclaimer": "Made as a recruitment test from footage and a voice-over script provided by Base360. Not a commissioned or published Base360 campaign."
+}
