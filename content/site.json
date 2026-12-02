@@ -3,7 +3,7 @@
   "role": "Creative Producer & Brand Content Director",
   "tagline": "Film, Photography & Generative AI.",
   "intro": "I develop and produce branded visual work from concept to final delivery, combining hands-on production with generative AI.",
-  "location": "Valencia, Spain · Open to Switzerland & remote",
+  "location": "Spain · Open to Switzerland & remote",
   "url": "",
   "email": "hello.vicentibiza@gmail.com",
   "instagram": "https://instagram.com/vicibi_",
@@ -11,7 +11,7 @@
   "cv": "",
   "languages": [
     "Spanish (native)",
-    "Valencian (native)",
+    "Catalan (native)",
     "English (C1)",
     "French (learning)"
   ],
@@ -92,5 +92,36 @@
     "I've worked across automotive, healthcare, hospitality, music and live events, taking projects from concept to delivery: brand content, audiovisual productions and campaigns.",
     "Today I bring that production experience and creative discipline to generative AI, using new tools to expand what a small team can make while keeping storytelling, craft and brand identity at the centre.",
     "I'm also building modular, AI-assisted workflows for recurring brand content that connect ideation, scripting, production, human review and publishing."
+  ],
+  "tools": [
+    {
+      "group": "Generative AI",
+      "items": [
+        "Claude & Claude Code",
+        "ChatGPT (OpenAI)",
+        "Higgsfield",
+        "Nano Banana Pro",
+        "Seedance",
+        "Magnific",
+        "ElevenLabs"
+      ]
+    },
+    {
+      "group": "Editing & post-production",
+      "items": [
+        "Adobe Premiere Pro",
+        "DaVinci Resolve",
+        "Adobe Photoshop",
+        "Adobe Lightroom"
+      ]
+    },
+    {
+      "group": "Workflow",
+      "items": [
+        "Notion",
+        "Google Workspace",
+        "Apple ecosystem"
+      ]
+    }
   ]
 }

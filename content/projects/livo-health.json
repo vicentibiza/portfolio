@@ -1,12 +1,12 @@
 {
   "slug": "livo-health",
-  "order": 2,
+  "order": 1,
   "featured": true,
   "title": "The People Behind Care",
-  "subtitle": "Social-first storytelling, brand campaigns and multidisciplinary creative production for a growing health-tech company.",
+  "subtitle": "Social-first storytelling, brand campaigns and multidisciplinary creative production for a growing health-tech startup.",
   "brand": "Livo",
   "sector": "Healthcare tech",
-  "role": "Content Creator & Video Producer",
+  "role": "Content & Video Producer",
   "format": "Social content & campaigns",
   "year": "",
   "label": "In-house",
@@ -71,7 +71,7 @@
     },
     {
       "src": "images/livo-health/event-stand.webp",
-      "caption": ""
+      "caption": "Congress stand"
     },
     {
       "src": "images/livo-health/stationery.webp",
@@ -79,27 +79,23 @@
     },
     {
       "src": "images/livo-health/merch.webp",
-      "caption": ""
+      "caption": "Merchandise"
     },
     {
       "src": "images/livo-health/screening.webp",
-      "caption": ""
+      "caption": "Film screening for healthcare workers"
     },
     {
       "src": "images/livo-health/campaign-1.webp",
-      "caption": ""
+      "caption": "AI-generated imagery for the website"
     },
     {
       "src": "images/livo-health/campaign-2.webp",
-      "caption": ""
-    },
-    {
-      "src": "images/livo-health/app.webp",
-      "caption": ""
+      "caption": "AI-generated imagery for the website"
     },
     {
       "src": "images/livo-health/behind-the-scenes.webp",
-      "caption": ""
+      "caption": "At work in the Livo office"
     }
   ],
   "credits": [],
@@ -113,5 +109,8 @@
       "src": "images/livo-health/chart-followers.png",
       "caption": "Audience growth, Instagram and TikTok (approximate)"
     }
-  ]
+  ],
+  "galleryTitle": "Highlights",
+  "social": [],
+  "socialTitle": "Selected posts"
 }

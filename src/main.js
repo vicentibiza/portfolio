@@ -47,9 +47,19 @@
     });
   }
 
+  // Botón volver arriba
+  const top = document.querySelector(".to-top");
+  if (top) {
+    top.hidden = false;
+    const onScroll = () => top.classList.toggle("show", window.scrollY > Math.max(500, window.innerHeight * 0.8));
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  }
+
   // Aparición suave al hacer scroll
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const els = document.querySelectorAll(".card, .cap, .story-row, .gallery figure, .results > div");
+    const els = document.querySelectorAll(".card, .cap, .story-row, .results > div");
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });

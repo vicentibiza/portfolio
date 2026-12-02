@@ -22,6 +22,101 @@ const projects = fs
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const year = new Date().getFullYear();
+// Tamaño de imagen leído de la cabecera del archivo (WebP, PNG, JPEG) para equilibrar las galerías
+const dimCache = new Map();
+function imageRatio(rel) {
+  if (!rel || /^(https?:|data:)/.test(rel)) return 16 / 9;
+  if (dimCache.has(rel)) return dimCache.get(rel);
+  let r = 16 / 9;
+  try {
+    const b = fs.readFileSync(path.join(ROOT, rel));
+    let w, h;
+    if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+      const t = b.toString("ascii", 12, 16);
+      if (t === "VP8X") { w = 1 + b.readUIntLE(24, 3); h = 1 + b.readUIntLE(27, 3); }
+      else if (t === "VP8 ") { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
+      else if (t === "VP8L") { const n = b.readUInt32LE(21); w = 1 + (n & 0x3fff); h = 1 + ((n >> 14) & 0x3fff); }
+    } else if (b[0] === 0x89 && b.toString("ascii", 1, 4) === "PNG") { w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
+    else if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        const m = b[i + 1], len = b.readUInt16BE(i + 2);
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { h = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; }
+        i += 2 + len;
+      }
+    }
+    if (w && h) r = w / h;
+  } catch {}
+  dimCache.set(rel, r);
+  return r;
+}
+
+// Reparte las imágenes en columnas para que todas terminen a la misma altura (sin recortar ninguna)
+function balance(items, n) {
+  const hs = items.map((it) => 1 / it.ratio);
+  const cols = Array.from({ length: n }, () => []);
+  const sum = (c) => c.reduce((a, i) => a + hs[i], 0);
+  [...hs.keys()].sort((a, b) => hs[b] - hs[a]).forEach((i) => cols.reduce((m, c) => (sum(c) < sum(m) ? c : m)).push(i));
+  const spread = () => { const t = cols.map(sum); return Math.max(...t) - Math.min(...t); };
+  for (let improved = true, guard = 0; improved && guard < 500; guard++) {
+    improved = false;
+    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
+      if (a === b) continue;
+      for (const i of [...cols[a]]) {
+        const before = spread();
+        cols[a].splice(cols[a].indexOf(i), 1); cols[b].push(i);
+        if (spread() < before - 1e-9) { improved = true; continue; }
+        cols[b].pop(); cols[a].push(i);
+        for (const j of [...cols[b]]) {
+          cols[a].splice(cols[a].indexOf(i), 1, j); cols[b].splice(cols[b].indexOf(j), 1, i);
+          if (spread() < before - 1e-9) { improved = true; break; }
+          cols[b].splice(cols[b].indexOf(i), 1, j); cols[a].splice(cols[a].indexOf(j), 1, i);
+        }
+      }
+    }
+  }
+  const totals = cols.map(sum);
+  const even = (Math.max(...totals) - Math.min(...totals)) / Math.max(...totals) < 0.12;
+  return { cols: cols.map((c) => c.sort((x, y) => x - y).map((i) => items[i])), even };
+}
+
+function galleryHTML(items, nIn, L, cls = "") {
+  let n = nIn;
+  // items: [{src, caption, alt}]
+  const its = items.map((it) => ({ ...it, ratio: imageRatio(it.src) }));
+  const fig = (it) => `<figure><img src="${esc(asset(it.src, L))}" alt="${esc(it.alt || it.caption || "")}" loading="lazy" data-lb style="aspect-ratio:${it.ratio.toFixed(4)}">${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`;
+  if (Array.isArray(n) && its.every((it) => Math.abs(it.ratio - its[0].ratio) / its[0].ratio < 0.03)) n = n[0];
+  const same = its.every((it) => Math.abs(it.ratio - its[0].ratio) / its[0].ratio < 0.03);
+  if (same) {
+    // Todas iguales: rejilla; si sobra una, la primera ocupa todo el ancho
+    const lead = its.length % n !== 0 && n === 2;
+    return `<div class="grid-gal cols-${n}${lead ? " lead" : ""} ${cls}">${its.map(fig).join("")}</div>`;
+  }
+  // n puede ser una lista de opciones de columnas: se elige la que deja los finales más igualados
+  const opts = (Array.isArray(n) ? n : [n]).map((k) => ({ k, ...balance(its, k) }));
+  const score = (o) => { const t = o.cols.map((c) => c.reduce((a, it) => a + 1 / it.ratio, 0)); return (Math.max(...t) - Math.min(...t)) / Math.max(...t); };
+  const pick = opts.find((o) => score(o) < 0.03) || opts.reduce((m, o) => (score(o) < score(m) ? o : m));
+  const { cols, even } = pick; n = pick.k;
+  return `<div class="masonry cols-${n}${even ? " even" : ""} ${cls}">${cols.map((c) => `<div class="mcol">${c.map(fig).join("")}</div>`).join("")}</div>`;
+}
+
+function brandsStrip(L, label = true) {
+  const list = (site.brands || []).map((b) => (typeof b === "string" ? { name: b } : b));
+  if (!list.length) return "";
+  const items = list
+    .map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" style="aspect-ratio:${imageRatioSvg(b.logo).toFixed(3)}">` : `<span>${esc(b.name)}</span>`}</li>`)
+    .join("");
+  return `<div class="marquee" aria-label="Brands and collaborations">${label ? `<p class="marquee-label">Brands & collaborations</p>` : ""}<div class="marquee-track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></div>`;
+}
+function imageRatioSvg(rel) {
+  try {
+    const s = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const m = s.match(/viewBox="([\d.\-]+)[ ,]+([\d.\-]+)[ ,]+([\d.\-]+)[ ,]+([\d.\-]+)"/);
+    if (m) return +m[3] / +m[4];
+  } catch {}
+  return 2;
+}
+
 // Rutas de imagen: URLs externas se dejan igual; las locales (images/...) se hacen relativas a cada página
 const asset = (u, L) => (!u || /^(https?:|data:)/.test(u) ? u || "" : L(u));
 const TAGS = { film: "Film", genai: "Generative AI", social: "Social & brand content", photo: "Photography" };
@@ -101,6 +196,7 @@ ${contactBand(L)}
   <span>© ${year} ${esc(site.name)}</span>
   <span class="foot-links"><a href="${esc(site.instagram)}" rel="noopener">Instagram</a><a href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a href="mailto:${esc(site.email)}">Email</a><a href="${L("privacy/")}">Privacy</a></span>
 </footer>
+<button class="to-top" aria-label="Back to top" hidden>↑</button>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><button class="lb-prev" aria-label="Previous">‹</button><img alt=""><button class="lb-next" aria-label="Next">›</button></div>
 <script src="${L("assets/main.js")}" defer></script>
 </body>
@@ -126,7 +222,7 @@ function contactBand(L) {
 function card(p, L, big = false) {
   return `<article class="card${big ? " big" : ""}" data-tags="${esc((p.tags || []).join(" "))}">
   <a href="${L(`work/${p.slug}/`)}">
-    <div class="card-img"><img src="${esc(asset(p.cover, L))}" alt="${esc(p.title)}" loading="lazy">${p.label ? `<span class="chip">${esc(p.label)}</span>` : ""}</div>
+    <div class="card-img"><img src="${esc(asset(p.cover, L))}" alt="${esc(p.title)}" loading="lazy"></div>
     <div class="card-meta">
       <p class="card-brand">${esc(p.brand)} <span>· ${esc(p.format)}</span></p>
       <h3>${esc(p.title)}</h3>
@@ -168,7 +264,7 @@ function home() {
   </div>
   ${heroMedia}
 </section>
-${site.brands?.length ? `<section class="brands" aria-label="Brands and collaborations"><p>Brands & collaborations</p><ul>${site.brands.map((b) => (typeof b === "string" ? { name: b } : b)).map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : b.invert ? ' class="inv"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" loading="lazy">` : esc(b.name)}</li>`).join("")}</ul></section>` : ""}
+${site.brands?.length ? `<section class="brands">${brandsStrip(L)}</section>` : ""}
 <section class="band" aria-labelledby="work-h">
   <div class="wrap">
     <div class="head-row"><h2 id="work-h">Selected work</h2><a class="arrow" href="${L("work/")}">All work</a></div>
@@ -242,8 +338,19 @@ function projectPage(p, i) {
         .join("")}`
     : "";
   const gallery = p.gallery?.length
-    ? `<h2 class="gal-h">Selected frames</h2><div class="gallery">${p.gallery
-        .map((g) => `<figure><img src="${esc(asset(g.src, L))}" alt="${esc(g.caption || p.title)}" loading="lazy" data-lb>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`)
+    ? `<h2 class="gal-h">${esc(p.galleryTitle || "Selected frames")}</h2>${galleryHTML(p.gallery.map((g) => ({ ...g, alt: g.caption || p.title })), 2, L)}`
+    : "";
+  const igEmbed = (u) => {
+    const m = String(u).match(/instagram\.com\/(p|reel|reels|tv)\/([\w-]+)/);
+    if (m) return `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`;
+    const t = String(u).match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/);
+    if (t) return `https://www.tiktok.com/embed/v2/${t[1]}`;
+    return null;
+  };
+  const social = p.social?.length
+    ? `<h2 class="gal-h">${esc(p.socialTitle || "On social")}</h2>${p.socialIntro ? `<p class="note">${esc(p.socialIntro)}</p>` : ""}<div class="social-grid">${p.social
+        .map((s) => (typeof s === "string" ? { url: s } : s))
+        .map((s) => { const e = igEmbed(s.url); return e ? `<figure><iframe src="${esc(e)}" title="${esc(s.caption || "Social post")}" loading="lazy" allowfullscreen scrolling="no"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>` : ""; })
         .join("")}</div>`
     : "";
   const credits = p.credits?.length
@@ -264,6 +371,7 @@ ${videos ? `<section class="band ink tight"><div class="wrap videos${p.videos.le
 <section class="band"><div class="wrap">
   ${results}
   ${charts}
+  ${social}
   <div class="story">${sections}</div>
   ${process}
   ${gallery}
@@ -279,9 +387,7 @@ function photographyPage() {
 <div class="filters">${photo.galleries.map((g) => `<a class="pill" href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("")}</div></div></section>
 ${photo.galleries
   .map(
-    (g) => `<section class="band tight" id="${esc(g.slug)}"><div class="wrap"><h2>${esc(g.title)}</h2><div class="gallery photos">${g.images
-      .map((i) => `<figure><img src="${esc(asset(photo.imageBase + i + photo.imageSuffix, makeLink(1)))}" alt="${esc(g.title)} photograph" loading="lazy" data-lb></figure>`)
-      .join("")}</div></div></section>`
+    (g) => `<section class="band tight" id="${esc(g.slug)}"><div class="wrap"><h2>${esc(g.title)}</h2>${galleryHTML(g.images.map((i) => ({ src: photo.imageBase + i + photo.imageSuffix, alt: `${g.title} photograph` })), g.columns || [3, 2], makeLink(1), "photos")}</div></section>`
   )
   .join("")}`;
   return layout({ depth: 1, title: "Photography", description: photo.intro, active: "photography", body, canonical: "photography/" });
@@ -289,19 +395,24 @@ ${photo.galleries
 
 function aboutPage() {
   const L = makeLink(1);
+  const row = (title, html) => `<div class="about-row"><h2>${title}</h2><div>${html}</div></div>`;
+  const tools = (site.tools || [])
+    .map((g) => `<div class="tool-group"><h3>${esc(g.group)}</h3><ul class="tags">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`)
+    .join("");
   const body = `<section class="band page-head"><div class="wrap about">
   <div>
     <h1>About</h1>
     ${site.about.map((t, i) => `<p${i === 0 ? ' class="lead"' : ""}>${esc(t)}</p>`).join("")}
-    <div class="facts">
-      <div><h3>Based in</h3><p>${esc(site.location)}</p></div>
-      <div><h3>Languages</h3><p>${site.languages.map(esc).join(" · ")}</p></div>
-      <div><h3>Capabilities</h3><p>${site.capabilities.map((c) => esc(c.title)).join(" · ")}</p></div>
-      ${site.brands?.length ? `<div><h3>Brands & collaborations</h3><p>${site.brands.map((b) => esc(b.name || b)).join(" · ")}</p></div>` : ""}
-    </div>
     <div class="row-btns"><a class="btn" href="${L("work/")}">View work</a>${site.cv ? `<a class="btn ghost" href="${esc(site.cv.startsWith("http") ? site.cv : L(site.cv))}">Download CV</a>` : ""}</div>
   </div>
   <img src="${esc(asset(site.portrait, L))}" alt="Portrait of ${esc(site.name)}">
+</div></section>
+<section class="brands">${brandsStrip(L)}</section>
+<section class="band"><div class="wrap about-rows">
+  ${row("Capabilities", `<ul class="cap-list">${site.capabilities.map((c) => `<li><strong>${esc(c.title)}</strong><span>${esc(c.text)}</span></li>`).join("")}</ul>`)}
+  ${tools ? row("Tools", `<div class="tools">${tools}</div>`) : ""}
+  ${row("Languages", `<ul class="plain-list">${site.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`)}
+  ${row("Based in", `<p class="big-fact">${esc(site.location)}</p>`)}
 </div></section>`;
   return layout({ depth: 1, title: "About", active: "about", body, canonical: "about/" });
 }

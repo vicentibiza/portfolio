@@ -1,20 +1,20 @@
 {
   "slug": "luxury-wellness-resort",
-  "order": 1,
+  "order": 2,
   "featured": true,
   "title": "The Art of Renewal",
   "subtitle": "A recruitment challenge for a luxury wellness resort, turned into a complete GenAI campaign system in a ~48-hour production sprint.",
   "brand": "Luxury wellness resort",
   "sector": "Wellness & hospitality",
-  "role": "Creative Direction · AI Filmmaking · Editing",
-  "format": "Brand film & social campaign",
+  "role": "Creative Director · AI Producer",
+  "format": "Brand film & social ad",
   "year": "",
-  "label": "Concept · ~48 h",
+  "label": "Spec ad",
   "tags": [
     "genai",
     "film"
   ],
-  "metric": "Campaign + brand film in ~48 h",
+  "metric": "Delivered in ~48 hours",
   "cover": "images/luxury-wellness-resort/cover.webp",
   "videos": [
     {
@@ -100,7 +100,7 @@
   ],
   "credits": [
     {
-      "role": "Creative direction, AI filmmaking, editing",
+      "role": "Creative Director & AI Producer",
       "name": "Vicent Ibiza"
     }
   ],
@@ -120,14 +120,6 @@
         "images/luxury-wellness-resort/process-lead-homeoutfit-sheet.webp",
         "images/luxury-wellness-resort/process-lead-suit-sheet.webp",
         "images/luxury-wellness-resort/process-lead-swim-sheet.webp"
-      ]
-    },
-    {
-      "caption": "Anchor portraits for each outfit fix the look before any scene is generated.",
-      "images": [
-        "images/luxury-wellness-resort/process-lead-homeoutfit-anchor.webp",
-        "images/luxury-wellness-resort/process-lead-suit-anchor.webp",
-        "images/luxury-wellness-resort/process-lead-swim-anchor.webp"
       ]
     },
     {

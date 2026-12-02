@@ -4,17 +4,17 @@
   "featured": true,
   "title": "Beneath The Surface",
   "subtitle": "An independent AI-generated spec film about time, human purpose and ocean conservation.",
-  "brand": "Seiko Prospex",
+  "brand": "Seiko",
   "sector": "Watches & luxury goods",
-  "role": "Creative Direction · AI Filmmaking · Editing",
+  "role": "Creative Director · AI Producer",
   "format": "Spec ad · Generative AI",
   "year": "",
-  "label": "Unofficial spec ad",
+  "label": "Spec ad",
   "tags": [
     "genai",
     "film"
   ],
-  "metric": "Concept to final cut, solo",
+  "metric": "Concept to final cut",
   "cover": "images/seiko-prospex/cover.webp",
   "videos": [
     {
@@ -79,7 +79,7 @@
   ],
   "credits": [
     {
-      "role": "Creative direction, AI filmmaking, editing",
+      "role": "Creative Director & AI Producer",
       "name": "Vicent Ibiza"
     }
   ],

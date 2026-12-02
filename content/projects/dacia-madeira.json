@@ -7,9 +7,9 @@
   "brand": "Dacia",
   "sector": "Automotive & travel",
   "role": "Producer & Assistant Director",
-  "format": "Spec ad · 59 s",
+  "format": "Spec ad",
   "year": "",
-  "label": "Spec film",
+  "label": "Spec ad",
   "tags": [
     "film"
   ],
@@ -19,7 +19,7 @@
     {
       "type": "vimeo",
       "src": "https://vimeo.com/936737424",
-      "caption": "4K master on Vimeo"
+      "caption": ""
     }
   ],
   "results": [],
@@ -87,10 +87,6 @@
     {
       "src": "images/dacia-madeira/frame-10.webp",
       "caption": ""
-    },
-    {
-      "src": "images/dacia-madeira/behind-the-scenes.webp",
-      "caption": "Behind the scenes"
     }
   ],
   "credits": [
