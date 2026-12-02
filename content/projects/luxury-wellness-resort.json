@@ -115,18 +115,42 @@
       ]
     },
     {
-      "caption": "Character and environment sheets keep faces, outfits and spaces consistent from shot to shot.",
+      "caption": "Lead character: one reference sheet per outfit (home, business, spa), so the face and wardrobe stay identical in every scene.",
       "images": [
-        "images/luxury-wellness-resort/process-chef-sheet.webp",
-        "images/luxury-wellness-resort/process-suite-sheet.webp",
-        "images/luxury-wellness-resort/frame-07.webp"
+        "images/luxury-wellness-resort/process-lead-homeoutfit-sheet.webp",
+        "images/luxury-wellness-resort/process-lead-suit-sheet.webp",
+        "images/luxury-wellness-resort/process-lead-swim-sheet.webp"
       ]
     },
     {
-      "caption": "Environments are built once and reused across scenes: the dining room set, then the frame shot inside it.",
+      "caption": "Anchor portraits for each outfit fix the look before any scene is generated.",
       "images": [
+        "images/luxury-wellness-resort/process-lead-homeoutfit-anchor.webp",
+        "images/luxury-wellness-resort/process-lead-suit-anchor.webp",
+        "images/luxury-wellness-resort/process-lead-swim-anchor.webp"
+      ]
+    },
+    {
+      "caption": "Supporting cast sheets (chef and receptionist) and the reception scene they feed into.",
+      "images": [
+        "images/luxury-wellness-resort/process-chef-sheet.webp",
+        "images/luxury-wellness-resort/process-receptionist-sheet.webp",
+        "images/luxury-wellness-resort/frame-03.webp"
+      ]
+    },
+    {
+      "caption": "Spaces are built once and reused across scenes: the dining room sheet, the environment, and the final frame.",
+      "images": [
+        "images/luxury-wellness-resort/process-dining-sheet.webp",
         "images/luxury-wellness-resort/process-dining-environment.webp",
         "images/luxury-wellness-resort/frame-10.webp"
+      ]
+    },
+    {
+      "caption": "Suite environment sheet → final frame.",
+      "images": [
+        "images/luxury-wellness-resort/process-suite-sheet.webp",
+        "images/luxury-wellness-resort/frame-07.webp"
       ]
     }
   ]

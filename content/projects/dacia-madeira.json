@@ -17,10 +17,9 @@
   "cover": "images/dacia-madeira/cover.webp",
   "videos": [
     {
-      "type": "mp4",
-      "src": "media/dacia-madeira.mp4",
-      "poster": "media/dacia-madeira-poster.jpg",
-      "caption": ""
+      "type": "vimeo",
+      "src": "https://vimeo.com/936737424",
+      "caption": "4K master on Vimeo"
     }
   ],
   "results": [],
