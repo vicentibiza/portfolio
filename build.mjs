@@ -104,7 +104,7 @@ function brandsStrip(L, label = true) {
   const list = (site.brands || []).map((b) => (typeof b === "string" ? { name: b } : b));
   if (!list.length) return "";
   const items = list
-    .map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" style="aspect-ratio:${imageRatioSvg(b.logo).toFixed(3)}">` : `<span>${esc(b.name)}</span>`}</li>`)
+    .map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" style="aspect-ratio:${(b.logo.endsWith(".svg") ? imageRatioSvg(b.logo) : imageRatio(b.logo)).toFixed(3)}">` : `<span>${esc(b.name)}</span>`}</li>`)
     .join("");
   return `<div class="marquee" aria-label="Brands and collaborations">${label ? `<p class="marquee-label">Brands & collaborations</p>` : ""}<div class="marquee-track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></div>`;
 }
@@ -348,10 +348,10 @@ function projectPage(p, i) {
     return null;
   };
   const social = p.social?.length
-    ? `<h2 class="gal-h">${esc(p.socialTitle || "On social")}</h2>${p.socialIntro ? `<p class="note">${esc(p.socialIntro)}</p>` : ""}<div class="social-grid">${p.social
+    ? `<h2 class="gal-h">${esc(p.socialTitle || "On social")}</h2>${p.socialIntro ? `<p class="note">${esc(p.socialIntro)}</p>` : ""}<div class="h-scroll"><button class="hs-btn hs-prev" aria-label="Previous posts">‹</button><div class="social-scroller">${p.social
         .map((s) => (typeof s === "string" ? { url: s } : s))
-        .map((s) => { const e = igEmbed(s.url); return e ? `<figure><iframe src="${esc(e)}" title="${esc(s.caption || "Social post")}" loading="lazy" allowfullscreen scrolling="no"></iframe>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>` : ""; })
-        .join("")}</div>`
+        .map((s) => { const e = igEmbed(s.url); return e ? `<div class="ig-card"><div class="ig-clip${s.likes === false ? " no-likes" : ""}"><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div></div>` : ""; })
+        .join("")}</div><button class="hs-btn hs-next" aria-label="Next posts">›</button></div>`
     : "";
   const credits = p.credits?.length
     ? `<dl class="credits">${p.credits.map((c) => `<div><dt>${esc(c.role)}</dt><dd>${esc(c.name)}</dd></div>`).join("")}</dl>`

@@ -47,6 +47,17 @@
     });
   }
 
+  // Carruseles horizontales con flechas
+  document.querySelectorAll(".h-scroll").forEach((h) => {
+    const sc = h.querySelector(".social-scroller");
+    const prev = h.querySelector(".hs-prev"), next = h.querySelector(".hs-next");
+    const step = () => Math.max(296, sc.clientWidth * 0.8);
+    const upd = () => { prev.disabled = sc.scrollLeft < 8; next.disabled = sc.scrollLeft + sc.clientWidth > sc.scrollWidth - 8; };
+    prev.addEventListener("click", () => sc.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => sc.scrollBy({ left: step() }));
+    sc.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  });
+
   // Botón volver arriba
   const top = document.querySelector(".to-top");
   if (top) {

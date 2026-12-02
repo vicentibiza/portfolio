@@ -46,7 +46,7 @@
     },
     {
       "name": "The Music Republic",
-      "logo": "images/logos/the-music-republic.svg"
+      "logo": "images/logos/the-music-republic.png"
     },
     {
       "name": "Medusa",
@@ -97,8 +97,7 @@
     {
       "group": "Generative AI",
       "items": [
-        "Higgsfield (Kling, Veo, Seedance)",
-        "Nano Banana Pro",
+        "Higgsfield",
         "Google Flow & AI Studio",
         "Magnific",
         "ElevenLabs",
@@ -130,14 +129,13 @@
       ]
     },
     {
-      "group": "Collaboration",
+      "group": "Productivity & collaboration",
       "items": [
         "Notion",
         "Slack",
         "Google Workspace",
         "Zoom",
-        "Loom",
-        "Apple ecosystem"
+        "Loom"
       ]
     }
   ]

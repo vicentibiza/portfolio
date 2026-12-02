@@ -253,13 +253,23 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .grid-gal.lead > figure:first-child { grid-column: 1 / -1; }
 .masonry figcaption, .grid-gal figcaption { font-size: 14px; color: var(--stone); margin-top: 8px; }
 
-/* Posts de redes */
-.social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 12px; }
-.social-grid figure { margin: 0; }
-.social-grid iframe { width: 100%; aspect-ratio: 1 / 2; min-height: 560px; border: 0; border-radius: 6px; background: #fff; }
+/* Posts de redes: carrusel horizontal.
+   Los embeds de Instagram a 280px de ancho miden: cabecera 54 + imagen 350 + enlace y botones 85 + "Me gusta" 24.
+   Se recorta justo debajo de los "Me gusta" para ocultar la caja de comentarios. */
+.h-scroll { position: relative; margin-top: 8px; }
+.social-scroller { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 14px; scrollbar-width: thin; }
+.ig-card { flex: none; width: 280px; height: 513px; background: #fff; border-radius: 8px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 1px 0 rgba(20,20,20,.08); }
+.ig-clip { height: 513px; overflow: hidden; }
+.ig-clip.no-likes { height: 489px; }
+.ig-clip iframe { display: block; width: 280px; height: 720px; border: 0; }
+.hs-btn { position: absolute; top: 230px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); font: 400 26px/1 var(--font); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.hs-btn:hover { background: var(--red); }
+.hs-prev { left: -14px; } .hs-next { right: -14px; }
+.hs-btn[disabled] { opacity: 0; pointer-events: none; }
 
 /* About */
 .about-rows { display: grid; gap: 0; }
+.about-rows .about-row:first-child { border-top: 0; padding-top: 0; }
 .about-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px clamp(24px, 5vw, 80px); padding: clamp(28px, 4vw, 44px) 0; border-top: 1px solid var(--line); }
 .about-row h2 { font-size: clamp(22px, 2.2vw, 28px); }
 .cap-list, .plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
