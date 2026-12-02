@@ -151,11 +151,12 @@ function videoEmbed(v, { autoplay = false, L = (x) => x } = {}) {
 }
 
 // ---------- plantilla común ----------
-function layout({ depth, title, description, image, active, body, canonical }) {
+function layout({ depth, title, description, image, active, body, canonical, noindex = false }) {
   const L = makeLink(depth);
   const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
   const desc = description || site.intro;
-  const og = /^https?:/.test(image || "") ? image : image && site.url ? site.url.replace(/\/$/, "") + "/" + image : site.ogImage;
+  const ogRel = image || (fs.existsSync(path.join(ROOT, "images/og/home.jpg")) ? "images/og/home.jpg" : site.ogImage);
+  const og = /^https?:/.test(ogRel) ? ogRel : site.url ? site.url.replace(/\/$/, "") + "/" + ogRel : ogRel;
   const nav = [
     ["work/", "Work", "work"],
     ["photography/", "Photography", "photography"],
@@ -176,8 +177,19 @@ function layout({ depth, title, description, image, active, body, canonical }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(og)}">
 ${site.url ? `<meta property="og:url" content="${esc(site.url.replace(/\/$/, "") + "/" + (canonical || ""))}">` : ""}
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(og)}">
+<meta name="theme-color" content="#141414">
+${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="icon" href="${L("assets/favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="${L("assets/favicon-32.png")}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${L("assets/apple-touch-icon.png")}">
+<link rel="manifest" href="${L("site.webmanifest")}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -387,7 +399,7 @@ ${videos ? `<section class="band ink tight"><div class="wrap videos${p.videos.le
   ${p.disclaimer ? `<p class="disclaimer"><strong>Project note.</strong> ${esc(p.disclaimer)}</p>` : ""}
 </div></section>
 ${next && next.slug !== p.slug ? `<a class="next" href="${L(`work/${next.slug}/`)}"><span>Next project</span><strong>${esc(next.title)}</strong><img src="${esc(asset(next.cover, L))}" alt="" loading="lazy"></a>` : ""}`;
-  return layout({ depth: 2, title: p.title, description: p.subtitle, image: p.cover, active: "work", body, canonical: `work/${p.slug}/` });
+  return layout({ depth: 2, title: p.title, description: p.subtitle, image: fs.existsSync(path.join(ROOT, `images/og/${p.slug}.jpg`)) ? `images/og/${p.slug}.jpg` : p.cover, active: "work", body, canonical: `work/${p.slug}/` });
 }
 
 function photographyPage() {
@@ -444,6 +456,26 @@ function privacyPage() {
   return layout({ depth: 1, title: "Privacy", body, canonical: "privacy/" });
 }
 
+function signaturePage() {
+  const base = (site.url || "").replace(/\/$/, "");
+  const mark = `${base}/assets/signature-mark.png`;
+  const host = base.replace(/^https?:\/\//, "");
+  const sig = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#141414;border-collapse:collapse">
+<tr>
+<td style="padding:0 14px 0 0;vertical-align:top"><a href="${base}" style="text-decoration:none"><img src="${mark}" width="56" height="56" alt="VI" style="display:block;border:0;border-radius:12px"></a></td>
+<td style="padding:0 0 0 14px;border-left:2px solid #9B2C1F;vertical-align:top">
+<div style="font-size:15px;font-weight:bold;line-height:20px;color:#141414">${esc(site.name)}</div>
+<div style="font-size:13px;line-height:18px;color:#5b554f">${esc(site.role)}</div>
+<div style="font-size:13px;line-height:20px;padding-top:6px"><a href="${base}" style="color:#9B2C1F;text-decoration:none;font-weight:bold">${esc(host)}</a> &nbsp;·&nbsp; <a href="mailto:${esc(site.email)}" style="color:#141414;text-decoration:none">${esc(site.email)}</a></div>
+<div style="font-size:12px;line-height:18px;color:#8A8178"><a href="${esc(site.linkedin)}" style="color:#8A8178;text-decoration:none">LinkedIn</a> &nbsp;·&nbsp; <a href="${esc(site.instagram)}" style="color:#8A8178;text-decoration:none">Instagram</a> &nbsp;·&nbsp; ${esc(site.location.split(" · ")[0])}</div>
+</td></tr></table>`;
+  const body = `<section class="band page-head"><div class="wrap prose"><h1>Email signature</h1>
+<p class="lead">Selecciona la firma de abajo (desde el icono hasta "Spain"), cópiala y pégala en Gmail → Configuración → Ver todos los ajustes → General → Firma.</p>
+<div class="sig-box">${sig}</div>
+<p class="note">Página privada: no aparece en el menú ni en buscadores.</p></div></section>`;
+  return layout({ depth: 1, title: "Email signature", body, canonical: "signature/", noindex: true });
+}
+
 function notFound() {
   // 404 se sirve desde cualquier ruta: usa enlaces absolutos a la raíz del sitio publicado
   const body = `<section class="band page-head"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn't exist. Head back to the portfolio.</p><a class="btn" href="${esc(site.url || "/")}">Back home</a></div></section>`;
@@ -472,6 +504,9 @@ write("about/index.html", aboutPage());
 write("contact/index.html", contactPage());
 write("privacy/index.html", privacyPage());
 write("404.html", notFound());
+write("signature/index.html", signaturePage());
+fs.copyFileSync(path.join(ROOT, "src/favicon.ico"), path.join(OUT, "favicon.ico"));
+write("site.webmanifest", JSON.stringify({ name: site.name, short_name: "Vicent Ibiza", icons: [{ src: "assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#141414", background_color: "#141414", display: "browser" }));
 
 const base = (site.url || "").replace(/\/$/, "");
 const urls = ["", "work/", "photography/", "about/", "contact/", ...projects.map((p) => `work/${p.slug}/`)];
