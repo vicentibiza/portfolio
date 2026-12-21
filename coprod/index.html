@@ -60,9 +60,10 @@ nav .me{margin-left:auto;color:var(--mute2)}
 #pop .src{display:block;margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--mute2)}
 #pop .src a{color:var(--violet)}
 /* cover */
-#cover{border-top:0;padding-top:140px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
+#cover{border-top:0;padding-top:112px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
 #cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 #cover .wrap{position:relative}
+.hero-film{margin-top:36px}.hero-film .film-cap{margin-top:26px}.hero-film .film-cap h2{margin-top:10px}.hero-film .film-cap .lead{margin-top:10px}
 .sixty{margin-top:44px;display:grid;grid-template-columns:200px 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px}
 .sixty ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .sixty li{font-size:15px;color:var(--ink)}
@@ -253,6 +254,7 @@ details.more[open]>summary .o{display:none}details.more:not([open])>summary .c{d
   .saw-stat:nth-last-child(-n+2){border-bottom:0}.saw-stat p{font-size:14px}
   .bet{padding-left:18px;margin-top:40px}
   .bleed{width:auto;margin-left:0}
+  #cover{overflow-x:clip}
   #film .film.bleed{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}
   #voice{padding:80px 0 72px}
   .targets{grid-template-columns:1fr 1fr}.targets div{border-bottom:1px solid var(--line2)}.targets div:nth-child(even){border-right:0}.targets div:last-child{grid-column:1/-1;border-bottom:0}
@@ -588,30 +590,25 @@ const C = ""; // everything lives inside this folder
   <div class="label">Growth, Brand &amp; Marketing<span class="dk"> · application</span> · 21 Dec 2026</div>
   <h1 style="margin-top:18px">Week one at coprod,<br>a week early.</h1>
   <p class="lead" style="margin-top:22px">On our call you said content production is the first thing you'd hand over. Here is a week of it, made over a weekend from coprod's public material.</p>
-  <div class="herostrip" id="herostrip"></div>
-  <p class="inv">1 film · 5 clips × 2 formats · 10 posts and emails, mocked up · 9-slide carousel · Build Log #1 · 30-day calendar, 89 pieces · Monday report</p>
-  <div class="sixty">
-    <div class="label">If you have 60 seconds <span style="color:var(--mute2)">· the whole page takes about 5 minutes</span></div>
-    <ol>
-      <li><b>01 · FILM</b>A <span class="flen">69-second</span> film for the home page, ending on the co:sense pre-order.</li>
-      <li><b>02 · CLIPS</b>Five clips from Loïc's episode, cut and captioned, each with its post.</li>
-      <li><b>03 · PLAN</b>30 days, with week 2 already made: every post, the Build Log, the Discord and the Monday report.</li>
-    </ol>
-  </div>
-  <div class="cta-row"><a class="btn p" href="#film">▶ Watch the film</a><a class="btn" href="#week2">See week 2</a></div>
-  <p class="small" style="margin-top:18px">Made by Vicent Parra Ibiza · 5 years of brand content · last year in-house at Livo: 10M+ views, mostly organic. <a href="#who">More →</a></p>
-</div></section>
-
-<!-- 01 FILM -->
-<section id="film"><div class="wrap">
-  <div class="label">01 · Landing film</div>
-  <h2>The nervous system of the robot.</h2>
-  <p class="lead">coprod.co has no film yet, and the co:sense pre-order only has stills. This one is for the home page and ends on the pre-order.</p>
+  <div id="film" class="hero-film">
   <div class="film bleed" id="filmbox"></div>
+  <div class="film-cap"><div class="label">01 · Landing film</div><h2>The nervous system of the robot.</h2><p class="lead">coprod.co has no film yet, and the co:sense pre-order only has stills. This one is for the home page and ends on the pre-order.</p></div>
   <div class="spec-line">
     <span><b>Length</b><span class="flens">69 s</span></span><span><b>Format</b>1920 × 1080 · 25 fps</span><span><b>Placement</b>coprod.co home</span><span><b>Call to action</b>co:sense pre-order</span>
     <span><b>Made from</b>simulator capture, launch and garage footage, <span class="tip" tabindex="0" data-tip="Rendered in Blender from the co:sense 3D model that coprod.co itself loads in the browser. No detail invented." data-src="coprod.co|https://coprod.co">coprod's own 3D model of co:sense</span></span>
   </div>
+  </div>
+  <p class="inv">1 film · 5 clips × 2 formats · 10 posts and emails, mocked up · 9-slide carousel · Build Log #1 · 30-day calendar, 89 pieces · Monday report</p>
+  <div class="sixty">
+    <div class="label">If you have 60 seconds <span style="color:var(--mute2)">· the whole page takes about 5 minutes</span></div>
+    <ol>
+      <li><b>FILM · ABOVE</b>A <span class="flen">69-second</span> film for the home page, ending on the co:sense pre-order.</li>
+      <li><b>CLIPS</b>Five clips from Loïc's episode, cut and captioned, each with its post.</li>
+      <li><b>PLAN</b>30 days, with week 2 already made: every post, the Build Log, the Discord and the Monday report.</li>
+    </ol>
+  </div>
+  <div class="cta-row"><a class="btn p" href="#clips">See the clips</a><a class="btn" href="#week2">See week 2</a></div>
+  <p class="small" style="margin-top:18px">Made by Vicent Parra Ibiza · 5 years of brand content · last year in-house at Livo: 10M+ views, mostly organic. <a href="#who">More →</a></p>
 </div></section>
 
 <!-- 00 WHAT I SAW -->
@@ -689,7 +686,7 @@ const C = ""; // everything lives inside this folder
   <div class="part" id="week2"><span class="num">4.2</span><h3>Week 2, already made</h3><a class="go" href="#" data-c="week2/index.html">See the whole week →</a></div>
   <p class="small">Not ideas: four pieces from the week itself, as each feed would show them. Every channel and the email journey are on the full page.</p>
   <div class="rail-head" style="margin-top:18px">
-    <div class="chips" id="chips"><button class="on" data-ch="all">All</button><button data-ch="x">X</button><button data-ch="li">LinkedIn</button><button data-ch="mail">Build Log</button><button data-ch="dc">Discord</button><button data-ch="ig">Instagram</button></div>
+    <div class="chips" id="chips"><button class="on" data-ch="all">All</button><button data-ch="x">X</button><button data-ch="li">LinkedIn</button><button data-ch="mail">Build Log</button><button data-ch="dc">Discord</button></div>
     <div class="arrows"><span class="count" id="rcount"></span><button id="rl" aria-label="Previous">←</button><button id="rr" aria-label="Next">→</button></div>
   </div>
   <div class="rail w2" id="rail">
