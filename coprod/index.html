@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Week one at coprod, a week early · Vicent Parra Ibiza</title>
+<meta name="description" content="Unofficial spec work made from coprod's public material: a landing film, five podcast clips and a 30-day plan with week 2 already made.">
+<meta property="og:title" content="Week one at coprod, a week early">
+<meta property="og:description" content="A landing film, five podcast clips and a 30-day plan with week 2 already made. Unofficial spec work by Vicent Parra Ibiza.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vicentibiza.com/coprod/og-image.jpg">
+<meta property="og:url" content="https://vicentibiza.com/coprod/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Cpath d='M16 18l16 30 16-30' fill='none' stroke='%23A98BFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/space-grotesk-latin.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
+:root{--bg:#0A0A0B;--panel:#100E16;--ink:#EFEDF5;--violet:#A98BFF;--mute:#A09DAB;--mute2:#8B85A0;--line:#37333F;--line2:#221F2B;--amber:#F2C97D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 56px}
+section{padding:84px 0 68px;border-top:1px solid var(--line2);position:relative}
+.label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.label.m{color:var(--mute2)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(42px,7vw,92px);line-height:1;letter-spacing:-.02em}
+h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em}
+h3{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;margin:4px 0 8px}
+.lead{color:var(--mute);font-size:18px;max-width:780px}
+.small{font-size:14px;color:var(--mute)}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em}
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:22px 24px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.authnote{margin-top:56px;padding-top:22px;border-top:1px solid var(--line2);max-width:780px}.authnote p{font-size:13px;color:var(--mute2);margin-top:8px;line-height:1.6}.authnote p:first-of-type{color:var(--ink);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:6px;border:1px solid var(--violet);color:var(--violet)}
+.btn:hover{background:rgba(169,139,255,.1);text-decoration:none}
+.btn.p{background:var(--violet);color:var(--bg)}.btn.p:hover{background:#bba3ff}
+/* internal notes for Vicent */
+.todo{display:none;margin:14px 0;padding:10px 14px;border:1px dashed var(--amber);border-radius:8px;color:var(--amber);font-family:"IBM Plex Mono",monospace;font-size:12px}
+body.draft .todo{display:block}
+/* nav + progress */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(10,10,11,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:48px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a.on{color:var(--ink);text-decoration:none;border-bottom-color:var(--violet)}
+nav .me{margin-left:auto;color:var(--mute2)}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--violet);width:0}
+/* tooltips */
+.tip{border-bottom:1px dashed rgba(169,139,255,.85);cursor:help;padding-bottom:1px}.tip:hover{color:var(--violet)}
+.tip:focus{outline:1px solid var(--violet);outline-offset:2px}
+#pop{position:fixed;z-index:50;max-width:320px;background:#16131F;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .12s}
+#pop.show{opacity:1;pointer-events:auto}
+#pop .src{display:block;margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--mute2)}
+#pop .src a{color:var(--violet)}
+/* cover */
+#cover{border-top:0;padding-top:140px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
+#cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+#cover .wrap{position:relative}
+.sixty{margin-top:44px;display:grid;grid-template-columns:200px 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px}
+.sixty ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sixty li{font-size:15px;color:var(--ink)}
+.sixty li b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--violet);font-weight:500;margin-bottom:6px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* film */
+.film{position:relative;margin-top:28px;aspect-ratio:16/9;background:#000;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.film video,.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.film .sound{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:28px;background:linear-gradient(180deg,transparent 55%,rgba(10,10,11,.75));transition:opacity .2s}
+.film .sound span{display:inline-flex;gap:10px;align-items:center;background:var(--violet);color:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:14px 20px;border-radius:8px}
+.film .sound:hover span{background:#bba3ff}
+.film.playing .sound{opacity:0;pointer-events:none}
+.spec-line{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.spec-line>span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink);border-top:1px solid var(--line);padding-top:6px;letter-spacing:.06em}
+.spec-line>span b{display:block;color:var(--mute);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+/* clips */
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;color:var(--mute)}
+.seg button.on{background:var(--violet);color:var(--bg)}
+.clips{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:20px}
+.clip{cursor:pointer}
+.clip .frame{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--line2);border-radius:10px;overflow:hidden;transition:border-color .15s,transform .15s}
+.clips.f45 .clip .frame{aspect-ratio:4/5}
+.clip:hover .frame,.clip:focus-visible .frame{border-color:var(--violet);transform:translateY(-2px)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip .play{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(10,10,11,.7);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:13px}
+.clip .hook{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;line-height:1.2;margin:12px 0 4px}
+.clip .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--mute2);text-transform:uppercase}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:40;background:rgba(5,5,7,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:32px}
+#lb.open{display:flex}
+#lb .box{display:grid;grid-template-columns:auto 380px;gap:28px;align-items:center;max-height:100%}
+#lb video{height:84vh;width:auto;max-width:56vw;aspect-ratio:9/16;object-fit:contain;border-radius:10px;background:#000;display:block}
+#lb .side .label{margin-bottom:8px}
+#lb .side h3{font-size:28px}
+#lb .x{background:#000;border:1px solid #2F3336;border-radius:16px;padding:14px 16px;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#E7E9EA;margin-top:14px}
+#lb .x .who{font-weight:700;font-size:15px}#lb .x .who span{color:#71767B;font-weight:400}
+#lb .x p{white-space:pre-line;font-size:15px;line-height:1.35;margin-top:4px}
+#lb .x .flag{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.1em;color:var(--violet);border:1px solid var(--line);padding:2px 6px;border-radius:4px}
+#lb .src{margin-top:12px;font-size:13px;color:var(--mute)}
+#lb .ctrl{position:absolute;top:18px;right:22px;display:flex;gap:8px}
+#lb .ctrl button,#lb .nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(16,14,22,.8);color:var(--ink);font-size:18px}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%)}#lb .prev{left:18px}#lb .next{right:18px}
+#lb .ctrl button:hover,#lb .nav:hover{border-color:var(--violet)}
+/* plan */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:top}
+td.n{font-family:"IBM Plex Mono",monospace;font-size:13px}
+td.e{color:var(--line);font-family:"IBM Plex Mono",monospace}
+.role{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.part{display:flex;gap:14px;align-items:baseline;margin:72px 0 18px;padding-top:22px;border-top:1px solid var(--line2)}
+.part .num{font-family:"IBM Plex Mono",monospace;color:var(--violet);font-size:13px}
+.part .go{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.weeks li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line2)}
+.weeks b{font-family:"Space Grotesk",sans-serif}
+.thumb{display:block;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}
+.thumb:hover{border-color:var(--violet);text-decoration:none}
+.thumb img{width:100%;height:auto;display:block}
+.thumb span{display:block;padding:10px 12px;font-size:13px;color:var(--ink)}
+.thumb span i{font-style:normal;display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute2);letter-spacing:.1em;text-transform:uppercase}
+.keep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.keep div{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.keep b{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;color:var(--ink);font-weight:500;margin-bottom:2px}
+.ill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--bg);background:var(--amber);padding:2px 7px;border-radius:3px}
+.report-b{display:none}.report.b .report-a{display:none}.report.b .report-b{display:block}
+/* week 2 rail */
+.rail-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:16px;padding:6px 12px;color:var(--mute)}
+.chips button.on{border-color:var(--violet);color:var(--violet)}
+.arrows{margin-left:auto;display:flex;gap:8px;align-items:center}.arrows .count{margin-right:8px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);color:var(--ink);font-size:16px}
+.arrows button:hover{border-color:var(--violet)}
+.rail{display:flex;align-items:flex-start;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 18px;margin-top:6px;scrollbar-color:var(--line) transparent}
+.rail>.card{scroll-snap-align:start;flex:none;max-height:700px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail>.card.hide{display:none}
+/* needs, loop, steps */
+.ask ul{margin:8px 0 0 18px}.ask li{font-size:14px;color:var(--ink);margin:5px 0}
+.cycle{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px}
+.cycle div{border-top:2px solid var(--violet);padding:14px 16px 0 0}
+.cycle b{font-family:"Space Grotesk",sans-serif;font-size:18px;display:block}
+.cycle .k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;color:var(--violet);text-transform:uppercase}
+.cycle p{font-size:13px;color:var(--mute);margin-top:4px}
+.steps li{list-style:none;display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.steps li span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--violet);text-transform:uppercase;padding-top:3px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.strip img{height:340px;border-radius:8px;border:1px solid var(--line2);flex:none;scroll-snap-align:start;cursor:zoom-in}
+#zoom{position:fixed;inset:0;z-index:45;background:rgba(5,5,7,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#zoom.open{display:flex}#zoom img{max-height:90vh;max-width:90vw;border-radius:8px}
+
+
+.calwrap{overflow-x:auto;margin-top:8px;padding-bottom:8px}
+.calwrap .cal{min-width:1100px}
+.calwrap .c{transition:opacity .15s}
+.calwrap .c.dim{opacity:.12}
+/* who */
+.who{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.stats div{padding:16px 0;border-bottom:1px solid var(--line2)}
+.stats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:36px;line-height:1;color:var(--violet)}
+.stats span{font-size:13px;color:var(--mute)}
+.anchor{margin-left:10px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--mute2);opacity:0;transition:opacity .15s;cursor:pointer;vertical-align:2px}
+section:hover .anchor,.anchor:focus{opacity:1}
+.anchor:hover{color:var(--violet)}
+.keys{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute2);margin-top:20px}
+.keys kbd{border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink);font-family:inherit}
+@media(max-width:900px){.who{grid-template-columns:1fr}.anchor,.keys{display:none}}
+
+
+.herostrip{display:flex;gap:12px;margin-top:30px}
+.herostrip button{width:128px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;transition:transform .15s,border-color .15s}
+.herostrip button:hover{border-color:var(--violet);transform:translateY(-4px)}
+.herostrip img{width:100%;height:100%;object-fit:cover;display:block}
+#lb .x .hd{display:flex;gap:10px;align-items:center}
+#lb .x .hd img{width:36px;height:36px;border-radius:50%;background:#0B0A0F;border:1px solid #2F3336}
+#lb .x .who{display:block}
+nav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+details.how summary{cursor:pointer;list-style:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:" +";color:var(--violet)}details.how[open] summary::after{content:" –"}
+.report table{min-width:640px}
+
+
+.inv{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--ink);margin-top:22px;opacity:.85}
+details.more{margin-top:26px;border-top:1px solid var(--line2)}
+details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";font-size:14px}
+details.more[open]>summary::before{content:"–"}
+details.more>summary:hover{border-color:var(--violet)}
+details.more[open]>summary .o{display:none}details.more:not([open])>summary .c{display:none}
+.mini{display:flex;gap:6px;overflow-x:auto;width:540px;max-width:88vw;padding-bottom:6px}
+.mini img{height:250px;border-radius:6px;border:1px solid var(--line2);cursor:zoom-in;flex:none}
+
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{
+  :root{--bg:#fff;--panel:#f6f5f9;--ink:#111;--mute:#444;--mute2:#666;--line:#ccc;--line2:#ddd}
+  body{background:#fff;color:#111}
+  nav,#lb,#zoom,#pop,.cta-row,.arrows,.chips,.seg,.anchor,.keys,.todo,.film .sound,#hint{display:none!important}
+  section{padding:28px 0}
+  @page{margin:12mm}
+  .reveal{opacity:1!important;transform:none!important}
+  details.more>summary{display:none}details.more>*{display:block}
+  .rail{flex-wrap:wrap;overflow:visible}.rail>.card{max-height:none;overflow:visible;break-inside:avoid}
+  .clips{display:grid!important;grid-template-columns:repeat(5,1fr)!important;overflow:visible!important}.clip{width:auto!important}
+  .g2,.g3{grid-template-columns:repeat(2,1fr)!important}
+  a{color:#4b2fbf}
+}
+
+
+
+/* argument: what I saw, quote band, targets band */
+.saw-h{font-size:clamp(36px,5.4vw,72px);line-height:1.02;max-width:1100px}
+.saw-h span{color:var(--mute2)}
+.saw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.saw-stat{padding:26px 24px 28px 0;border-right:1px solid var(--line2)}
+.saw-stat+.saw-stat{padding-left:24px}.saw-stat:last-child{border-right:0}
+.saw-stat .n{border:0;padding:0;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(44px,5vw,76px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.saw-stat p{margin-top:12px;font-size:15px;color:var(--mute);max-width:240px}
+.saw-stat.hi .n{color:var(--violet)}.saw-stat.hi p{color:var(--ink)}
+.saw-so{margin-top:26px;font-size:19px;color:var(--ink);max-width:820px}
+.bet{margin-top:56px;padding:30px 0 4px 28px;border-left:3px solid var(--violet)}
+.bet p.big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,42px);line-height:1.12;max-width:980px;margin-top:10px}
+.bet p.small{margin-top:14px}
+.bleed{width:min(1560px,calc(100vw - 160px));margin-left:calc(50% - min(780px,calc(50vw - 80px)));margin-right:0;max-width:none}
+#film .film.bleed{max-width:none}
+#voice{padding:120px 0 112px;background:radial-gradient(ellipse at 20% 0%,rgba(169,139,255,.10),transparent 60%),var(--bg)}
+#voice blockquote{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(38px,6vw,88px);line-height:1.02;letter-spacing:-.02em;max-width:1180px;margin-top:18px}
+#voice blockquote em{font-style:normal;color:var(--violet)}
+#voice .cite{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute2)}
+#voice .lead{margin-top:28px}
+.targets{margin-top:36px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.targets div{padding:24px 22px 26px;border-right:1px solid var(--line2)}.targets div:last-child{border-right:0}
+.targets b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2);font-weight:500}
+.targets .v{display:flex;align-items:baseline;gap:10px;margin-top:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;white-space:nowrap}
+.targets .v s{text-decoration:none;font-size:22px;color:var(--mute2)}
+.targets .v i{font-style:normal;color:var(--violet);font-size:20px}
+.targets .v strong.tip{border-bottom:0;text-decoration:underline dashed rgba(169,139,255,.45);text-underline-offset:6px;text-decoration-thickness:2px}
+.targets .v strong{font-size:clamp(32px,3.4vw,48px);line-height:1;color:var(--ink)}
+.targets-cap{margin-top:10px}
+@media(max-width:900px){
+  .saw-stats{grid-template-columns:1fr 1fr}.saw-stat{padding:20px 14px 22px 0!important;border-right:0;border-bottom:1px solid var(--line2)}.saw-stat:nth-child(even){padding-left:14px!important;border-left:1px solid var(--line2)}
+  .saw-stat:nth-last-child(-n+2){border-bottom:0}.saw-stat p{font-size:14px}
+  .bet{padding-left:18px;margin-top:40px}
+  .bleed{width:auto;margin-left:0}
+  #film .film.bleed{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}
+  #voice{padding:80px 0 72px}
+  .targets{grid-template-columns:1fr 1fr}.targets div{border-bottom:1px solid var(--line2)}.targets div:nth-child(even){border-right:0}.targets div:last-child{grid-column:1/-1;border-bottom:0}
+  .targets div{padding:18px 14px 20px}.targets .v{gap:6px}.targets .v s{font-size:15px}.targets .v i{font-size:14px}.targets .v strong{font-size:28px}
+}
+@media print{.bleed,#film .film.bleed{width:auto;margin-left:0}.saw-stats,.targets{break-inside:avoid}}
+/* bus line */
+#bus{position:fixed;left:38px;top:84px;bottom:48px;width:12px;z-index:15;display:none}
+@media(min-width:1240px){#bus{display:block}}
+#bus .rail-l{position:absolute;left:5px;top:0;bottom:0;width:2px;background:var(--line2)}
+#bus .lit{position:absolute;left:5px;top:0;width:2px;height:0;background:var(--violet);box-shadow:0 0 8px rgba(169,139,255,.6)}
+#bus .node{position:absolute;left:0;width:12px;height:12px;margin-top:-6px;border:2px solid var(--line);background:var(--bg);border-radius:2px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+#bus .node.on{border-color:var(--violet);background:var(--violet);box-shadow:0 0 10px rgba(169,139,255,.7)}
+#bus .node span{position:absolute;left:20px;top:-4px;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2);opacity:0;transition:opacity .15s;pointer-events:none}
+#bus .node:hover span,#bus .node.cur span{opacity:1}
+#bus .node.cur span{color:var(--violet)}
+#bus .cap{position:absolute;left:-6px;top:-30px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.14em;color:var(--mute2);white-space:nowrap}
+/* framed rail cards */
+.rail>.card{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 16px 14px}
+.w2 .li,.w2 .mail{filter:brightness(.9)}
+.rail{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:80px}
+.count{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.count b{color:var(--ink);font-weight:500}
+
+/* mobile */
+@media(max-width:900px){
+  .wrap{padding:0 20px}
+  section{padding:80px 0 64px}
+  .g2,.g3,.keep,.cycle{grid-template-columns:1fr}
+  .sixty{grid-template-columns:1fr;gap:12px}.sixty ol{grid-template-columns:1fr;gap:14px}
+  .clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:-20px;padding-right:20px}
+  .clip{flex:none;width:62vw;scroll-snap-align:start}
+  .film .sound{padding:14px}.film .sound span{font-size:11px;padding:10px 14px}
+  #lb{padding:12px}#lb .box{grid-template-columns:1fr;overflow-y:auto;max-height:100%}
+  #lb video{height:62vh;max-width:100%;margin:0 auto}
+  #lb .nav{display:none}
+  .arrows{display:none}
+  .rail>.card{max-width:88vw;max-height:620px}
+  .w2 .mail .body{margin:10px}.w2 .mail .in{padding:16px}.w2 .mail .ctas{padding:6px 16px 18px}
+  .w2 .slot,.w2 .slot.wide,.w2 .mail,.w2 .day{width:min(88vw,540px)!important}
+  .steps li{grid-template-columns:1fr;gap:2px}
+  table{font-size:13px}th,td{padding:8px 6px}
+  .scroll-x{overflow-x:auto}
+  .strip img{height:260px}
+  nav .me{display:none}
+  .part{flex-wrap:wrap}.part .go{margin-left:0;width:100%}
+  .onepager{grid-template-columns:1fr!important}
+  .calwrap .cal{min-width:0}
+  .w2 .cal .hd{display:none}
+  .w2 .cal .wk{grid-template-columns:1fr!important}
+  .w2 .cal .d{min-height:0}
+  .herostrip{gap:6px}.herostrip button{width:17vw}
+  br.dk,span.dk{display:none}
+}
+
+/* week 2 mockups, scoped */
+.w2 .slot{width:410px}
+.w2 .slot.wide{width:540px}
+.w2 .day{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;color:var(--mute);margin-bottom:8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.w2 .day::after{content:none;color:var(--violet);font-size:9px;border:1px solid var(--line);padding:2px 6px;border-radius:4px}
+.w2 .why{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.45}
+.w2 video,.w2 img.media{display:block;width:100%;background:#100E16}
+.w2 .r45{aspect-ratio:4/5;object-fit:cover}
+.w2 .r169{aspect-ratio:16/9;object-fit:cover}
+.w2 .x{background:#000;border:1px solid #2F3336;border-radius:16px;padding:14px 16px;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#E7E9EA}
+.w2 .x .head{display:flex;gap:10px;align-items:flex-start}
+.w2 .av{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;background:#0B0A0F;border:1px solid #2F3336}
+.w2 .x .name{font-weight:700;font-size:15px}
+.w2 .x .handle{color:#71767B;font-size:15px;font-weight:400}
+.w2 .x .text{font-size:15px;line-height:1.35;white-space:pre-line;margin:4px 0 10px}
+.w2 .x .media-wrap{border:1px solid #2F3336;border-radius:14px;overflow:hidden}
+.w2 .x .bar{display:flex;justify-content:space-between;color:#71767B;font-size:13px;margin-top:10px;padding-right:30px}
+.w2 .x .thread{border-left:2px solid #2F3336;margin-left:19px;padding-left:20px;margin-top:8px}
+.w2 .x .reply{display:flex;gap:10px;margin-top:12px}
+.w2 .x .reply .av{width:32px;height:32px}
+.w2 .x .card{border:1px solid #2F3336;border-radius:14px;overflow:hidden}
+.w2 .x .card .meta{padding:10px 12px;font-size:13px;color:#71767B;border-top:1px solid #2F3336}
+.w2 .x .card .meta b{display:block;color:#E7E9EA;font-weight:400;font-size:15px}
+.w2 .li{background:#fff;color:#191919;border-radius:10px;border:1px solid #e0dfdc;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+.w2 .li .head{display:flex;gap:10px;padding:12px 16px 0}
+.w2 .li .av{width:48px;height:48px;border:none}
+.w2 .li .name{font-weight:600;font-size:14px}
+.w2 .li .meta{font-size:12px;color:#666;line-height:1.35}
+.w2 .li .text{font-size:14px;line-height:1.45;padding:10px 16px 12px;white-space:pre-line}
+.w2 .li .bar{display:flex;justify-content:space-around;border-top:1px solid #e8e8e8;padding:10px 0;color:#666;font-size:13px;font-weight:600}
+.w2 .spec{background:#0A0A0B;aspect-ratio:16/9;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(#221F2B 1px,transparent 1px),linear-gradient(90deg,#221F2B 1px,transparent 1px);background-size:28px 28px}
+.w2 .k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#A98BFF;text-transform:uppercase}
+.w2 .spec .big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.05;color:#EFEDF5}
+.w2 .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.w2 .rows div{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#EFEDF5;border-top:1px solid #37333F;padding-top:6px}
+.w2 .rows span{display:block;color:#8C8C8C;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.w2 .cosense{position:relative;aspect-ratio:16/9;background:#000 url(assets/img/cosense-card.webp) right 4% center/auto 92% no-repeat}
+.w2 .cosense .over{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;background:transparent}
+.w2 .cosense .big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:28px;line-height:1.05}
+.w2 .cosense .rows{width:52%}
+.w2 .carousel{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.w2 .slide{width:256px;aspect-ratio:4/5;background:#0A0A0B;border:1px solid #37333F;border-radius:6px;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.w2 .slide .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:#6E6880;display:flex;justify-content:space-between;align-items:center}
+.w2 .slide .n img{width:16px;height:16px}
+.w2 .slide .h{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.08;margin-top:8px}
+.w2 .slide .b{font-size:12.5px;line-height:1.45;color:#C9C6D3}
+.w2 .slide .tag{position:absolute;bottom:8px;right:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7px;color:#6E6880;letter-spacing:.06em}
+.w2 .slide .bgimg{position:absolute;inset:auto -10% -6% auto;width:85%;opacity:.95}
+.w2 .wires{display:flex;flex-wrap:wrap;gap:6px}
+.w2 .wires span{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;border:1px solid #37333F;border-radius:3px;padding:3px 6px;color:#EFEDF5}
+.w2 .wires span.v{border-color:#A98BFF;color:#A98BFF}
+.w2 .carousel2{display:grid;grid-template-columns:repeat(3,300px);gap:30px 24px;margin-top:12px}
+.w2 .s2 .cv{width:300px;aspect-ratio:4/5;background:#0A0A0B;border:1px solid #37333F;border-radius:6px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.w2 .s2 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.75) 0%,rgba(10,10,11,.1) 16%,rgba(10,10,11,.15) 30%,rgba(10,10,11,.92) 100%)}
+.w2 .s2 .top,.w2 .s2 .bot,.w2 .s2 .mid{position:relative;z-index:1}
+.w2 .s2 .top{display:flex;justify-content:space-between;align-items:center}
+.w2 .s2 .top img{width:16px}
+.w2 .s2 .kk{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#A98BFF}
+.w2 .s2 .hh{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:27px;line-height:1.04}
+.w2 .s2 .hh.sm{font-size:20px}
+.w2 .s2 .huge{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:68px;line-height:.92;color:#A98BFF}
+.w2 .s2 .src{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9px;color:#6E6880;margin-top:6px;letter-spacing:.04em}
+.w2 .s2 .swipe{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;color:#A98BFF;margin-top:8px}
+.w2 .s2 .cta{display:inline-block;margin-top:10px;background:#A98BFF;color:#0A0A0B;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;padding:6px 9px;border-radius:3px}
+.w2 .s2 .diag{width:100%;height:auto}
+.w2 .s2 .pills{display:flex;flex-wrap:wrap;gap:7px;transform:rotate(-4deg);margin:0 -6px}
+.w2 .s2 .pills span{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;border:1px solid #F0A0BE;color:#F0A0BE;border-radius:3px;padding:5px 8px}
+.w2 .s2 .pills span:nth-child(3n){border-color:#F2C97D;color:#F2C97D}
+.w2 .s2 .pills span:nth-child(3n+1){border-color:#7ED0EA;color:#7ED0EA}
+.w2 .s2 .code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;line-height:1.55;color:#EFEDF5;background:#100E16;border:1px solid #221F2B;border-radius:4px;padding:10px 12px;white-space:pre;overflow:hidden}
+.w2 .s2 .code .c{color:#6E6880}
+.w2 .s2 .code .v{color:#A98BFF}
+.w2 .s2 .code .n{color:#F2C97D}
+.w2 .s2 .code .s{color:#7ED0EA}
+.w2 .s2 .prod{display:flex;align-items:flex-start;justify-content:center}
+.w2 .s2 .trig{font-size:12.5px;color:#8C8C8C;line-height:1.45;margin-top:8px;width:300px}
+.w2 .s2 .trig b{color:#EFEDF5;font-weight:600}
+.w2 .s2 .bd{font-family:Manrope,system-ui,sans-serif;font-size:12.5px;line-height:1.38;color:#C9C5D6;margin-top:7px}
+.w2 .s2 .bd b{color:#A98BFF;font-weight:600}
+.w2 .x .lk{color:#1D9BF0}
+.w2 .li .cm{border-top:1px solid #e0dfdc;padding:10px 14px;font-size:13px;color:#191919;display:flex;gap:8px;align-items:flex-start}
+.w2 .li .cm img{width:28px;height:28px;border-radius:50%}
+.w2 .li .cm .lk{color:#0a66c2}
+.w2 .sched{width:100%;max-width:1100px;border-collapse:collapse;margin-top:22px}
+.w2 .sched th,.w2 .sched td{text-align:left;padding:11px 12px;border-bottom:1px solid #221F2B;font-size:14px;line-height:1.45;vertical-align:top}
+.w2 .sched th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8C8C8C;font-weight:500}
+.w2 .sched td.t{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#A98BFF;white-space:nowrap}
+.w2 .sched td.c{font-weight:600;white-space:nowrap}
+.w2 .sched td.w{color:#C9C5D6}
+.w2 .loop{display:flex;gap:0;margin-top:26px;max-width:1100px}
+.w2 .loop div{flex:1;border:1px solid #37333F;padding:14px 16px;font-size:13px;color:#C9C5D6;line-height:1.45;position:relative}
+.w2 .loop div+div{border-left:none}
+.w2 .loop b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF;margin-bottom:6px;font-weight:500}
+.w2 .journey{display:flex;gap:12px;margin-top:26px;max-width:1240px;flex-wrap:wrap}
+.w2 .journey .st{flex:1;min-width:200px;background:#100E16;border:1px solid #37333F;border-radius:8px;padding:14px 16px}
+.w2 .journey .st .when{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF}
+.w2 .journey .st .ttl{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:18px;margin:6px 0 6px}
+.w2 .journey .st p{font-size:13px;color:#C9C5D6;line-height:1.45}
+.w2 .journey .ar{align-self:center;color:#6E6880;font-family:"IBM Plex Mono",monospace}
+.w2 .mail .num{display:flex;gap:12px;margin-top:12px}
+.w2 .mail .num .n{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#A98BFF;font-size:12px;padding-top:2px}
+.w2 .mail .num p{font-size:14px;line-height:1.5;color:#C9C6D3}
+.w2 .mail .num b{color:#EFEDF5}
+.w2 .ill{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.08em;color:#0A0A0B;background:#F2C97D;padding:2px 6px;border-radius:3px;margin-bottom:6px}
+.w2 .ig{background:#000;color:#F5F5F5;border:1px solid #262626;border-radius:10px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.w2 .ig .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.w2 .ig .hd img{width:32px;height:32px;border-radius:50%;background:#0B0A0F;border:1px solid #333}
+.w2 .ig .hd span{font-weight:400;color:#A8A8A8;font-size:13px}
+.w2 .ig .icons{display:flex;gap:14px;padding:10px 12px 4px;font-size:20px}
+.w2 .ig .dots{text-align:center;color:#0095F6;font-size:10px;letter-spacing:3px;padding-top:6px}
+.w2 .ig .cap{padding:4px 12px 14px;font-size:14px;line-height:1.45;white-space:pre-line}
+.w2 .ig .cap b{font-weight:600}
+.w2 .ig .tag{color:#E0F1FF}
+.w2 .ig .lk{color:#E0F1FF}
+.w2 .ig .slidebox{position:relative}
+.w2 .ig .count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);font-size:12px;padding:3px 8px;border-radius:12px}
+.w2 .phone{width:300px;border-radius:30px;border:8px solid #1b1b1f;overflow:hidden;position:relative;background:#000}
+.w2 .phone video{aspect-ratio:9/16;object-fit:cover}
+.w2 .phone .ov{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 18px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;font-size:13px;line-height:1.4;pointer-events:none}
+.w2 .phone .ov b{font-size:14px}
+.w2 .phone .ov .sub2{color:#ddd;font-size:12px;margin-top:4px}
+.w2 .phone .side{position:absolute;right:10px;bottom:120px;display:flex;flex-direction:column;gap:16px;font-size:20px;color:#fff;text-align:center;pointer-events:none}
+.w2 .yt{background:#0F0F0F;color:#F1F1F1;border-radius:12px;padding:16px;font-family:Roboto,-apple-system,"Segoe UI",Arial,sans-serif;width:100%;max-width:1100px}
+.w2 .yt .ch{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.w2 .yt .ch img{width:56px;height:56px;border-radius:50%;background:#000;border:1px solid #333}
+.w2 .yt .ch b{font-size:20px}
+.w2 .yt .ch span{display:block;color:#AAA;font-size:13px}
+.w2 .yt .tabs{display:flex;gap:22px;border-bottom:1px solid #303030;font-size:14px;color:#AAA;padding-bottom:10px;margin-bottom:14px}
+.w2 .yt .tabs .on{color:#F1F1F1;border-bottom:2px solid #F1F1F1;padding-bottom:9px}
+.w2 .yt .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.w2 .yt .shelf img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block}
+.w2 .yt .shelf .t{font-size:13.5px;line-height:1.3;margin-top:8px;font-weight:500}
+.w2 .yt .shelf .v{font-size:12px;color:#AAA;margin-top:2px}
+.w2 .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;max-width:1240px}
+.w2 .needs .nd{background:#100E16;border:1px solid #37333F;border-radius:8px;padding:16px 18px}
+.w2 .needs .nd .k{margin-bottom:8px}
+.w2 .needs ul{padding-left:16px}
+.w2 .needs li{font-size:13.5px;line-height:1.5;color:#C9C5D6;margin-bottom:5px}
+.w2 .needs li b{color:#EFEDF5;font-weight:600}
+.w2 .site{background:#0A0A0B;border:1px solid #37333F;border-radius:8px;overflow:hidden;width:620px;font-family:"Space Grotesk",system-ui,sans-serif}
+.w2 .site .bar{background:#1b1a20;padding:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#8C8C8C;display:flex;gap:8px;align-items:center}
+.w2 .site .bar i{width:9px;height:9px;border-radius:50%;background:#37333F;display:inline-block}
+.w2 .site .row{display:flex;align-items:center;gap:18px;padding:16px 20px;border-top:1px solid #37333F}
+.w2 .site .copy{font-size:13px;font-weight:500;color:#EFEDF5}
+.w2 .site .fine{font-size:11px;color:#6E6880;font-family:Manrope,system-ui,sans-serif}
+.w2 .site .fld{margin-left:auto;display:flex;gap:12px;border-bottom:1px solid #37333F;padding-bottom:6px;width:240px;font-size:13px}
+.w2 .site .fld span{color:#6E6880;flex:1}
+.w2 .site .done{font-size:12px;color:#A98BFF;padding:0 20px 14px;font-family:Manrope,system-ui,sans-serif}
+.w2 .site .new{padding:20px}
+.w2 .site .new .k{margin-bottom:6px}
+.w2 .site .new h4{font-size:22px;line-height:1.15;color:#EFEDF5;margin-bottom:6px}
+.w2 .site .new p{font-family:Manrope,system-ui,sans-serif;font-size:13.5px;color:#C9C5D6;line-height:1.45}
+.w2 .site .inp{display:flex;gap:8px;margin-top:14px}
+.w2 .site .inp div{flex:1;border:1px solid #37333F;border-radius:4px;padding:10px 12px;font-size:13px;color:#6E6880;font-family:Manrope,system-ui,sans-serif}
+.w2 .site .inp b{background:#A98BFF;color:#0A0A0B;border-radius:4px;padding:10px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.w2 .site .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.w2 .site .chips span{border:1px solid #37333F;border-radius:14px;padding:5px 10px;font-family:Manrope,system-ui,sans-serif;font-size:12px;color:#C9C5D6}
+.w2 .site .chips span.on{border-color:#A98BFF;color:#A98BFF}
+.w2 .site .ok{margin-top:14px;border:1px solid #A98BFF;border-radius:6px;padding:12px 14px;font-family:Manrope,system-ui,sans-serif;font-size:13px;color:#EFEDF5}
+.w2 .site .ok b{color:#A98BFF}
+.w2 .tagnow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:3px;background:#37333F;color:#EFEDF5;margin-bottom:8px}
+.w2 .tagnew{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:3px;background:#A98BFF;color:#0A0A0B;margin-bottom:8px}
+.w2 .cal{width:100%;max-width:1290px;margin-top:22px}
+.w2 .cal .wk{display:grid;grid-template-columns:150px repeat(7,1fr);gap:6px;margin-bottom:6px}
+.w2 .cal .hd div{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8C8C8C;padding:0 4px}
+.w2 .cal .wl{background:#100E16;border:1px solid #37333F;border-radius:6px;padding:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:14px;line-height:1.2}
+.w2 .cal .wl span{display:block;margin-top:8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.08em;font-weight:500;padding:2px 6px;border-radius:3px;width:max-content}
+.w2 .cal .wl .made{background:#A98BFF;color:#0A0A0B}
+.w2 .cal .wl .planned{background:#37333F;color:#EFEDF5}
+.w2 .cal .d{background:#0E0D12;border:1px solid #221F2B;border-radius:6px;padding:6px;min-height:118px}
+.w2 .cal .d .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;color:#6E6880;margin-bottom:4px}
+.w2 .cal .c{border-left:3px solid;padding:3px 5px;margin-bottom:4px;background:#15131B;border-radius:2px;font-size:11px;line-height:1.25;color:#C9C5D6}
+.w2 .cal .c b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:8.5px;letter-spacing:.06em;font-weight:500;display:block;text-transform:uppercase}
+.w2 .cal .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;color:#8C8C8C}
+.w2 .cal .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.w2 .cal .c .pt{display:block;font-style:normal;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.06em;color:#6E6880;text-transform:uppercase;margin-top:2px}
+.w2 .pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px;max-width:1290px}
+.w2 .pillars div{border:1px solid #37333F;border-radius:6px;padding:10px 12px;font-size:12.5px;color:#C9C5D6;line-height:1.4}
+.w2 .pillars b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF;margin-bottom:4px;font-weight:500}
+.w2 .mail{background:#F4F3F7;border-radius:10px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1b1a20;width:620px}
+.w2 .mail .chrome{background:#fff;border-bottom:1px solid #e3e1ea;padding:12px 18px;font-size:13px;color:#555;line-height:1.6}
+.w2 .mail .chrome b{color:#1b1a20}
+.w2 .mail .body{background:#0A0A0B;color:#EFEDF5;margin:18px;border-radius:8px;overflow:hidden;font-family:Manrope,system-ui,sans-serif}
+.w2 .mail .top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #221F2B}
+.w2 .mail .top img{height:22px}
+.w2 .mail .hero{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.w2 .mail .in{padding:22px 26px 8px}
+.w2 .mail h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:26px;line-height:1.1;margin:8px 0 6px}
+.w2 .mail .block{border-top:1px solid #221F2B;padding:16px 0}
+.w2 .mail .block p,.w2 .mail .block li{font-size:14px;line-height:1.55;color:#C9C6D3}
+.w2 .mail ul{padding-left:18px}
+.w2 .mail .ph{color:#F2C97D;font-style:italic}
+.w2 .mail .ctas{display:flex;gap:10px;flex-wrap:wrap;padding:6px 26px 24px}
+.w2 .mail .btn{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:4px;border:1px solid #A98BFF;color:#A98BFF}
+.w2 .mail .btn.p{background:#A98BFF;color:#0A0A0B}
+.w2 .mail .foot{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;color:#6E6880;padding:14px 26px;border-top:1px solid #221F2B}
+.w2 .mail .lede{font-size:15px;line-height:1.55;color:#EFEDF5;margin-bottom:6px}
+.w2 .mail .prodrow{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
+.w2 .mail .prodrow img{width:110px;flex:none}
+.w2 .mail .prodrow b{font-size:15px}
+.w2 .mail .mcode{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;line-height:1.6;background:#100E16;border:1px solid #221F2B;border-radius:4px;padding:10px 12px;margin-top:8px;color:#EFEDF5;white-space:pre;overflow:hidden}
+.w2 .mail .block .k{margin-bottom:6px}
+.w2 .dc{background:#313338;border-radius:8px;font-family:"gg sans","Noto Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#DBDEE1;overflow:hidden}
+.w2 .dc .ch{background:#2B2D31;padding:10px 16px;font-weight:600;font-size:15px;color:#F2F3F5;border-bottom:1px solid #1F2023}
+.w2 .dc .ch span{color:#80848E;font-weight:400}
+.w2 .dc .msg{display:flex;gap:14px;padding:14px 16px}
+.w2 .dc .msg .av{width:40px;height:40px;border:none}
+.w2 .dc .nm{font-weight:600;color:#C4B5FF;font-size:15px}
+.w2 .dc .nm small{color:#949BA4;font-weight:400;font-size:12px;margin-left:6px}
+.w2 .dc .app{background:#5865F2;color:#fff;font-size:10px;font-weight:600;border-radius:3px;padding:1px 4px;margin-left:4px;vertical-align:2px}
+.w2 .dc .t{font-size:15px;line-height:1.4;white-space:pre-line;margin-top:2px}
+.w2 .dc .emb{margin-top:8px;border-left:4px solid #A98BFF;background:#2B2D31;border-radius:4px;padding:10px 14px;max-width:440px}
+.w2 .dc .emb b{color:#fff}
+.w2 .dc .emb img{width:100%;border-radius:4px;margin-top:8px}
+.w2 .dc .reacts{display:flex;gap:6px;margin-top:8px}
+.w2 .dc .reacts span{background:#2B2D31;border:1px solid #3F4147;border-radius:8px;padding:2px 8px;font-size:13px}
+.w2 .dc .ev{margin:14px 16px 16px;background:#2B2D31;border-radius:8px;padding:14px}
+.w2 .dc .ev .when{color:#23A55A;font-size:12px;font-weight:600;text-transform:uppercase}
+.w2 .dc .ev .ttl{color:#fff;font-weight:700;font-size:17px;margin:4px 0}
+.w2 .dc .ev .meta{font-size:13px;color:#B5BAC1}
+.w2 .dc .ev .go{display:inline-block;margin-top:10px;background:#4E5058;color:#fff;font-size:13px;padding:6px 12px;border-radius:4px}
+.w2 .report{background:#100E16;border:1px solid #37333F;border-radius:10px;padding:26px 28px;width:100%;max-width:1100px}
+.w2 .report table{width:100%;border-collapse:collapse;margin-top:12px}
+.w2 .report th,.w2 .report td{text-align:left;padding:9px 10px;border-bottom:1px solid #221F2B;font-size:13.5px}
+.w2 .report th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8C8C8C;font-weight:500}
+.w2 .report td.n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.w2 .report td.empty{color:#37333F;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.w2 .report .grp td{color:#A98BFF;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding-top:18px}
+.w2 .report .dec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.w2 .report .dec div{border:1px dashed #37333F;border-radius:6px;padding:12px 14px;font-size:13px;color:#8C8C8C;min-height:70px}
+.w2 .report .dec b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;color:#EFEDF5;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+.w2 .utm{margin-top:18px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#8C8C8C;line-height:1.8}
+.w2 .utm b{color:#EFEDF5;font-weight:500}
+.w2 .mail{width:620px}
+.w2 .why{max-width:540px}
+.deeper{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
+.deeper a{display:block;border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px;text-decoration:none;color:var(--ink);background:var(--panel);transition:border-color .15s}
+.deeper a:hover,.deeper a:focus-visible{border-color:var(--violet)}
+.deeper span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.deeper b{display:block;font-family:"Space Grotesk",sans-serif;font-size:20px;margin:8px 0 6px}
+.deeper i{font-style:normal;font-size:14px;color:var(--mute);line-height:1.45;display:block}
+@media(max-width:760px){.deeper{grid-template-columns:1fr}}
+#chips{display:none}
+</style>
+<style id="noget">img,video,canvas,#carousel,.mini{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}</style>
+<script id="noget-js">(function(){function m(v){v.setAttribute('controlsList','nodownload noplaybackrate noremoteplayback');v.disablePictureInPicture=true;v.setAttribute('disablePictureInPicture','');v.setAttribute('disableRemotePlayback','')}function all(r){(r.querySelectorAll?r:document).querySelectorAll('video').forEach(m);if(r.tagName==='VIDEO')m(r)}document.addEventListener('contextmenu',function(e){if(e.target.closest('img,video,canvas,picture,.mini,#carousel,[style*="background-image"]'))e.preventDefault()},true);document.addEventListener('dragstart',function(e){if(e.target.closest('img,video,canvas'))e.preventDefault()},true);function go(){all(document);new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)all(n)})})}).observe(document.body,{childList:true,subtree:true})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();</script>
+</head>
+<body>
+
+<!-- ============ EDIT HERE ON MONDAY ============
+  MEDIA: videos travel with the page in media/ (web versions, 720 px). Free Vimeo has no
+  unlisted option, so nothing is hosted elsewhere. A Vimeo link would still become a player.
+  DRAFT: true shows the yellow notes for Vicent. Set it to false before sending.
+================================================ -->
+<script>
+const DRAFT = false;
+const V = "media/"; // web versions (720 px, faststart) that travel with the page
+const MEDIA = {
+  film: "media/film.mp4", // replace the file with the final film; length updates itself
+  filmPoster: "assets/img/poster-film.webp",
+  C1: {v916: V+"C1_hardware-is-hard_9x16.mp4",   v45: V+"C1_hardware-is-hard_4x5.mp4"},
+  C2: {v916: V+"C2_cars-before-bosch_9x16.mp4",  v45: V+"C2_cars-before-bosch_4x5.mp4"},
+  C3: {v916: V+"C3_trust-no-one_9x16.mp4",       v45: V+"C3_trust-no-one_4x5.mp4"},
+  C4: {v916: V+"C4_people-who-care_9x16.mp4",    v45: V+"C4_people-who-care_4x5.mp4"},
+  C5: {v916: V+"C5_david-and-goliath_9x16.mp4",  v45: V+"C5_david-and-goliath_4x5.mp4"}
+};
+const C = ""; // everything lives inside this folder
+</script>
+
+<nav><div class="wrap">
+  <a href="#film">Film</a><a href="#saw">What I saw</a><a href="#clips">Clips</a><a href="#plan">30-day plan</a><a href="#week2">Week 2</a><a href="#who">About</a>
+  <span class="me mono">Vicent Parra Ibiza</span>
+</div><div id="progress"></div></nav>
+
+
+<!-- COVER + 60 SECONDS -->
+<section id="cover"><div class="grid-bg"></div><div class="wrap">
+  <div class="label">Growth, Brand &amp; Marketing<span class="dk"> · application</span> · 21 Dec 2026</div>
+  <h1 style="margin-top:18px">Week one at coprod,<br>a week early.</h1>
+  <p class="lead" style="margin-top:22px">On our call you said content production is the first thing you'd hand over. Here is a week of it, made over a weekend from coprod's public material.</p>
+  <div class="herostrip" id="herostrip"></div>
+  <p class="inv">1 film · 5 clips × 2 formats · 10 posts and emails, mocked up · 9-slide carousel · Build Log #1 · 30-day calendar, 89 pieces · Monday report</p>
+  <div class="sixty">
+    <div class="label">If you have 60 seconds <span style="color:var(--mute2)">· the whole page takes about 5 minutes</span></div>
+    <ol>
+      <li><b>01 · FILM</b>A <span class="flen">69-second</span> film for the home page, ending on the co:sense pre-order.</li>
+      <li><b>02 · CLIPS</b>Five clips from Loïc's episode, cut and captioned, each with its post.</li>
+      <li><b>03 · PLAN</b>30 days, with week 2 already made: every post, the Build Log, the Discord and the Monday report.</li>
+    </ol>
+  </div>
+  <div class="cta-row"><a class="btn p" href="#film">▶ Watch the film</a><a class="btn" href="#week2">See week 2</a></div>
+  <p class="small" style="margin-top:18px">Made by Vicent Parra Ibiza · 5 years of brand content · last year in-house at Livo: 10M+ views, mostly organic. <a href="#who">More →</a></p>
+</div></section>
+
+<!-- 01 FILM -->
+<section id="film"><div class="wrap">
+  <div class="label">01 · Landing film</div>
+  <h2>The nervous system of the robot.</h2>
+  <p class="lead">coprod.co has no film yet, and the co:sense pre-order only has stills. This one is for the home page and ends on the pre-order.</p>
+  <div class="film bleed" id="filmbox"></div>
+  <div class="spec-line">
+    <span><b>Length</b><span class="flens">69 s</span></span><span><b>Format</b>1920 × 1080 · 25 fps</span><span><b>Placement</b>coprod.co home</span><span><b>Call to action</b>co:sense pre-order</span>
+    <span><b>Made from</b>simulator capture, launch and garage footage, <span class="tip" tabindex="0" data-tip="Rendered in Blender from the co:sense 3D model that coprod.co itself loads in the browser. No detail invented." data-src="coprod.co|https://coprod.co">coprod's own 3D model of co:sense</span></span>
+  </div>
+</div></section>
+
+<!-- 00 WHAT I SAW -->
+<section id="saw"><div class="wrap">
+  <div class="label">02 · What I saw</div>
+  <h2 class="saw-h">The work is world&#8209;class.<br><span>Most people never see the bench.</span></h2>
+  <p class="lead">Before making anything, I went through every public coprod channel. Four numbers tell the story.</p>
+  <div class="saw-stats">
+    <div class="saw-stat"><div class="n">62</div><p>members in the <span class="tip" tabindex="0" data-tip="Members shown on the invite on 17 Dec 2026. #announcements had no posts when I joined on 19 Dec." data-src="coprod.co/community|https://coprod.co/community">Discord</span>. #announcements has no posts yet.</p></div>
+    <div class="saw-stat"><div class="n">3,882</div><p>followers on <span class="tip" tabindex="0" data-tip="Followers of @coprod_Inc on 17 Dec 2026. Most recent posts are reposts." data-src="x.com/coprod_Inc|https://x.com/coprod_Inc">@coprod_Inc</span>. The feed is mostly reposts.</p></div>
+    <div class="saw-stat"><div class="n">20</div><p>YouTube subscribers. One Short so far.</p></div>
+    <div class="saw-stat hi"><div class="n">116k+</div><p>views on <span class="tip" tabindex="0" data-tip="The launch video was posted on Vincent Nguyen's own X account, not the company's, and passed 116k views." data-src="x.com/vincentslab|https://x.com/vincentslab/status/2124910920350749044">Vincent's launch video</span>, posted on his own X account, not the company's.</p></div>
+  </div>
+  <p class="saw-so">The audience is there. It follows the people and the footage from the bench, not the brand account.</p>
+  <div class="bet">
+    <div class="label">My bet</div>
+    <p class="big">Every week, what gets built becomes a film, a clip, a post and an email.</p>
+    <p class="small">Everything below is that bet, already made.</p>
+  </div>
+</div></section>
+
+<!-- 02 CLIPS -->
+<section id="clips"><div class="wrap">
+  <div class="label">03 · Five podcast clips</div>
+  <h2>One episode, five ideas, five posts.</h2>
+  <p class="lead">Cut from <span class="tip" tabindex="0" data-tip="VENTURES with Viraj Acharya: “Competing With China On Open-source Robotics”. Every cut is timestamped: open a clip to see where it comes from." data-src="YouTube|https://www.youtube.com/watch?v=LceIzcM2O0k">Loïc's VENTURES episode</span>. In order: what coprod does, why that model, why trust it, who it hires, where it's going.</p>
+  <div class="toolbar">
+    <div class="seg" id="fmt"><button class="on" data-f="v916">9:16 · Reels, Shorts</button><button data-f="v45">4:5 · Feed</button></div>
+    <span class="small" id="hint">Hover to preview. Click to watch with sound and read the post.</span>
+  </div>
+  <div class="clips" id="cliplist"></div>
+  <p class="small" style="margin-top:22px">Four more cuts are ready as reserves: the paint roller, build it open, a SendCutSend for Europe, and the machines built an hour away in the Jura.</p>
+</div></section>
+
+<!-- LOIC'S VOICE -->
+<section id="voice"><div class="wrap">
+  <div class="label">In Loïc's words</div>
+  <blockquote>“You give them the stack open, and they can see it, and <em>they can fork it.</em>”</blockquote>
+  <div class="cite">Loïc Delineau, CEO · VENTURES podcast · <a href="https://www.youtube.com/watch?v=LceIzcM2O0k&t=3253s" target="_blank" rel="noopener">from 54:13 →</a></div>
+  <p class="lead">Openness is already the strategy. The next 30 days make it visible.</p>
+</div></section>
+
+<!-- 03 PLAN -->
+<section id="plan"><div class="wrap">
+  <div class="label">04 · First 30 days</div>
+  <h2>Turn the build-in-public story into a weekly engine.</h2>
+  <p class="lead">One goal: pre-orders, quote requests and builders in the Discord before the <span class="tip" tabindex="0" data-tip="Commercial launch in early 2027; co:sense pre-orders ship in February 2027." data-src="Press release and shop|https://www.prnewswire.com/news-releases/coprod-raises-6m-to-make-robot-hardware-as-easy-to-build-as-software-302947694.html">2027 launch</span>. </p>
+  <div class="targets bleed" aria-label="Targets for day 30">
+    <div><b>Discord</b><span class="v"><s>62</s><i>→</i><strong class="tip" tabindex="0" data-tip="More than double: every channel and every event points here.">150</strong></span></div>
+    <div><b>Instagram</b><span class="v"><s>123</s><i>→</i><strong class="tip" tabindex="0" data-tip="Recuts only, but a small base: three Reels a week can double it.">250</strong></span></div>
+    <div><b>YouTube</b><span class="v"><s>20</s><i>→</i><strong class="tip" tabindex="0" data-tip="It compounds through search: the bet is month six, not month one.">100</strong></span></div>
+    <div><b>X</b><span class="v"><s>3,882</s><i>→</i><strong class="tip" tabindex="0" data-tip="Native posts instead of reposts, plus founder amplification.">4,500</strong></span></div>
+    <div><b>LinkedIn</b><span class="v"><s>2,479</s><i>→</i><strong class="tip" tabindex="0" data-tip="Founder posts tag the page.">2,850</strong></span></div>
+  </div>
+  <p class="small targets-cap">17 Dec 2026, public profiles → proposed target for day 30, reset with week-1 data. Hover or tap a target for the reasoning. Build Log: baseline in week 1.</p>
+
+  <!-- 3.1 -->
+  <div class="part"><span class="num">4.1</span><h3>The weekly engine: the bench is the content</h3></div>
+  <p class="lead" style="margin-top:18px">coprod already builds in the open: the garage, the boards, the simulator. I turn it into a weekly habit the engineers barely notice. I take the footage and notes; they keep building.</p>
+  <div class="cycle">
+    <div><span class="k">Mon</span><b>Measure</b><p>The one-page report. Keep, stop, try.</p></div>
+    <div><span class="k">Mon–Tue</span><b>Capture</b><p>15 minutes with one engineer. Phone footage of what's on the bench.</p></div>
+    <div><span class="k">Tue–Wed</span><b>Make</b><p>Clip, post, spec card, recuts. One idea per piece, specs in plain sight.</p></div>
+    <div><span class="k">Wed–Fri</span><b>Ship</b><p>X daily, LinkedIn with the founders, Build Log every second Thursday.</p></div>
+    <div><span class="k">Thu</span><b>Gather</b><p>Office hours or a challenge in the Discord. It becomes next week's clip.</p></div>
+  </div>
+  <div class="deeper">
+    <a href="plan.html"><span>Detail</span><b>The 30 days in detail</b><i>Calendar of 89 pieces, Monday report, what I need from the team →</i></a>
+    <a href="#" data-c="docs/30-day-plan-one-page.pdf"><span>PDF</span><b>The plan on one page</b><i>To print or forward →</i></a>
+  </div>
+
+
+
+  <!-- 3.2 WEEK 2 -->
+  <div class="part" id="week2"><span class="num">4.2</span><h3>Week 2, already made</h3><a class="go" href="#" data-c="week2/index.html">See the whole week →</a></div>
+  <p class="small">Not ideas: four pieces from the week itself, as each feed would show them. Every channel and the email journey are on the full page.</p>
+  <div class="rail-head" style="margin-top:18px">
+    <div class="chips" id="chips"><button class="on" data-ch="all">All</button><button data-ch="x">X</button><button data-ch="li">LinkedIn</button><button data-ch="mail">Build Log</button><button data-ch="dc">Discord</button><button data-ch="ig">Instagram</button></div>
+    <div class="arrows"><span class="count" id="rcount"></span><button id="rl" aria-label="Previous">←</button><button id="rr" aria-label="Next">→</button></div>
+  </div>
+  <div class="rail w2" id="rail">
+<div class="card" data-ch="x">
+  <div class="slot">
+    <div class="day">Mon · clip</div>
+    <div class="x">
+      <div class="head"><img loading="lazy" decoding="async" class="av" src="assets/img/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">Hardware is hard.
+Wiring it shouldn't be.
+
+One bus. One clock. One API.</div>
+        <div class="media-wrap"><video class="r45" controls muted playsinline preload="none" poster="assets/img/poster-c1.webp" src="media/C1_hardware-is-hard_4x5.mp4"></video></div>
+        <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Views</span></div>
+      </div></div>
+    </div>
+    <div class="why">Opens the week with the product in Loïc's own words. Native video, not a YouTube link.</div>
+  </div>
+</div>
+<div class="card" data-ch="li">
+  <div class="slot wide">
+    <div class="day">Wed · founder post, drafted for Loïc</div>
+    <div class="li">
+      <div class="head"><img loading="lazy" decoding="async" class="av" src="assets/img/avatar-loic.webp" alt=""><div>
+        <div class="name">Loïc Delineau</div>
+        <div class="meta">CEO at coprod<br>1d · 🌐</div>
+      </div></div>
+      <div class="text">Carmakers used to build almost every part themselves.
+
+Then suppliers like Bosch made standard modules, and carmakers started buying them instead.
+
+Robotics is still in the before. Every team rebuilds power, sensing and motor control, then spends months making them talk to each other.
+
+That is what we are building at coprod: the standard modules. One bus, one clock, one API.
+
+The first one, co:sense, is open for pre-order. Link in the comments.
+
+The full conversation is on VENTURES. Clip below.</div>
+      <video class="r45" controls muted playsinline preload="none" poster="assets/img/poster-c2.webp" src="media/C2_cars-before-bosch_4x5.mp4"></video>
+      <div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+      <div class="cm"><img loading="lazy" decoding="async" src="assets/img/avatar-loic.webp" alt=""><div><b>Loïc Delineau</b> · Author<br>Pre-order co:sense: <span class="lk">shop.coprod.co/products/co-sensor-1</span><br>Full episode on VENTURES: <span class="lk">youtube.com/watch?v=LceIzcM2O0k</span></div></div>
+    </div>
+    <div class="why">Reach lives in the founders' profiles. I draft from what Loïc already said on the podcast; he edits and posts. Links go in the first comment, so the post itself stays native.</div>
+  </div>
+</div>
+<div class="card" data-ch="mail">
+  <div>
+    <div class="day" style="width:620px">Thu · Build Log #1 · 15:00</div>
+    <div class="mail">
+      <div class="chrome"><b>Build Log · coprod</b> &lt;buildlog@coprod.ch&gt;<br>Subject: <b>Build Log #1: from a garage in the Alps to co:sense</b><br><span style="color:#888">Preview: A biped, a $6M round, and the first module you can order.</span></div>
+      <div class="body">
+        <div class="top"><img loading="lazy" decoding="async" src="assets/img/coprod-mark.svg" alt=""><span class="k">Build Log · #1 · December</span></div>
+        <img loading="lazy" decoding="async" class="hero" src="assets/img/team-garage.webp" alt="">
+        <div class="in">
+          <h3>It started in a garage in the Alps. Now the first module is open for pre-order.</h3>
+          <p class="lede">The founders built a biped in their parents' garage to prove one idea: robot parts should just work together. Now co:sense, the first piece of co:system, can sit on your bench. Here is what shipped, what broke, and what is next. Three minutes.</p>
+
+          <div class="block"><div class="k">01 · Shipped</div>
+            <div class="prodrow"><img loading="lazy" decoding="async" src="assets/img/cosense-card.webp" alt=""><div>
+              <b>co:sense is open for pre-order.</b>
+              <p>9-axis AHRS with fusion on board, on EtherCAT. 37 × 38 × 10 mm. Shipping February 2027.</p>
+              <span class="btn p" style="display:inline-block;margin-top:8px">Pre-order co:sense</span>
+            </div></div>
+            <p style="margin-top:12px">Also: our $6M pre-seed, led by Founderful and PROTOTYPE. It pays for a prototyping workshop in Lausanne, where a build cycle drops from two weeks to 24 hours, plus full datasheets and digital-twin models for every module.</p></div>
+
+          <div class="block"><div class="k">02 · Under the hood</div>
+            <p>This is what reading an IMU looks like on co:system. No adapter, no vendor tool. Building something bigger? Tell us what you need.</p>
+            <pre class="mcode">sys  = cs.System()
+eth0 = sys.add_interface(cyclic_period_us=1000, interface="eth0")
+imu  = eth0.add_device(Imu, alias=1)
+sys.start()
+print(imu.orientation_euler)</pre><span class="btn" style="display:inline-block;margin-top:10px">Request a quote</span></div>
+
+          <div class="block"><div class="k">03 · What broke</div><p><b style="color:#EFEDF5">A sensor that kept leaving the bus.</b> Only on the test bench, only after twenty minutes. The cause: a cable that flexed every time the leg moved. The fix: new strain relief on the connector, and a bus check that now flags a weak link before it fails.</p><p style="margin-top:6px;color:#8C8C8C">Lesson: the bug was in the cable, not in the code. It usually is.</p></div>
+
+          <div class="block"><div class="k">04 · From the Discord</div>
+            <p>Office hours start this Thursday: one engineer, 30 minutes, bring the thing that is broken. And the co:dodo penalty challenge is open. Press B in the simulator and score.</p><span class="btn p" style="display:inline-block;margin-top:8px">Join the Discord</span></div>
+
+          <div class="block"><div class="k">05 · Watch</div>
+            <div class="prodrow"><img loading="lazy" decoding="async" src="assets/img/poster-c1.webp" alt="" style="width:92px;border-radius:4px"><div><p>Loïc on VENTURES: an hour on the nervous system of a robot, open source and competing with China.</p><span class="btn" style="display:inline-block;margin-top:6px">Watch the clip</span></div></div></div>
+        </div>
+        <div class="ctas"><span class="btn">Request a quote</span><span class="btn">Join the Discord</span><span class="btn">We're hiring</span></div>
+        <div class="foot">You get this because you asked to stay in the loop on coprod.co. Every two weeks, never more. · every link carries utm_source=newsletter&amp;utm_campaign=build-log-01</div>
+      </div>
+    </div>
+    <div class="why">Every second Thursday. What shipped, what broke, what's next, and one ask per section. Scroll inside the card to read it all.</div>
+</div>
+</div>
+<!-- F · challenges card for PRESENTATION/index.html, Week 2 rail. Goes right after the "Wed–Thu · Discord events" card. Needs assets/img/challenge-goal.webp, assets/img/challenge-climb.webp and the challenges/ folder. -->
+<style>
+.chal{background:#100E16;border:1px solid #221F2B;border-radius:10px;overflow:hidden}
+.chal>img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;margin:0!important}
+.chal .in{padding:18px 18px 20px}
+.chal h4{font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;color:#EFEDF5}
+.chal p{font-size:14px;line-height:1.5;color:var(--mute);margin:0 0 16px}
+.chal button.btn{cursor:pointer;border:0}
+.chal-list{display:grid;gap:12px;margin-top:16px}
+.chal-list[hidden]{display:none}
+.chal-item{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid #37333F;border-radius:8px;color:#EFEDF5;text-decoration:none;transition:border-color .15s}
+.chal-item:hover,.chal-item:focus-visible{border-color:#A98BFF}
+.chal-item img{width:120px!important;height:auto!important;margin:0!important;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block}
+.chal-item b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px}
+.chal-item span{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:2px}
+.chal-item i{font-style:normal;color:#A98BFF;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:6px}
+@media(max-width:560px){.chal-item{grid-template-columns:88px 1fr}.chal-item img{width:88px!important}}
+</style>
+<div class="card" data-ch="dc" id="challenges">
+  <div class="slot wide">
+    <div class="day">Weeks 3–4 · Discord challenges</div>
+    <div class="chal">
+      <img loading="lazy" decoding="async" src="assets/img/challenge-climb.webp" width="1200" height="675" alt="co:dodo at the top of the staircase that runs around the simulator arena">
+      <div class="in">
+        <h4>Two challenges for the Discord, ready to run</h4>
+        <p>Played in the co:dodo simulator that is already online, with nothing to build. I tested both with an autopilot: 3 penalties out of 5, and the whole staircase in 55 seconds.</p>
+        <button type="button" class="btn p" aria-expanded="false" aria-controls="chal-list" onclick="const l=document.getElementById('chal-list'),o=l.hidden;l.hidden=!o;this.setAttribute('aria-expanded',o);this.textContent=o?'Hide the challenges':'Show the challenges';">Show the challenges</button>
+        <div class="chal-list" id="chal-list" hidden>
+          <a class="chal-item" href="challenges/penalty.html" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="assets/img/challenge-goal.webp" width="1600" height="900" alt="">
+            <div><b>Five penalties. One biped.</b><span>The goal is the tallest wall. Beat the bot's 3 out of 5.</span><i>Rules, posts and table →</i></div>
+          </a>
+          <a class="chal-item" href="challenges/climb.html" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="assets/img/challenge-climb.webp" width="1200" height="675" alt="">
+            <div><b>Sixteen steps. Two legs.</b><span>Climb the wall around the arena, 1.28 m up. Beat 55 seconds.</span><i>Rules, posts and table →</i></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="why">One challenge a round, with a table, a winner and a clip for X. Everything happens in one forum post.</div>
+  </div>
+</div>
+<!-- /F · challenges card -->
+  </div>
+
+</div></section>
+
+
+
+
+
+<!-- 07 WHO -->
+<section id="who"><div class="wrap">
+  <div class="label">05 · Who made this</div>
+  <h2>Vicent Parra Ibiza, creative producer.</h2>
+  <div class="who">
+    <div>
+      <p class="lead">Five years of brand content end to end: strategy, script, shoot, edit and community. Last year in-house at Livo, a Barcelona healthtech: Instagram, TikTok and LinkedIn, B2B and B2C, plus events.</p>
+      <p class="lead" style="margin-top:14px">New to hardware, close to robotics and physical AI. I build my own production systems: this pack is one weekend of them.</p>
+      <p style="margin-top:22px"><a class="btn" href="https://vicentibiza.com" target="_blank" rel="noopener">Portfolio · vicentibiza.com</a></p>
+    </div>
+    <div>
+      <div class="label m" style="margin-bottom:10px">Livo · one year in-house, mostly organic</div>
+      <div class="stats">
+        <div><b>10M+</b><span>views</span></div>
+        <div><b>13,000+</b><span>healthcare professionals in the community</span></div>
+        <div><b>~378k</b><span>interactions</span></div>
+        <div><b>343</b><span>posts published</span></div>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+
+
+
+<!-- CLOSE -->
+<section id="close"><div class="wrap">
+  <div class="label">06 · Next</div>
+  <h1 style="margin-top:18px;font-size:clamp(36px,5vw,64px)">Happy to make the next one<br class="dk"> with the real team.</h1>
+  <p class="lead" style="margin-top:22px">If it's useful, just reply to the email. I can talk whenever suits you, or come to Lausanne.</p>
+  <div class="cta-row"><a class="btn p" href="#film">▶ Back to the film</a><a class="btn" href="https://vicentibiza.com" target="_blank" rel="noopener">vicentibiza.com</a></div>
+  <p class="small" style="margin-top:16px">Vicent Parra Ibiza · Creative producer</p>
+
+  <div class="authnote">
+    <div class="label m">Author's note</div>
+    <p>Unofficial spec work made from coprod's public material.</p>
+    <p>Every figure about coprod comes from coprod.co, the funding press release, public profiles on 17 Dec 2026 or Loïc's VENTURES episode, each linked to its source. What can only come from inside the team is illustrative: the "What broke" item in Build Log #1 and the after-two-weeks report. No generative AI images or video of the products or the team. Footage, renders, 3D models and the podcast belong to their owners.</p>
+  </div>
+</div></section>
+
+<!-- overlays -->
+<div id="pop" role="tooltip"></div>
+<div id="bus" aria-hidden="true"><div class="cap">ONE BUS</div><div class="rail-l"></div><div class="lit"></div></div>
+<div id="lb" aria-modal="true" role="dialog">
+  <div class="ctrl"><button id="lbx" aria-label="Close">✕</button></div>
+  <button class="nav prev" id="lbp" aria-label="Previous clip">←</button>
+  <div class="box">
+    <video id="lbv" controls playsinline></video>
+    <div class="side">
+      <div class="label" id="lbl"></div>
+      <h3 id="lbh"></h3>
+      <div class="x"><div class="hd"><img loading="lazy" decoding="async" src="" id="lbav" alt="coprod"><div class="who">coprod <span>@coprod_Inc · proposed post</span></div></div><p id="lbt"></p></div>
+      <div class="src" id="lbs"></div>
+    </div>
+  </div>
+  <button class="nav next" id="lbn" aria-label="Next clip">→</button>
+</div>
+<div id="zoom"><img loading="lazy" decoding="async" alt=""></div>
+
+<script>
+const CLIPS = [
+  {id:"C1", hook:"Hardware is hard.", goal:"Product", len:"43 s", ch:"X, LinkedIn, Instagram", t:1505, at:"25:05–25:48",
+   post:"Hardware is hard. Wiring it shouldn't be.\n\nOne bus. One clock. One API."},
+  {id:"C2", hook:"Cars before Bosch.", goal:"Business model", len:"31 s", ch:"LinkedIn, X", t:1860, at:"31:00–32:26, three cuts",
+   post:"Carmakers stopped building every part in-house. Robots are next.\n\nStandard modules, one bus."},
+  {id:"C3", hook:"Trust no one. Not even us.", goal:"Trust", len:"43 s", ch:"X, LinkedIn, Discord", t:3229, at:"53:49–54:36, two cuts",
+   post:"What if your hardware supplier disappears?\n\nLoïc's answer: build on a stack you can read."},
+  {id:"C4", hook:"People who care.", goal:"Hiring", len:"32 s", ch:"LinkedIn, X, Instagram", t:803, at:"13:23–14:42, three cuts",
+   post:"The people we hire built things in their bedroom, for nothing, because they wanted to.\n\nOpen roles: coprod.co/careers"},
+  {id:"C5", hook:"David and Goliath.", goal:"Mission", len:"37 s", ch:"X, LinkedIn, Instagram", t:3364, at:"56:04–56:40",
+   post:"They have billions.\nWe have a whole world of people building robots of every shape, on one open stack."}
+];
+let FMT = "v916";
+const isVimeo = u => /vimeo\.com/.test(u||"");
+function vimeoURL(u, opts){
+  const m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/); if(!m) return u;
+  return "https://player.vimeo.com/video/"+m[1]+"?"+(m[2]?"h="+m[2]+"&":"")+"title=0&byline=0&portrait=0&dnt=1&"+opts;
+}
+if (DRAFT) document.body.classList.add("draft");
+document.querySelectorAll("[data-c]").forEach(a=>{ a.href = C + a.dataset.c; a.target="_blank"; a.rel="noopener"; });
+
+/* film: muted loop preview, then play with sound */
+(function(){
+  const box = document.getElementById("filmbox"), src = MEDIA.film;
+  if(!box) return;
+  if(!src){ box.innerHTML='<div class="sound" style="align-items:center;justify-content:center"><span>Film coming</span></div>'; return; }
+  const btn = '<button class="sound" aria-label="Play the film with sound"><span>▶ Play with sound · <span class="flens">69 s</span></span></button>';
+  if(isVimeo(src)){
+    /* free Vimeo plan: no background mode, so poster + play; the player loads on click */
+    const poster = MEDIA.filmPoster || "assets/img/poster-sim.webp";
+    box.innerHTML = '<img loading="lazy" decoding="async" src="'+poster+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'+btn;
+    box.querySelector(".sound").onclick = ()=>{ box.insertAdjacentHTML("afterbegin",'<iframe title="Landing film" src="'+vimeoURL(src,"autoplay=1")+'" allow="autoplay; fullscreen; picture-in-picture"></iframe>'); box.querySelector("img").remove(); box.classList.add("playing"); };
+  } else {
+    box.innerHTML = '<video muted loop playsinline preload="none" poster="'+(MEDIA.filmPoster||"")+'" src="'+src+'"></video>'+btn;
+    const v = box.querySelector("video");
+    v.addEventListener("loadedmetadata",()=>{const d=Math.round(v.duration);if(!d)return;document.querySelectorAll(".flens").forEach(e=>e.textContent=d+" s");document.querySelectorAll(".flen").forEach(e=>e.textContent=d+"-second")});
+    new IntersectionObserver(es=>es.forEach(e=>{ if(box.classList.contains("playing")) return; e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }),{threshold:.3}).observe(box);
+    box.querySelector(".sound").onclick = ()=>{ v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; v.play(); box.classList.add("playing"); };
+  }
+})();
+
+/* clips grid */
+const posterOf = c => FMT==="v45" ? "assets/img/poster45-"+c.id+".webp" : "assets/img/poster916-"+c.id+".webp";
+const list = document.getElementById("cliplist");
+function renderClips(){
+  if(!list) return;
+  list.classList.toggle("f45", FMT==="v45");
+  list.innerHTML = CLIPS.map((c,i)=>{
+    const s = MEDIA[c.id][FMT];
+    const media = isVimeo(s) ? '<img src="'+posterOf(c)+'" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">'
+      : '<video muted loop playsinline preload="none" poster="'+posterOf(c)+'" src="'+s+'"></video>';
+    return '<div class="clip" role="button" aria-label="Play clip: '+c.hook+'" tabindex="0" data-i="'+i+'"><div class="frame">'+media+'<span class="play">▶</span></div>'+
+      '<div class="hook">'+c.hook+'</div><div class="meta">'+c.goal+' · '+c.len+'</div></div>';
+  }).join("");
+  list.querySelectorAll(".clip").forEach(el=>{
+    const v = el.querySelector("video");
+    if(v && matchMedia("(hover:hover)").matches){
+      el.addEventListener("mouseenter",()=>v.play().catch(()=>{}));
+      el.addEventListener("mouseleave",()=>{v.pause();});
+    }
+    el.addEventListener("click",()=>openLB(+el.dataset.i));
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLB(+el.dataset.i);} });
+  });
+}
+document.querySelectorAll("#fmt button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#fmt button").forEach(x=>x.classList.toggle("on",x===b)); FMT=b.dataset.f; renderClips();
+});
+renderClips();
+if(document.getElementById("hint") && !matchMedia("(hover:hover)").matches) document.getElementById("hint").textContent="Tap a clip to watch it with sound and read the post.";
+
+/* hero strip */
+if(document.getElementById("herostrip")) document.getElementById("herostrip").innerHTML = CLIPS.map((c,i)=>'<button aria-label="Play clip: '+c.hook+'" data-i="'+i+'"><img src="assets/img/poster916-'+c.id+'.webp" alt="" width="540" height="960" loading="eager" fetchpriority="high"></button>').join("");
+document.querySelectorAll("#herostrip button").forEach(b=>b.onclick=()=>openLB(+b.dataset.i));
+
+/* lightbox */
+const lb=document.getElementById("lb"), lbv=document.getElementById("lbv"); let cur=0;
+document.getElementById("lbav").src="assets/img/coprod-mark.svg";
+function openLB(i){
+  cur=(i+CLIPS.length)%CLIPS.length; const c=CLIPS[cur], s=MEDIA[c.id][FMT];
+  const old = lb.querySelector("iframe"); if(old) old.replaceWith(lbv);
+  if(isVimeo(s)){ const f=document.createElement("iframe"); f.src=vimeoURL(s,"autoplay=1"); f.allow="autoplay; fullscreen"; f.style.cssText="width:min(56vw,47vh);aspect-ratio:"+(FMT==="v45"?"4/5":"9/16")+";border:0;border-radius:10px"; lbv.pause(); lbv.replaceWith(f); }
+  else { lbv.poster=posterOf(c); lbv.style.aspectRatio=(FMT==="v45"?"4/5":"9/16"); lbv.src=s; lbv.play().catch(()=>{}); }
+  document.getElementById("lbl").textContent=c.id+" · "+c.goal+" · "+c.len+" · "+c.ch;
+  document.getElementById("lbh").textContent=c.hook;
+  document.getElementById("lbt").textContent=c.post;
+  document.getElementById("lbs").innerHTML='From Loïc on VENTURES, <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=LceIzcM2O0k&t='+c.t+'s">'+c.at+' ↗</a>';
+  lb.classList.add("open"); document.body.style.overflow="hidden"; lastFocus=document.activeElement; document.getElementById("lbx").focus();
+}
+let lastFocus=null;
+function closeLB(){ lb.classList.remove("open"); if(lastFocus) lastFocus.focus(); lbv.pause(); const f=lb.querySelector("iframe"); if(f) f.replaceWith(lbv); document.body.style.overflow=""; }
+document.getElementById("lbx").onclick=closeLB;
+document.getElementById("lbp").onclick=()=>openLB(cur-1);
+document.getElementById("lbn").onclick=()=>openLB(cur+1);
+lb.addEventListener("click",e=>{ if(e.target===lb) closeLB(); });
+document.addEventListener("keydown",e=>{
+  if(lb.classList.contains("open")){ if(e.key==="Escape") closeLB(); if(e.key==="ArrowLeft") openLB(cur-1); if(e.key==="ArrowRight") openLB(cur+1); }
+  if(zoom.classList.contains("open") && e.key==="Escape") zoom.classList.remove("open");
+});
+
+/* week 2 rail */
+const rail=document.getElementById("rail")||document.createElement("div");
+if(document.getElementById("rl")) document.getElementById("rl").onclick=()=>rail.scrollBy({left:-rail.clientWidth*0.8,behavior:"smooth"});
+if(document.getElementById("rr")) document.getElementById("rr").onclick=()=>rail.scrollBy({left:rail.clientWidth*0.8,behavior:"smooth"});
+function filterRail(ch){
+  document.querySelectorAll("#chips button").forEach(x=>x.classList.toggle("on",x.dataset.ch===ch));
+  rail.querySelectorAll(":scope > .card").forEach(c=>c.classList.toggle("hide", ch!=="all" && c.dataset.ch!==ch));
+  rail.scrollTo({left:0});
+}
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>filterRail(b.dataset.ch));
+document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",()=>filterRail(a.dataset.jump)));
+rail.querySelectorAll("video").forEach(v=>v.removeAttribute("autoplay"));
+
+/* report toggle */
+document.querySelectorAll("#rep button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#rep button").forEach(x=>x.classList.toggle("on",x===b));
+  document.getElementById("report").classList.toggle("b", b.dataset.r==="b");
+});
+
+/* carousel strip + zoom */
+const strip=document.getElementById("carousel"), zoom=document.getElementById("zoom");
+if(strip)
+for(let i=1;i<=9;i++){ const im=document.createElement("img"); im.src="assets/img/carousel/integration-hell-0"+i+".webp"; im.alt="Integration hell, slide "+i+" of 9"; im.loading="lazy";
+  im.onclick=()=>{ zoom.querySelector("img").src=im.src; zoom.classList.add("open"); }; strip.appendChild(im); }
+zoom.onclick=()=>zoom.classList.remove("open");
+
+/* tooltips with sources */
+const pop=document.getElementById("pop"); let hideT;
+function showTip(el){
+  clearTimeout(hideT);
+  let h = el.dataset.tip;
+  if(el.dataset.src){ const [lab,url]=el.dataset.src.split("|"); h += '<span class="src">SOURCE · '+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+lab+' ↗</a>':lab)+'</span>'; }
+  pop.innerHTML=h; pop.classList.add("show");
+  const r=el.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight;
+  let x=Math.min(Math.max(10,r.left+r.width/2-pw/2), innerWidth-pw-10);
+  let y=r.top-ph-10; if(y<56) y=r.bottom+10;
+  pop.style.left=x+"px"; pop.style.top=y+"px";
+}
+function hideTip(){ hideT=setTimeout(()=>pop.classList.remove("show"),180); }
+document.querySelectorAll(".tip").forEach(el=>{
+  el.addEventListener("mouseenter",()=>showTip(el)); el.addEventListener("mouseleave",hideTip);
+  el.addEventListener("focus",()=>showTip(el)); el.addEventListener("blur",hideTip);
+  el.addEventListener("click",e=>{ e.stopPropagation(); pop.classList.contains("show")?pop.classList.remove("show"):showTip(el); });
+});
+pop.addEventListener("mouseenter",()=>clearTimeout(hideT)); pop.addEventListener("mouseleave",hideTip);
+document.addEventListener("click",e=>{ if(!pop.contains(e.target)) pop.classList.remove("show"); });
+addEventListener("scroll",()=>pop.classList.remove("show"),{passive:true});
+
+/* progress bar + active nav */
+const prog=document.getElementById("progress");
+addEventListener("scroll",()=>{ const h=document.documentElement; prog.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+"%"; },{passive:true});
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle("on", a.getAttribute("href")==="#"+e.target.id)); } }),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id], #week2").forEach(s=>io.observe(s));
+
+/* calendar filters */
+document.querySelectorAll("#cal .c").forEach(c=>{
+  const b=c.querySelector("b"); c.dataset.ch=(b?b.textContent.split("·")[0].trim():"");
+  const pt=c.querySelector(".pt"); c.dataset.pt=pt?pt.textContent.trim():"";
+});
+let calCh="all", calPt="all";
+function calApply(){
+  document.querySelectorAll("#cal .c").forEach(c=>{
+    const ok=(calCh==="all"||c.dataset.ch===calCh)&&(calPt==="all"||c.dataset.pt===calPt);
+    c.classList.toggle("dim",!ok);
+  });
+}
+[["calch",v=>calCh=v],["calpt",v=>calPt=v]].forEach(([id,set])=>{
+  document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.toggle("on",x===b)); set(b.dataset.v); calApply();
+  });
+});
+
+/* section links + keyboard */
+const secs=[...document.querySelectorAll("section[id]")];
+secs.forEach(s=>{
+  const lab=s.querySelector(".label"); if(!lab||s.id==="cover") return;
+  const a=document.createElement("button"); a.className="anchor"; a.textContent="# COPY LINK"; a.title="Copy a link to this section";
+  a.onclick=()=>{ const u=location.href.split("#")[0]+"#"+s.id; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent="✓ COPIED";},()=>{location.hash=s.id;}); setTimeout(()=>a.textContent="# COPY LINK",1600); };
+  lab.appendChild(a);
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea")||lb.classList.contains("open")||e.metaKey||e.ctrlKey||e.altKey) return;
+  const k=e.key.toLowerCase(); if(k!=="j"&&k!=="k") return;
+  const y=scrollY+60; let i=secs.findIndex(s=>s.offsetTop>y+5);
+  if(i===-1) i=secs.length;
+  const target = k==="j" ? secs[i] : secs[Math.max(0,i-2)];
+  if(target) target.scrollIntoView({behavior:"smooth"});
+});
+
+/* reveal on scroll */
+if(matchMedia("(prefers-reduced-motion:no-preference)").matches && "IntersectionObserver" in window){
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); rv.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll("section:not(#cover) .wrap > *").forEach(el=>{ el.classList.add("reveal"); rv.observe(el); });
+}
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+
+/* rail counter */
+function railCount(){
+  const cs=[...rail.querySelectorAll(":scope > .card")].filter(c=>!c.classList.contains("hide"));
+  const x=rail.getBoundingClientRect().left; let i=cs.findIndex(c=>c.getBoundingClientRect().right>x+40); if(i<0) i=cs.length-1;
+  if(!document.getElementById("rcount")) return;
+  document.getElementById("rcount").innerHTML="<b>"+String(i+1).padStart(2,"0")+"</b> / "+String(cs.length).padStart(2,"0");
+}
+rail.addEventListener("scroll",railCount,{passive:true}); railCount();
+document.querySelectorAll("#chips button").forEach(b=>b.addEventListener("click",()=>setTimeout(railCount,50)));
+
+/* bus line */
+const bus=document.getElementById("bus"), lit=bus.querySelector(".lit");
+const busSecs=[["dtop","Detail"],["film","Film"],["saw","What I saw"],["clips","Clips"],["plan","Plan"],["week2","Week 2"],["dreport","Report"],["needs","What I need"],["how","How"],["who","About"],["close","Next"]].filter(([id])=>document.getElementById(id)).map(([id,l])=>{
+  const el=document.getElementById(id); const n=document.createElement("div"); n.className="node"; n.innerHTML="<span>"+l+"</span>";
+  n.onclick=()=>el.scrollIntoView({behavior:"smooth"}); bus.appendChild(n); return {el,n};
+});
+function busLayout(){
+  const H=document.documentElement.scrollHeight-innerHeight, h=bus.clientHeight;
+  busSecs.forEach(s=>{ const y=Math.min(1,Math.max(0,(s.el.getBoundingClientRect().top+scrollY-80)/H)); s.y=y*h; s.n.style.top=s.y+"px"; });
+  busUpdate();
+}
+function busUpdate(){
+  const H=document.documentElement.scrollHeight-innerHeight, h=bus.clientHeight, p=Math.min(1,scrollY/H)*h;
+  lit.style.height=p+"px"; let cur=-1;
+  busSecs.forEach((s,i)=>{ const on=s.y<=p+2; s.n.classList.toggle("on",on); if(on) cur=i; });
+  busSecs.forEach((s,i)=>s.n.classList.toggle("cur",i===cur));
+}
+addEventListener("scroll",busUpdate,{passive:true}); addEventListener("resize",busLayout);
+document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",busLayout));
+addEventListener("load",busLayout); busLayout();
+document.body.dataset.ok="1";
+</script>
+</body>
+</html>

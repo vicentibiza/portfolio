@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>co:dodo: sixteen steps</title>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(assets/fonts/space-grotesk-latin.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
+:root{--bg:#0A0A0B;--panel:#100E16;--ink:#EFEDF5;--violet:#A98BFF;--mute:#A09DAB;--line:#37333F;--line2:#221F2B;--gold:#F2C97D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:56px 32px 72px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,58px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.mono{font:500 13px/1.5 "IBM Plex Mono",monospace}
+.lead{color:var(--mute);font-size:18px;max-width:62ch}
+section{margin-top:88px;padding-top:36px;border-top:1px solid var(--line2)}
+img,svg{display:block;max-width:100%}img{height:auto}
+
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:center}
+.hero .lead{margin:20px 0 26px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 20px;color:var(--mute);font-size:14px}
+kbd{font:500 12px "IBM Plex Mono",monospace;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:3px 8px;margin-right:7px}
+.shot{position:relative;border:1px solid var(--line2)}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+
+.rules{display:grid;grid-template-columns:420px 1fr;gap:56px;margin-top:34px;align-items:start}
+.map{background:var(--panel);border:1px solid var(--line2);padding:14px}
+.map text{font-family:"IBM Plex Mono",monospace;font-size:12.5px;fill:var(--ink)}
+.cap{color:var(--mute);font-size:14px;margin-top:12px}
+ol.r{list-style:none;counter-reset:r}
+ol.r li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;padding:13px 0;border-bottom:1px solid var(--line2)}
+ol.r li::before{content:counter(r);font:500 14px/1.7 "IBM Plex Mono",monospace;color:var(--violet)}
+ol.r b{font-weight:700}
+ol.r span{color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border:1px solid var(--line)}
+.score div{padding:18px 20px;border-left:1px solid var(--line)}
+.score div:first-child{border:0}
+.score strong{display:block;font:700 38px/1 "Space Grotesk",sans-serif;color:var(--violet);margin-bottom:8px}
+.score p{font-size:14px;color:var(--mute)}
+
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;margin-top:34px;align-items:start}
+.when{color:var(--mute);font-size:14px;margin-bottom:10px}
+.when b{color:var(--ink)}
+.why{font-size:14px;color:var(--mute);margin-top:12px}
+.dc{background:#313338;border-radius:8px;font-family:"gg sans","Segoe UI",Helvetica,Arial,sans-serif;color:#DBDEE1;overflow:hidden;font-size:15px;line-height:1.42}
+.dc .ch{background:#2B2D31;padding:10px 16px;font-weight:600;color:#F2F3F5;border-bottom:1px solid #1F2023}
+.dc .ch span{color:#A5A9B2;font-weight:400}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px}
+.msg+.msg{padding-top:2px}
+.av{width:40px;height:40px;border-radius:50%;background:#0A0A0B;object-fit:cover}
+.av.l{display:grid;place-items:center;font-weight:600;color:#fff}
+.nm{font-weight:600;color:#C4B5FF}
+.nm.u{color:#F2F3F5}
+.nm small{color:#A5A9B2;font-weight:400;font-size:12px;margin-left:6px}
+.app{background:#5865F2;color:#fff;font-size:10px;border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:2px}
+.msg p{margin-top:8px}.msg p:first-of-type{margin-top:2px}
+.msg b{color:#fff}
+.msg .h{font-size:20px;font-weight:700;color:#fff;line-height:1.25}
+.msg ul,.msg ol{margin:6px 0 0 20px}
+.emb{margin-top:10px;border-left:4px solid var(--violet);background:#2B2D31;border-radius:4px;padding:12px 14px;max-width:460px}
+.emb img{border-radius:4px;margin-top:10px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px;max-width:460px;border-radius:6px;overflow:hidden}
+.link{color:#00A8FC}
+.re{display:flex;gap:6px;margin-top:10px}
+.re span{background:#2B2D31;border:1px solid #3F4147;border-radius:8px;padding:2px 8px;font-size:13px}
+pre{font:500 13px/1.6 "IBM Plex Mono",monospace;background:#2B2D31;border:1px solid #1F2023;border-radius:4px;padding:12px;margin-top:8px;overflow-x:auto;color:#DBDEE1}
+
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:30px}
+.week div{border-top:2px solid var(--violet);padding-top:14px}
+.week p{color:var(--mute);font-size:15px}
+.num{margin-top:44px;display:grid;grid-template-columns:1fr 2fr;gap:28px}
+.num p{color:var(--mute);max-width:68ch}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);color:var(--mute);font-size:14px;max-width:none}
+@media(max-width:960px){.hero,.rules,.posts{grid-template-columns:minmax(0,1fr)}.map{max-width:460px}.week{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{padding:32px 18px 48px}section{margin-top:60px}.score,.num,.week{grid-template-columns:1fr}.score div{border-left:0;border-top:1px solid var(--line)}.msg{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:14px 12px}.av{width:32px;height:32px}}
+/* v2 */
+.shotmini{position:relative;padding:0;border-left:4px solid var(--violet);overflow:hidden}.shotmini img{margin:0}.shotmini svg{position:absolute;inset:0;width:100%;height:100%}
+.week.w3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.trio{grid-template-columns:1fr!important}}
+.tw{overflow-x:auto;margin-top:30px;border:1px solid var(--line2)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{font-weight:600;color:var(--mute)}tbody tr:last-child td{border:0}td{font-variant-numeric:tabular-nums}
+.ref{display:grid;grid-template-columns:1fr 2fr;margin-top:26px}.ref dt,.ref dd{padding:14px 28px 14px 0;border-bottom:1px solid var(--line2)}.ref dd{color:var(--mute)}.ref a{color:var(--ink);text-decoration-color:var(--violet);text-underline-offset:4px}
+@media(max-width:760px){.week.w3,.ref{grid-template-columns:minmax(0,1fr)}.ref dt{border:0;padding-bottom:0}.ref dd{padding-top:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="mono" style="margin-bottom:28px"><a href="../index.html#week2" style="color:var(--violet)">← Back to the pack</a></p>
+
+<header class="hero">
+  <div>
+    <h1>Sixteen steps.<br>Two legs.</h1>
+    <p class="lead">The wall around the simulator is a staircase. It starts at 8 cm, goes once around the arena and ends 1.28 m up. Take co:dodo to the top, as fast as you can.</p>
+    <div class="keys"><span><kbd>W A S D</kbd>walk and turn</span><span><kbd>Q E</kbd>strafe</span><span><kbd>Space</kbd>start again</span></div>
+  </div>
+  <div class="shot">
+    <img src="assets/arena-stairs.webp" width="1600" height="900" alt="The whole arena of the co:dodo simulator seen from above, with its sixteen steps numbered from the lowest to the top.">
+    <svg viewBox="0 0 1600 900" aria-hidden="true" id="stairs"></svg>
+  </div>
+</header>
+
+<section>
+  <h2>One lap, all uphill</h2>
+  <p class="lead">Nobody has to build this. The staircase is in the simulator today, and the walking policy can climb it: a simple autopilot reached the top in 8 attempts out of 8, the fastest in 55 seconds.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px" class="trio">
+    <figure><img src="assets/climb10.webp" width="1200" height="675" alt="co:dodo on step 10 of the staircase" style="border:1px solid var(--line2)"><figcaption class="cap">Step 10, 80 cm up.</figcaption></figure>
+    <figure><img src="assets/climb16.webp" width="1200" height="675" alt="co:dodo standing on the top step" style="border:1px solid var(--line2)"><figcaption class="cap">Step 16. Nowhere left to go.</figcaption></figure>
+    <figure><img src="assets/climb16wide.webp" width="1200" height="675" alt="The arena from above, with co:dodo at the top of the tallest wall" style="border:1px solid var(--line2)"><figcaption class="cap">1.28 m up, on top of the penalty goal.</figcaption></figure>
+  </div>
+  <p class="cap">Captured from one of the autopilot's climbs, in the simulator itself.</p>
+  <div class="rules">
+    <div>
+      <div class="map"><svg id="map" viewBox="0 0 420 420" role="img" aria-label="Top view of the arena with the sixteen steps numbered. The climb starts at the far left and runs anticlockwise to the top."></svg></div>
+      <p class="cap">Top view, drawn from the simulator's own height map. Each step is 8 cm higher than the last.</p>
+    </div>
+    <div>
+      <ol class="r">
+        <li><div><b>Press Space. The clock starts when co:dodo leaves the spot.</b> <span>It stops when the robot stands on step 16.</span></div></li>
+        <li><div><b>Fall or step off, and the attempt is over.</b> <span>After a fall the simulator puts co:dodo back at the start by itself.</span></div></li>
+        <li><div><b>Find your own line.</b> <span>Sideways, backwards, cutting corners: if co:dodo walked it, it counts. Dragging the robot with the mouse does not.</span></div></li>
+      </ol>
+      <div class="score">
+        <div><strong>1–16</strong><p>Not at the top yet? Your score is the highest step you stood on.</p></div>
+        <div><strong>0:55</strong><p>At the top? Your score is your time. This one is the autopilot's.</p></div>
+        <div><strong>💥</strong><p>Best fall is the second title, voted with reactions.</p></div>
+      </div>
+      <p class="cap">Beginners count steps and good players count seconds, so one table works for both.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The posts</h2>
+  <p class="lead">Same routine as the penalty challenge: one announcement, one forum post, one table. Players and their scores are examples. The bot's time is real.</p>
+  <div class="posts">
+    <div>
+      <p class="when"><b>Wednesday, 12:00</b> · the announcement</p>
+      <div class="dc"><div class="ch"># announcements</div>
+        <div class="msg"><img class="av" src="assets/coprod-mark.svg" alt=""><div>
+          <div class="nm">coprod<span class="app">APP</span><small>Wednesday at 12:00</small></div>
+          <p class="h">There has been a staircase in our simulator all along.</p>
+          <p>Sixteen steps, once around the arena. Our autopilot gets to the top in <b>55 seconds</b>.</p>
+          <p>It is not a very clever autopilot. Beat it before <b>Friday, 18:00 CET</b>.</p>
+          <p><span class="link">▶ Climb</span> &nbsp; <span class="link">💬 Post your time in #challenges</span></p>
+          <div class="emb shotmini"><img src="assets/climb16wide.webp" width="1200" height="675" alt="co:dodo at the top of the staircase"></div>
+        </div></div>
+      </div>
+      <p class="why">The first line works even for people who have already played: they walked past the stairs.</p>
+    </div>
+    <div>
+      <p class="when"><b>Same minute</b> · the forum post</p>
+      <div class="dc"><div class="ch">Round 2: Sixteen steps <span>#challenges</span></div>
+        <div class="msg"><img class="av" src="assets/coprod-mark.svg" alt=""><div>
+          <div class="nm">coprod<span class="app">APP</span><small>Wednesday at 12:00</small></div>
+          <p><b>To enter,</b> reply with a screenshot of co:dodo on your highest step. Reached the top? Add your time:</p>
+          <pre>step 16 · 1:08</pre>
+          <p><b>Going for first place?</b> Record the climb and add the link. We take the time from the video, and the top three need one.</p>
+          <p><b>Fell off in style?</b> Post it. Most 💥 wins Best fall.</p>
+          <p class="h" style="font-size:16px;margin-top:14px">Table · updated Friday, 10:00</p>
+          <pre>1  player_b    16   0:51  ✅ video
+   the bot     16   0:55  ✅
+2  player_a    16   1:08  ✅ video
+3  player_d    16   1:32  ✅ video
+4  player_c    11         ✅</pre>
+        </div></div>
+      </div>
+      <p class="why">The bot sits in the table as the line to cross, and it takes nobody's place.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why this one comes second</h2>
+  <div class="week w3">
+    <div><h3>It rewards coming back</h3><p>Penalties have some luck in them. A climb gets faster with practice, so people try again.</p></div>
+    <div><h3>It shows the product</h3><p>A biped climbing stairs on its own legs says more about the robot than any caption.</p></div>
+    <div><h3>It opens a door</h3><p>Somebody will ask how the autopilot works. That question is a thread, and later a round for people who write code.</p></div>
+  </div>
+</section>
+
+<footer>Unofficial spec work made from coprod's public material. Player names and scores are examples. The autopilot's results come from my own test on a copy of the public simulator.</footer>
+</div>
+
+<script>
+// Height map copied from the public simulator bundle: 0.5 m cells, one level = 0.08 m.
+const H=`55544332211GGG
+55544332211GGG
+55544332211GGG
+55500000000GGG
+55500000000GGG
+66600000000FFF
+66600000000FFF
+77700000000EEE
+77700000000EEE
+88800000000DDD
+88800000000DDD
+99999AABBCCDDD
+99999AABBCCDDD
+99999AABBCCDDD`.split("\n");
+// Simulator x (robot's forward) points up, y (robot's left) points left. 60 px = 1 m.
+const X=y=>210-y*60, Y=x=>210-x*60;
+let s="";
+H.forEach((row,i)=>[...row].forEach((c,j)=>{
+  const h=parseInt(c,36); if(!h)return;
+  const x=-3.5+j*.5, y=3.5-i*.5, l=12+h*2.1;
+  s+=`<rect x="${X(y)}" y="${Y(x+.5)}" width="30" height="30" fill="hsl(256 22% ${l}%)" stroke="#0A0A0B" stroke-width="1"/>`;
+}));
+for(let k=-1;k<=1;k++)s+=`<path d="M90 ${210+k*60}H330M${210+k*60} 90V330" stroke="#3A2F73" stroke-width="1"/>`;
+
+// centre of each step, in simulator metres
+const C=[[1.5,2.75],[.5,2.75],[-.5,2.75],[-1.5,2.75],[-2.75,2.25],[-2.75,.5],[-2.75,-.5],[-2.75,-1.5],[-2.75,-2.75],[-.5,-2.75],[.5,-2.75],[1.5,-2.75],[2.75,-2.25],[2.75,-.5],[2.75,.5],[2.75,2.25]];
+s+='<path d="M210 210L'+C.map(([x,y])=>X(y)+' '+Y(x)).join('L')+'" fill="none" stroke="#F2C97D" stroke-width="1.5" stroke-dasharray="4 4"/>';
+C.forEach(([x,y],i)=>{s+='<circle cx="'+X(y)+'" cy="'+Y(x)+'" r="12" fill="'+(i==15?'#F2C97D':'#0A0A0B')+'" stroke="#F2C97D"/><text x="'+X(y)+'" y="'+(Y(x)+4.5)+'" text-anchor="middle"'+(i==15?' style="fill:#0A0A0B"':'')+'>'+(i+1)+'</text>'});
+s+='<path d="M210 198L220 222H200Z" fill="#A98BFF"/><text x="210" y="242" text-anchor="middle">co:dodo</text>';
+document.getElementById("map").innerHTML=s;
+const P=[[822,243],[709,261],[581,279],[437,300],[250,370],[360,470],[470,555],[610,670],[950,770],[1390,545],[1465,438],[1520,350],[1480,232],[1338,170],[1197,126],[1000,78]];
+document.getElementById("stairs").innerHTML='<path d="M'+P.map(a=>a.join(' ')).join('L')+'" fill="none" stroke="#F2C97D" stroke-width="3" stroke-dasharray="9 8" stroke-linejoin="round"/>'+P.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i==15?30:22)+'" fill="'+(i==15?'#F2C97D':'#0A0A0B')+'" stroke="#F2C97D" stroke-width="2.5"/><text x="'+x+'" y="'+(y+(i==15?11:8))+'" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="'+(i==15?32:24)+'" fill="'+(i==15?'#0A0A0B':'#F2C97D')+'">'+(i+1)+'</text>').join('');
+</script>
+</body>
+</html>

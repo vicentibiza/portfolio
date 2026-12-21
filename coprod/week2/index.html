@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>coprod · 30-day plan · Week 2, already made</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(../assets/fonts/space-grotesk-latin.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../assets/fonts/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(../assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
+</style>
+<style>
+  :root{--bg:#0A0A0B;--panel:#100E16;--ink:#EFEDF5;--violet:#A98BFF;--mute:#8C8C8C;--mute2:#6E6880;--line:#37333F;--line2:#221F2B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;padding:56px 64px 90px;max-width:1440px}
+  .label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:46px;font-weight:700;margin:10px 0 8px}
+  h2{font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:700;margin:6px 0 6px}
+  .section{margin-top:72px;padding-top:28px;border-top:1px solid var(--line2)}
+  .sub{color:var(--mute);font-size:16px;max-width:820px;line-height:1.5}
+  .disclaimer{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute2)}
+  .grid{display:flex;flex-wrap:wrap;gap:44px 28px;margin-top:34px;align-items:flex-start}
+  .slot{width:410px}
+  .slot.wide{width:540px}
+  .day{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;color:var(--mute);margin-bottom:8px;text-transform:uppercase;display:flex;justify-content:space-between}
+  .day::after{content:none;color:var(--violet);font-size:9px;border:1px solid var(--line);padding:2px 6px;border-radius:4px}
+  .why{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.45}
+  video,img.media{display:block;width:100%;background:#100E16}
+  .r45{aspect-ratio:4/5;object-fit:cover}.r169{aspect-ratio:16/9;object-fit:cover}
+
+  /* X */
+  .x{background:#000;border:1px solid #2F3336;border-radius:16px;padding:14px 16px;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#E7E9EA}
+  .x .head{display:flex;gap:10px;align-items:flex-start}
+  .av{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;background:#0B0A0F;border:1px solid #2F3336}
+  .x .name{font-weight:700;font-size:15px}.x .handle{color:#71767B;font-size:15px;font-weight:400}
+  .x .text{font-size:15px;line-height:1.35;white-space:pre-line;margin:4px 0 10px}
+  .x .media-wrap{border:1px solid #2F3336;border-radius:14px;overflow:hidden}
+  .x .bar{display:flex;justify-content:space-between;color:#71767B;font-size:13px;margin-top:10px;padding-right:30px}
+  .x .thread{border-left:2px solid #2F3336;margin-left:19px;padding-left:20px;margin-top:8px}
+  .x .reply{display:flex;gap:10px;margin-top:12px}.x .reply .av{width:32px;height:32px}
+  .x .card{border:1px solid #2F3336;border-radius:14px;overflow:hidden}
+  .x .card .meta{padding:10px 12px;font-size:13px;color:#71767B;border-top:1px solid #2F3336}
+  .x .card .meta b{display:block;color:#E7E9EA;font-weight:400;font-size:15px}
+
+  /* LinkedIn */
+  .li{background:#fff;color:#191919;border-radius:10px;border:1px solid #e0dfdc;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+  .li .head{display:flex;gap:10px;padding:12px 16px 0}
+  .li .av{width:48px;height:48px;border:none}
+  .li .name{font-weight:600;font-size:14px}.li .meta{font-size:12px;color:#666;line-height:1.35}
+  .li .text{font-size:14px;line-height:1.45;padding:10px 16px 12px;white-space:pre-line}
+  .li .bar{display:flex;justify-content:space-around;border-top:1px solid #e8e8e8;padding:10px 0;color:#666;font-size:13px;font-weight:600}
+
+  /* Spec card */
+  .spec{background:#0A0A0B;aspect-ratio:16/9;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(#221F2B 1px,transparent 1px),linear-gradient(90deg,#221F2B 1px,transparent 1px);background-size:28px 28px}
+  .k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#A98BFF;text-transform:uppercase}
+  .spec .big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.05;color:#EFEDF5}
+  .rows{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+  .rows div{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#EFEDF5;border-top:1px solid #37333F;padding-top:6px}
+  .rows span{display:block;color:#8C8C8C;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+  .cosense{position:relative;aspect-ratio:16/9;background:#000 url(assets/cosense-card.png) right 4% center/auto 92% no-repeat}
+  .cosense .over{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;background:transparent}
+  .cosense .big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:28px;line-height:1.05}
+  .cosense .rows{width:52%}
+
+  /* Carousel */
+  .carousel{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+  .slide{width:256px;aspect-ratio:4/5;background:#0A0A0B;border:1px solid #37333F;border-radius:6px;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .slide .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:#6E6880;display:flex;justify-content:space-between;align-items:center}
+  .slide .n img{width:16px;height:16px}
+  .slide .h{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.08;margin-top:8px}
+  .slide .b{font-size:12.5px;line-height:1.45;color:#C9C6D3}
+  .slide .tag{position:absolute;bottom:8px;right:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7px;color:#6E6880;letter-spacing:.06em}
+  .slide .bgimg{position:absolute;inset:auto -10% -6% auto;width:85%;opacity:.95}
+  .wires{display:flex;flex-wrap:wrap;gap:6px}
+  .wires span{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;border:1px solid #37333F;border-radius:3px;padding:3px 6px;color:#EFEDF5}
+  .wires span.v{border-color:#A98BFF;color:#A98BFF}
+
+
+  /* Carousel v2 */
+  .carousel2{display:grid;grid-template-columns:repeat(3,300px);gap:30px 24px;margin-top:12px}
+  .s2 .cv{width:300px;aspect-ratio:4/5;background:#0A0A0B;border:1px solid #37333F;border-radius:6px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+  .s2 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.75) 0%,rgba(10,10,11,.1) 16%,rgba(10,10,11,.15) 30%,rgba(10,10,11,.92) 100%)}
+  .s2 .top,.s2 .bot,.s2 .mid{position:relative;z-index:1}
+  .s2 .top{display:flex;justify-content:space-between;align-items:center}
+  .s2 .top img{width:16px}
+  .s2 .kk{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#A98BFF}
+  .s2 .hh{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:27px;line-height:1.04}
+  .s2 .hh.sm{font-size:20px}
+  .s2 .huge{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:68px;line-height:.92;color:#A98BFF}
+  .s2 .src{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9px;color:#6E6880;margin-top:6px;letter-spacing:.04em}
+  .s2 .swipe{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;color:#A98BFF;margin-top:8px}
+  .s2 .cta{display:inline-block;margin-top:10px;background:#A98BFF;color:#0A0A0B;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;padding:6px 9px;border-radius:3px}
+  .s2 .diag{width:100%;height:auto}
+  .s2 .pills{display:flex;flex-wrap:wrap;gap:7px;transform:rotate(-4deg);margin:0 -6px}
+  .s2 .pills span{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;border:1px solid #F0A0BE;color:#F0A0BE;border-radius:3px;padding:5px 8px}
+  .s2 .pills span:nth-child(3n){border-color:#F2C97D;color:#F2C97D}
+  .s2 .pills span:nth-child(3n+1){border-color:#7ED0EA;color:#7ED0EA}
+  .s2 .code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;line-height:1.55;color:#EFEDF5;background:#100E16;border:1px solid #221F2B;border-radius:4px;padding:10px 12px;white-space:pre;overflow:hidden}
+  .s2 .code .c{color:#6E6880}.s2 .code .v{color:#A98BFF}.s2 .code .n{color:#F2C97D}.s2 .code .s{color:#7ED0EA}
+  .s2 .prod{display:flex;align-items:flex-start;justify-content:center}
+  .s2 .trig{font-size:12.5px;color:#8C8C8C;line-height:1.45;margin-top:8px;width:300px}
+  .s2 .trig b{color:#EFEDF5;font-weight:600}
+
+  .s2 .bd{font-family:Manrope,system-ui,sans-serif;font-size:12.5px;line-height:1.38;color:#C9C5D6;margin-top:7px}
+  .s2 .bd b{color:#A98BFF;font-weight:600}
+  .x .lk{color:#1D9BF0}
+  .li .cm{border-top:1px solid #e0dfdc;padding:10px 14px;font-size:13px;color:#191919;display:flex;gap:8px;align-items:flex-start}
+  .li .cm img{width:28px;height:28px;border-radius:50%}
+  .li .cm .lk{color:#0a66c2}
+
+  /* Schedule + journey */
+  .sched{width:100%;max-width:1100px;border-collapse:collapse;margin-top:22px}
+  .sched th,.sched td{text-align:left;padding:11px 12px;border-bottom:1px solid #221F2B;font-size:14px;line-height:1.45;vertical-align:top}
+  .sched th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8C8C8C;font-weight:500}
+  .sched td.t{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#A98BFF;white-space:nowrap}
+  .sched td.c{font-weight:600;white-space:nowrap}
+  .sched td.w{color:#C9C5D6}
+  .loop{display:flex;gap:0;margin-top:26px;max-width:1100px}
+  .loop div{flex:1;border:1px solid #37333F;padding:14px 16px;font-size:13px;color:#C9C5D6;line-height:1.45;position:relative}
+  .loop div+div{border-left:none}
+  .loop b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF;margin-bottom:6px;font-weight:500}
+  .journey{display:flex;gap:12px;margin-top:26px;max-width:1240px;flex-wrap:wrap}
+  .journey .st{flex:1;min-width:200px;background:#100E16;border:1px solid #37333F;border-radius:8px;padding:14px 16px}
+  .journey .st .when{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF}
+  .journey .st .ttl{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:18px;margin:6px 0 6px}
+  .journey .st p{font-size:13px;color:#C9C5D6;line-height:1.45}
+  .journey .ar{align-self:center;color:#6E6880;font-family:"IBM Plex Mono",monospace}
+  .mail .num{display:flex;gap:12px;margin-top:12px}
+  .mail .num .n{font-family:"IBM Plex Mono",ui-monospace,monospace;color:#A98BFF;font-size:12px;padding-top:2px}
+  .mail .num p{font-size:14px;line-height:1.5;color:#C9C6D3}
+  .mail .num b{color:#EFEDF5}
+  .ill{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.08em;color:#0A0A0B;background:#F2C97D;padding:2px 6px;border-radius:3px;margin-bottom:6px}
+  /* Instagram */
+  .ig{background:#000;color:#F5F5F5;border:1px solid #262626;border-radius:10px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .ig .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:600}
+  .ig .hd img{width:32px;height:32px;border-radius:50%;background:#0B0A0F;border:1px solid #333}
+  .ig .hd span{font-weight:400;color:#A8A8A8;font-size:13px}
+  .ig .icons{display:flex;gap:14px;padding:10px 12px 4px;font-size:20px}
+  .ig .dots{text-align:center;color:#0095F6;font-size:10px;letter-spacing:3px;padding-top:6px}
+  .ig .cap{padding:4px 12px 14px;font-size:14px;line-height:1.45;white-space:pre-line}
+  .ig .cap b{font-weight:600}
+  .ig .tag{color:#E0F1FF}
+  .ig .lk{color:#E0F1FF}
+  .ig .slidebox{position:relative}
+  .ig .count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);font-size:12px;padding:3px 8px;border-radius:12px}
+  .phone{width:300px;border-radius:30px;border:8px solid #1b1b1f;overflow:hidden;position:relative;background:#000}
+  .phone video{aspect-ratio:9/16;object-fit:cover}
+  .phone .ov{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 18px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;font-size:13px;line-height:1.4;pointer-events:none}
+  .phone .ov b{font-size:14px}
+  .phone .ov .sub2{color:#ddd;font-size:12px;margin-top:4px}
+  .phone .side{position:absolute;right:10px;bottom:120px;display:flex;flex-direction:column;gap:16px;font-size:20px;color:#fff;text-align:center;pointer-events:none}
+  /* YouTube */
+  .yt{background:#0F0F0F;color:#F1F1F1;border-radius:12px;padding:16px;font-family:Roboto,-apple-system,"Segoe UI",Arial,sans-serif;width:100%;max-width:1100px}
+  .yt .ch{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+  .yt .ch img{width:56px;height:56px;border-radius:50%;background:#000;border:1px solid #333}
+  .yt .ch b{font-size:20px}
+  .yt .ch span{display:block;color:#AAA;font-size:13px}
+  .yt .tabs{display:flex;gap:22px;border-bottom:1px solid #303030;font-size:14px;color:#AAA;padding-bottom:10px;margin-bottom:14px}
+  .yt .tabs .on{color:#F1F1F1;border-bottom:2px solid #F1F1F1;padding-bottom:9px}
+  .yt .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .yt .shelf img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block}
+  .yt .shelf .t{font-size:13.5px;line-height:1.3;margin-top:8px;font-weight:500}
+  .yt .shelf .v{font-size:12px;color:#AAA;margin-top:2px}
+  /* Needs */
+  .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;max-width:1240px}
+  .needs .nd{background:#100E16;border:1px solid #37333F;border-radius:8px;padding:16px 18px}
+  .needs .nd .k{margin-bottom:8px}
+  .needs ul{padding-left:16px}
+  .needs li{font-size:13.5px;line-height:1.5;color:#C9C5D6;margin-bottom:5px}
+  .needs li b{color:#EFEDF5;font-weight:600}
+
+  .site{background:#0A0A0B;border:1px solid #37333F;border-radius:8px;overflow:hidden;width:620px;font-family:"Space Grotesk",system-ui,sans-serif}
+  .site .bar{background:#1b1a20;padding:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#8C8C8C;display:flex;gap:8px;align-items:center}
+  .site .bar i{width:9px;height:9px;border-radius:50%;background:#37333F;display:inline-block}
+  .site .row{display:flex;align-items:center;gap:18px;padding:16px 20px;border-top:1px solid #37333F}
+  .site .copy{font-size:13px;font-weight:500;color:#EFEDF5}
+  .site .fine{font-size:11px;color:#6E6880;font-family:Manrope,system-ui,sans-serif}
+  .site .fld{margin-left:auto;display:flex;gap:12px;border-bottom:1px solid #37333F;padding-bottom:6px;width:240px;font-size:13px}
+  .site .fld span{color:#6E6880;flex:1}
+  .site .done{font-size:12px;color:#A98BFF;padding:0 20px 14px;font-family:Manrope,system-ui,sans-serif}
+  .site .new{padding:20px}
+  .site .new .k{margin-bottom:6px}
+  .site .new h4{font-size:22px;line-height:1.15;color:#EFEDF5;margin-bottom:6px}
+  .site .new p{font-family:Manrope,system-ui,sans-serif;font-size:13.5px;color:#C9C5D6;line-height:1.45}
+  .site .inp{display:flex;gap:8px;margin-top:14px}
+  .site .inp div{flex:1;border:1px solid #37333F;border-radius:4px;padding:10px 12px;font-size:13px;color:#6E6880;font-family:Manrope,system-ui,sans-serif}
+  .site .inp b{background:#A98BFF;color:#0A0A0B;border-radius:4px;padding:10px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  .site .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .site .chips span{border:1px solid #37333F;border-radius:14px;padding:5px 10px;font-family:Manrope,system-ui,sans-serif;font-size:12px;color:#C9C5D6}
+  .site .chips span.on{border-color:#A98BFF;color:#A98BFF}
+  .site .ok{margin-top:14px;border:1px solid #A98BFF;border-radius:6px;padding:12px 14px;font-family:Manrope,system-ui,sans-serif;font-size:13px;color:#EFEDF5}
+  .site .ok b{color:#A98BFF}
+  .tagnow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:3px;background:#37333F;color:#EFEDF5;margin-bottom:8px}
+  .tagnew{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:3px;background:#A98BFF;color:#0A0A0B;margin-bottom:8px}
+
+  .cal{width:100%;max-width:1290px;margin-top:22px}
+  .cal .wk{display:grid;grid-template-columns:150px repeat(7,1fr);gap:6px;margin-bottom:6px}
+  .cal .hd div{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8C8C8C;padding:0 4px}
+  .cal .wl{background:#100E16;border:1px solid #37333F;border-radius:6px;padding:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:14px;line-height:1.2}
+  .cal .wl span{display:block;margin-top:8px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.08em;font-weight:500;padding:2px 6px;border-radius:3px;width:max-content}
+  .cal .wl .made{background:#A98BFF;color:#0A0A0B}.cal .wl .planned{background:#37333F;color:#EFEDF5}
+  .cal .d{background:#0E0D12;border:1px solid #221F2B;border-radius:6px;padding:6px;min-height:118px}
+  .cal .d .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;color:#6E6880;margin-bottom:4px}
+  .cal .c{border-left:3px solid;padding:3px 5px;margin-bottom:4px;background:#15131B;border-radius:2px;font-size:11px;line-height:1.25;color:#C9C5D6}
+  .cal .c b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:8.5px;letter-spacing:.06em;font-weight:500;display:block;text-transform:uppercase}
+  .cal .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;color:#8C8C8C}
+  .cal .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+
+  .cal .c .pt{display:block;font-style:normal;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.06em;color:#6E6880;text-transform:uppercase;margin-top:2px}
+  .pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px;max-width:1290px}
+  .pillars div{border:1px solid #37333F;border-radius:6px;padding:10px 12px;font-size:12.5px;color:#C9C5D6;line-height:1.4}
+  .pillars b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF;margin-bottom:4px;font-weight:500}
+  /* Email */
+  .mail{background:#F4F3F7;border-radius:10px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1b1a20;width:620px}
+  .mail .chrome{background:#fff;border-bottom:1px solid #e3e1ea;padding:12px 18px;font-size:13px;color:#555;line-height:1.6}
+  .mail .chrome b{color:#1b1a20}
+  .mail .body{background:#0A0A0B;color:#EFEDF5;margin:18px;border-radius:8px;overflow:hidden;font-family:Manrope,system-ui,sans-serif}
+  .mail .top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #221F2B}
+  .mail .top img{height:22px}
+  .mail .hero{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+  .mail .in{padding:22px 26px 8px}
+  .mail h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:26px;line-height:1.1;margin:8px 0 6px}
+  .mail .block{border-top:1px solid #221F2B;padding:16px 0}
+  .mail .block p,.mail .block li{font-size:14px;line-height:1.55;color:#C9C6D3}
+  .mail ul{padding-left:18px}
+  .mail .ph{color:#F2C97D;font-style:italic}
+  .mail .ctas{display:flex;gap:10px;flex-wrap:wrap;padding:6px 26px 24px}
+  .mail .btn{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:4px;border:1px solid #A98BFF;color:#A98BFF}
+  .mail .btn.p{background:#A98BFF;color:#0A0A0B}
+  .mail .foot{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;color:#6E6880;padding:14px 26px;border-top:1px solid #221F2B}
+
+  .mail .lede{font-size:15px;line-height:1.55;color:#EFEDF5;margin-bottom:6px}
+  .mail .prodrow{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
+  .mail .prodrow img{width:110px;flex:none}
+  .mail .prodrow b{font-size:15px}
+  .mail .mcode{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;line-height:1.6;background:#100E16;border:1px solid #221F2B;border-radius:4px;padding:10px 12px;margin-top:8px;color:#EFEDF5;white-space:pre;overflow:hidden}
+  .mail .block .k{margin-bottom:6px}
+  /* Discord */
+  .dc{background:#313338;border-radius:8px;font-family:"gg sans","Noto Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#DBDEE1;overflow:hidden}
+  .dc .ch{background:#2B2D31;padding:10px 16px;font-weight:600;font-size:15px;color:#F2F3F5;border-bottom:1px solid #1F2023}
+  .dc .ch span{color:#80848E;font-weight:400}
+  .dc .msg{display:flex;gap:14px;padding:14px 16px}
+  .dc .msg .av{width:40px;height:40px;border:none}
+  .dc .nm{font-weight:600;color:#C4B5FF;font-size:15px}.dc .nm small{color:#949BA4;font-weight:400;font-size:12px;margin-left:6px}
+  .dc .app{background:#5865F2;color:#fff;font-size:10px;font-weight:600;border-radius:3px;padding:1px 4px;margin-left:4px;vertical-align:2px}
+  .dc .t{font-size:15px;line-height:1.4;white-space:pre-line;margin-top:2px}
+  .dc .emb{margin-top:8px;border-left:4px solid #A98BFF;background:#2B2D31;border-radius:4px;padding:10px 14px;max-width:440px}
+  .dc .emb b{color:#fff}
+  .dc .emb img{width:100%;border-radius:4px;margin-top:8px}
+  .dc .reacts{display:flex;gap:6px;margin-top:8px}
+  .dc .reacts span{background:#2B2D31;border:1px solid #3F4147;border-radius:8px;padding:2px 8px;font-size:13px}
+  .dc .ev{margin:14px 16px 16px;background:#2B2D31;border-radius:8px;padding:14px}
+  .dc .ev .when{color:#23A55A;font-size:12px;font-weight:600;text-transform:uppercase}
+  .dc .ev .ttl{color:#fff;font-weight:700;font-size:17px;margin:4px 0}
+  .dc .ev .meta{font-size:13px;color:#B5BAC1}
+  .dc .ev .go{display:inline-block;margin-top:10px;background:#4E5058;color:#fff;font-size:13px;padding:6px 12px;border-radius:4px}
+
+  /* Report */
+  .report{background:#100E16;border:1px solid #37333F;border-radius:10px;padding:26px 28px;width:100%;max-width:1100px}
+  .report table{width:100%;border-collapse:collapse;margin-top:12px}
+  .report th,.report td{text-align:left;padding:9px 10px;border-bottom:1px solid #221F2B;font-size:13.5px}
+  .report th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8C8C8C;font-weight:500}
+  .report td.n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+  .report td.empty{color:#37333F;font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .report .grp td{color:#A98BFF;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding-top:18px}
+  .report .dec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .report .dec div{border:1px dashed #37333F;border-radius:6px;padding:12px 14px;font-size:13px;color:#8C8C8C;min-height:70px}
+  .report .dec b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;color:#EFEDF5;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+  .utm{margin-top:18px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#8C8C8C;line-height:1.8}
+  .utm b{color:#EFEDF5;font-weight:500}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Cpath d='M16 18l16 30 16-30' fill='none' stroke='%23A98BFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style id="noget">img,video,canvas,#carousel,.mini{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}</style>
+<script id="noget-js">(function(){function m(v){v.setAttribute('controlsList','nodownload noplaybackrate noremoteplayback');v.disablePictureInPicture=true;v.setAttribute('disablePictureInPicture','');v.setAttribute('disableRemotePlayback','')}function all(r){(r.querySelectorAll?r:document).querySelectorAll('video').forEach(m);if(r.tagName==='VIDEO')m(r)}document.addEventListener('contextmenu',function(e){if(e.target.closest('img,video,canvas,picture,.mini,#carousel,[style*="background-image"]'))e.preventDefault()},true);document.addEventListener('dragstart',function(e){if(e.target.closest('img,video,canvas'))e.preventDefault()},true);function go(){all(document);new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)all(n)})})}).observe(document.body,{childList:true,subtree:true})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();</script>
+</head>
+<body>
+
+<div class="label">coprod · 30-day plan · Week 2, already made</div>
+<h1>This is what week two looks like.</h1>
+<p class="sub">Every piece below is finished or one click from finished, built only from material coprod has already made public: Loïc on VENTURES, the co:dodo simulator, the website, its photos and specs. Two channels to grow (X, LinkedIn), two to catch (Build Log, Discord), and a report every Monday.</p>
+
+
+<!-- ============ WHEN ============ -->
+<div class="section">
+<div class="label">When</div>
+<h2>When we post, and why</h2>
+<p class="sub">A starting hypothesis, not a rule. Every slot has a reason; the Monday report decides whether it stays.</p>
+<table class="sched">
+<tr><th>Channel</th><th>Slot (Swiss time)</th><th>Why this slot</th></tr>
+<tr><td class="c">X</td><td class="t">Daily · 15:00</td><td class="w">Europe's afternoon and 9:00 on the US East Coast in one post. Many humanoid and rover startups are in the US.</td></tr>
+<tr><td class="c">LinkedIn</td><td class="t">Weekdays · 8:30</td><td class="w">People read LinkedIn at the start of the workday. coprod's home market is Europe, so the page and founders post in its morning.</td></tr>
+<tr><td class="c">Instagram + YouTube Shorts</td><td class="t">Mon · Wed · Fri · 18:00</td><td class="w">After work and after class: students, makers and future builders.</td></tr>
+<tr><td class="c">Build Log</td><td class="t">Every 2nd Thu · 15:00</td><td class="w">Lands in European and US inboxes on the same working day.</td></tr>
+<tr><td class="c">Discord office hours</td><td class="t">Thu · 17:00</td><td class="w">After work in Europe, late morning in New York.</td></tr>
+</table>
+<div class="loop">
+  <div><b>1 · Test</b>Weeks 1–2: post at these slots, nothing else changes.</div>
+  <div><b>2 · Measure</b>Each Monday: reach, clicks and sign-ups by slot, per channel.</div>
+  <div><b>3 · Learn</b>Which slot beat the others, and by how much. Gut feeling doesn't count.</div>
+  <div><b>4 · Adjust</b>Move one slot at a time, so we know what caused the change. Then test again.</div>
+</div>
+</div>
+
+<!-- ============ MONTH ============ -->
+<div class="section">
+<div class="label">The month</div>
+<h2>30 days at a glance</h2>
+<p class="sub">Every piece in its day, channel and slot, each one unique and tagged with one of five content pillars. Week 2 is built below. The formats repeat so one person can run it; the content never does.</p>
+<div class="cal"><div class="wk hd"><div></div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div><div class="wk"><div class="wl">Week 1<br><span style="all:unset;font-weight:500;font-size:12px;color:#C9C5D6">Listen and instrument</span><span class="planned">PLANNED</span></div><div class="d"><div class="n">DAY 1</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team · 9:00</b>Kickoff with Loïc · 1 h</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Clip: David and Goliath<i class="pt">Founders</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: the founders and the garage biped<i class="pt">Build in public</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: David and Goliath<i class="pt">Founders</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: Who a robotics startup hires<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 2</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team</b>Engineers · 15 min each</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Photo: the smallest EtherCAT IMU<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: the $6M round, in one picture<i class="pt">Product</i></div></div><div class="d"><div class="n">DAY 3</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team</b>UTMs + sign-up form live</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Sim: standing still, then it walks<i class="pt">Play</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Loïc: should a humanoid hold the paint roller?<i class="pt">Founders</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: co:dodo takes its first steps<i class="pt">Play</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: Why robot hardware is so hard<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 4</div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord</b>Backfill #announcements<i class="pt">Community</i></div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Thread: why EtherCAT, in 5 posts<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: machines built an hour away, in the Jura<i class="pt">Build in public</i></div></div><div class="d"><div class="n">DAY 5</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team</b>Baseline numbers</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Clip: if you don't build it open, someone else will<i class="pt">Founders</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Mathilde: what humanoid teams ask first<i class="pt">Founders</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: six joints, close up<i class="pt">Play</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: Should a humanoid hold the paint roller?<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 6</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>First Discord intro, reposted<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 7</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Sim: press A, it turns on the spot<i class="pt">Play</i></div></div></div><div class="wk"><div class="wl">Week 2<br><span style="all:unset;font-weight:500;font-size:12px;color:#C9C5D6">Ship the engine</span><span class="made">MADE · see below</span></div><div class="d"><div class="n">DAY 8</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team · 9:00</b>Report: week 1 baseline</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Clip: Hardware is hard<i class="pt">Founders</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page carousel: Integration hell<i class="pt">Product</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: Hardware is hard<i class="pt">Founders</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: Robots today are cars before Bosch<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 9</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Spec post: one bus, one clock, one API<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: co:system in four numbers<i class="pt">Product</i></div></div><div class="d"><div class="n">DAY 10</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Sim: press B for the ball<i class="pt">Play</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Loïc: cars before Bosch<i class="pt">Founders</i></div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord · 12:00</b>Penalty challenge opens<i class="pt">Community</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Carousel: Integration hell<i class="pt">Product</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: David and Goliath in robotics<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 11</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Thread: what if your startup disappears?<i class="pt">Founders</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: Build Log #1 is out<i class="pt">Build in public</i></div><div class="c" style="border-color:#A98BFF"><b style="color:#A98BFF">Email · 15:00</b>Build Log #1<i class="pt">Build in public</i></div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord · 17:00</b>Office hours #1: your first bus<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 12</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>co:sense card + pre-order link<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Vincent: co:sense, up close<i class="pt">Product</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: co:dodo scores a penalty<i class="pt">Play</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: co:dodo's legs while it walks<i class="pt">Play</i></div></div><div class="d"><div class="n">DAY 13</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Best goal of the challenge<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 14</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Carousel in 4 pictures<i class="pt">Product</i></div></div></div><div class="wk"><div class="wl">Week 3<br><span style="all:unset;font-weight:500;font-size:12px;color:#C9C5D6">Community</span><span class="planned">PLANNED</span></div><div class="d"><div class="n">DAY 15</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team · 9:00</b>Report: week 2</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Clip: who we hire, people who care<i class="pt">Founders</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: the three best goals<i class="pt">Community</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: the winning goal<i class="pt">Community</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: co:dodo turns on the spot<i class="pt">Play</i></div></div><div class="d"><div class="n">DAY 16</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>What broke #1, from the Build Log<i class="pt">Build in public</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: how our office hours work<i class="pt">Build in public</i></div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord</b>"Show your build" thread opens<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 17</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Challenge leaderboard, week 2<i class="pt">Community</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Mathilde: why we start with universities<i class="pt">Founders</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Carousel: become a coprod ambassador<i class="pt">Community</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: Europe needs its own SendCutSend<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 18</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Thread: why a 1 kHz loop matters<i class="pt">Build in public</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: we're hiring<i class="pt">Founders</i></div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord · 17:00</b>Office hours #2: debugging a flaky bus<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 19</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Ambassador kit is out<i class="pt">Community</i></div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team</b>Outreach: EPFL Xplore, ETH Robotics Club</div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Loïc: build it open<i class="pt">Founders</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: co:dodo walks toward you<i class="pt">Play</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: Trust no one, not even us<i class="pt">Founders</i></div></div><div class="d"><div class="n">DAY 20</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Best build of the week<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 21</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>co: modules inside ETH's student humanoid<i class="pt">Build in public</i></div></div></div><div class="wk"><div class="wl">Week 4<br><span style="all:unset;font-weight:500;font-size:12px;color:#C9C5D6">Pre-orders</span><span class="planned">PLANNED</span></div><div class="d"><div class="n">DAY 22</div><div class="c" style="border-color:#8C8C8C"><b style="color:#8C8C8C">Team · 9:00</b>Report: week 3</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>co:sense in 60 seconds<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page carousel: co:sense in 9 slides<i class="pt">Product</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: co:sense in 60 seconds<i class="pt">Product</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: the smallest EtherCAT IMU, explained<i class="pt">Product</i></div></div><div class="d"><div class="n">DAY 23</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Before / after: wiring an IMU<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: three questions to ask any IMU vendor<i class="pt">Product</i></div></div><div class="d"><div class="n">DAY 24</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Ask us anything: co:sense<i class="pt">Community</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Loïc: why we start with the IMU<i class="pt">Founders</i></div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord · 17:00</b>Live co:sense Q&A<i class="pt">Community</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Carousel: co:sense in 9 slides<i class="pt">Product</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: made an hour away, in the Jura<i class="pt">Build in public</i></div></div><div class="d"><div class="n">DAY 25</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Thread: the best Q&A answers<i class="pt">Community</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Page: Build Log #2 is out<i class="pt">Build in public</i></div><div class="c" style="border-color:#A98BFF"><b style="color:#A98BFF">Email · 15:00</b>Build Log #2<i class="pt">Build in public</i></div><div class="c" style="border-color:#F0A0BE"><b style="color:#F0A0BE">Discord · 17:00</b>Office hours #3: co:sense first look<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 26</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Be on the first co:sense batch<i class="pt">Product</i></div><div class="c" style="border-color:#7ED0EA"><b style="color:#7ED0EA">LinkedIn · 8:30</b>Vincent: inside the board<i class="pt">Product</i></div><div class="c" style="border-color:#F2C97D"><b style="color:#F2C97D">Instagram · 18:00</b>Reel: what you asked about co:sense<i class="pt">Community</i></div><div class="c" style="border-color:#FF6B6B"><b style="color:#FF6B6B">YouTube · 18:00</b>Short: the whole arena, from above<i class="pt">Play</i></div></div><div class="d"><div class="n">DAY 27</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>Thank you: the month's best builds<i class="pt">Community</i></div></div><div class="d"><div class="n">DAY 28</div><div class="c" style="border-color:#EFEDF5"><b style="color:#EFEDF5">X · 15:00</b>30 days of coprod, in one clip<i class="pt">Build in public</i></div></div></div><div class="legend"><span><i style="background:#EFEDF5"></i>X</span><span><i style="background:#7ED0EA"></i>LinkedIn</span><span><i style="background:#F2C97D"></i>Instagram</span><span><i style="background:#FF6B6B"></i>YouTube</span><span><i style="background:#A98BFF"></i>Email</span><span><i style="background:#F0A0BE"></i>Discord</span><span><i style="background:#8C8C8C"></i>Team</span></div></div>
+<div class="pillars">
+ <div><b>Product</b>What co:system and co:sense do, in numbers and pictures. Proof, not adjectives.</div>
+ <div><b>Founders</b>Loïc, Vincent and Mathilde in their own words: podcast clips and founder posts.</div>
+ <div><b>Build in public</b>What broke, how it's made, where it's made. The honest side people forward.</div>
+ <div><b>Community</b>Builders, challenges, office hours, ambassadors. Every post points to the Discord.</div>
+ <div><b>Play</b>co:dodo in the browser simulator. The lowest-effort way to try coprod.</div>
+</div>
+<div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8C8C8C;max-width:1290px">Days 29–30: monthly report and the next 60 days, agreed with Loïc · Rules: no prices on social, Discord or email; every card is unique; one ask per post.</div>
+</div>
+
+<!-- ============ GROW: X ============ -->
+<div class="section">
+<div class="label">Grow · 1</div>
+<h2>X · one native post a day</h2>
+<div class="grid">
+
+  <div class="slot">
+    <div class="day">Mon · clip</div>
+    <div class="x">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">Hardware is hard.
+Wiring it shouldn't be.
+
+One bus. One clock. One API.</div>
+        <div class="media-wrap"><video class="r45" controls muted playsinline preload="metadata" poster="assets/poster-c1.jpg" src="../media/C1_hardware-is-hard_4x5.mp4"></video></div>
+        <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Views</span></div>
+      </div></div>
+    </div>
+    <div class="why">Opens the week with the product in Loïc's own words. Native video, not a YouTube link.</div>
+  </div>
+
+  <div class="slot">
+    <div class="day">Tue · spec post</div>
+    <div class="x">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">co:system, in four numbers.
+
+Your time goes into the robot, not into the bus.
+
+Full architecture: <span class="lk">coprod.co/systems</span></div>
+        <div class="media-wrap"><div class="spec">
+          <div class="k">co:system · spec</div>
+          <div class="big">One bus.<br>One clock.<br>One API.</div>
+          <div class="rows">
+            <div><span>Bus</span>EtherCAT · 100 Mb/s</div>
+            <div><span>Loop</span>1 kHz</div>
+            <div><span>Jitter</span>&lt; 20 µs</div>
+            <div><span>API</span>C++ · Python</div>
+          </div>
+        </div></div>
+        <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Views</span></div>
+      </div></div>
+    </div>
+    <div class="why">Engineers share numbers. One card, four specs from the website, zero adjectives.</div>
+  </div>
+
+  <div class="slot">
+    <div class="day">Wed · simulator</div>
+    <div class="x">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">Our biped, in your browser.
+
+The same policy that runs on the real co:dodo. Policy at 50 Hz, physics at 200 Hz.
+
+Press B for the ball. Play it here: <span class="lk">coprod.co</span></div>
+        <div class="media-wrap"><div style="position:relative"><video class="r169" controls muted loop playsinline preload="metadata" poster="assets/poster-kick.jpg" src="assets/sim-kick-16x9.mp4"></video></div></div>
+        <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Views</span></div>
+      </div></div>
+    </div>
+    <div class="why">The most shareable thing coprod owns. No install, so the post becomes the first try.</div>
+  </div>
+
+  <div class="slot">
+    <div class="day">Thu · thread</div>
+    <div class="x">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">"What if your startup disappears?"
+
+The first question to ask any hardware startup. Here is our answer. 🧵</div>
+        <div class="media-wrap"><video class="r45" controls muted playsinline preload="metadata" poster="assets/poster-c3.jpg" src="../media/C3_trust-no-one_4x5.mp4"></video></div>
+      </div></div>
+      <div class="thread">
+        <div class="reply"><img class="av" src="assets/coprod-mark.svg" alt=""><div class="text" style="margin:0">Short version: don't take our word for it. Check what we publish.</div></div>
+        <div class="reply"><img class="av" src="assets/coprod-mark.svg" alt=""><div class="text" style="margin:0">co:dodo runs in your browser on the same policy as the real robot. Try it before you trust it: <span class="lk">coprod.co</span></div></div>
+        <div class="reply"><img class="av" src="assets/coprod-mark.svg" alt=""><div class="text" style="margin:0">Building with co:system? Start a build log in our Discord on day one.
+
+Join here: <span class="lk">coprod.co/community</span></div></div>
+      </div>
+    </div>
+    <div class="why">Answers the objection a buyer has before buying from a one-year-old company. Every reply ends in something to do.</div>
+  </div>
+
+  <div class="slot">
+    <div class="day">Fri · pre-order</div>
+    <div class="x">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">The first coprod module you can order.
+
+co:sense ships in February.</div>
+        <div class="card">
+          <div class="cosense"><div class="over">
+            <div class="k">co:sense · AHRS · pre-order</div>
+            <div class="big">9 axes.<br>One bus.</div>
+            <div class="rows">
+              <div><span>Bus</span>EtherCAT</div>
+              <div><span>Size</span>37 × 38 × 10 mm</div>
+              <div><span>Fusion</span>1 kHz</div>
+              <div><span>Ships</span>Feb 2027</div>
+            </div>
+          </div></div>
+          <div class="meta">shop.coprod.co<b>co:sense AHRS · pre-order</b></div>
+        </div>
+        <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Views</span></div>
+      </div></div>
+    </div>
+    <div class="why">The one post a week that asks for money. The link goes straight to the shop, tagged.</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ GROW: LinkedIn ============ -->
+<div class="section">
+<div class="label">Grow · 2</div>
+<h2>LinkedIn · founder-led, page-supported</h2>
+<div class="grid">
+  <div class="slot wide">
+    <div class="day">Wed · founder post, drafted for Loïc</div>
+    <div class="li">
+      <div class="head"><img class="av" src="assets/avatar-loic.jpg" alt=""><div>
+        <div class="name">Loïc Delineau</div>
+        <div class="meta">CEO at coprod<br>1d · 🌐</div>
+      </div></div>
+      <div class="text">Carmakers used to build almost every part themselves.
+
+Then suppliers like Bosch made standard modules, and carmakers started buying them instead.
+
+Robotics is still in the before. Every team rebuilds power, sensing and motor control, then spends months making them talk to each other.
+
+That is what we are building at coprod: the standard modules. One bus, one clock, one API.
+
+The first one, co:sense, is open for pre-order. Link in the comments.
+
+The full conversation is on VENTURES. Clip below.</div>
+      <video class="r45" controls muted playsinline preload="metadata" poster="assets/poster-c2.jpg" src="../media/C2_cars-before-bosch_4x5.mp4"></video>
+      <div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+      <div class="cm"><img src="assets/avatar-loic.jpg" alt=""><div><b>Loïc Delineau</b> · Author<br>Pre-order co:sense: <span class="lk">shop.coprod.co/products/co-sensor-1</span><br>Full episode on VENTURES: <span class="lk">youtube.com/watch?v=LceIzcM2O0k</span></div></div>
+    </div>
+    <div class="why">Reach lives in the founders' profiles. I draft from what Loïc already said on the podcast; he edits and posts. Links go in the first comment, so the post itself stays native.</div>
+  </div>
+  <div class="slot wide">
+    <div class="day">Fri · founder post, drafted for Vincent</div>
+    <div class="li">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt="" style="background:#0A0A0B"><div>
+        <div class="name">Vincent Nguyen</div>
+        <div class="meta">CTO at coprod<br>Fri 8:30 · 🌐</div>
+      </div></div>
+      <div class="text">37 × 38 × 10 mm.
+
+That is all of co:sense: a 9-axis AHRS with sensor fusion on board, at 1 kHz, on EtherCAT. As far as we know, the smallest EtherCAT IMU in the world.
+
+Small enough to sit right where the motion is. No adapter next to it, no extra cable to the computer. It joins the same bus as everything else.
+
+Pre-orders are open, shipping February 2027. Link in the comments.</div>
+      <img class="media" src="assets/cosense-hero.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover">
+      <div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+      <div class="cm"><img src="assets/coprod-mark.svg" alt="" style="background:#0A0A0B"><div><b>Vincent Nguyen</b> · Author<br>Pre-order co:sense: <span class="lk">shop.coprod.co/products/co-sensor-1</span></div></div>
+    </div>
+    <div class="why">Vincent's launch video passed 116k views on his own X account: his audience trusts him on electronics. One number as the hook, the spec in plain words, one ask.</div>
+  </div>
+</div>
+
+<div class="day" style="margin-top:52px;max-width:1240px">Mon · page carousel v3: "Integration hell", 9 slides, one idea each</div>
+<div class="carousel2">
+
+  <div class="s2"><div class="cv" style="background:url(assets/cododo-floor.jpg) center/cover">
+    <div class="shade"></div>
+    <div class="top"><span class="kk">Integration hell · 1/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <div class="bot"><div class="hh">Why do robots take years to build?</div><div class="bd">Not because of the robot. Because of everything between its parts.</div><div class="swipe">Swipe →</div></div>
+  </div><div class="trig"><b>Why they stop:</b> a question every robotics engineer has asked, on top of a real robot.</div></div>
+
+  <div class="s2"><div class="cv">
+    <div class="top"><span class="kk">A robot today · 2/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <svg viewBox="0 0 300 250" class="diag">
+      <g font-family="IBM Plex Mono" font-size="7.5" fill="#EFEDF5">
+        <path d="M150 125 C110 90 80 70 52 48" stroke="#F2C97D" stroke-width="2" fill="none"/>
+        <path d="M150 125 C190 80 220 70 250 46" stroke="#7ED0EA" stroke-width="2" fill="none"/>
+        <path d="M150 125 C100 150 80 190 50 210" stroke="#F0A0BE" stroke-width="2" fill="none"/>
+        <path d="M150 125 C200 160 230 190 252 212" stroke="#F0A0BE" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+        <path d="M150 125 C150 170 150 190 150 226" stroke="#6E6880" stroke-width="2" fill="none" stroke-dasharray="2 4"/>
+        <rect x="112" y="110" width="76" height="30" rx="3" fill="#100E16" stroke="#EFEDF5"/><text x="150" y="128" text-anchor="middle">MAIN COMPUTE</text>
+        <rect x="18" y="30" width="62" height="24" rx="3" fill="#100E16" stroke="#F2C97D"/><text x="49" y="45" text-anchor="middle">IMU · RS-485</text>
+        <rect x="216" y="28" width="70" height="24" rx="3" fill="#100E16" stroke="#7ED0EA"/><text x="251" y="43" text-anchor="middle">CAMERAS · USB3</text>
+        <rect x="12" y="200" width="76" height="24" rx="3" fill="#100E16" stroke="#F0A0BE"/><text x="50" y="215" text-anchor="middle">ACTUATORS · CAN</text>
+        <rect x="212" y="200" width="80" height="24" rx="3" fill="#100E16" stroke="#F0A0BE"/><text x="252" y="215" text-anchor="middle">BATTERY · CAN</text>
+        <rect x="112" y="222" width="76" height="20" rx="3" fill="#100E16" stroke="#6E6880"/><text x="150" y="235" text-anchor="middle">POWER · no comms</text>
+        <rect x="70" y="74" width="54" height="15" rx="2" fill="#0A0A0B" stroke="#37333F"/><text x="97" y="84" text-anchor="middle" font-size="6.5" fill="#8C8C8C">RS-485→USB</text>
+        <rect x="64" y="166" width="44" height="15" rx="2" fill="#0A0A0B" stroke="#37333F"/><text x="86" y="176" text-anchor="middle" font-size="6.5" fill="#8C8C8C">USB-CAN</text>
+        <rect x="196" y="166" width="44" height="15" rx="2" fill="#0A0A0B" stroke="#37333F"/><text x="218" y="176" text-anchor="middle" font-size="6.5" fill="#8C8C8C">USB-CAN</text>
+      </g>
+    </svg>
+    <div class="bot"><div class="hh">This is a robot today.</div><div class="bd">Every part speaks its own language: RS-485, USB, CAN. Each one needs its own adapter to talk to the computer.</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> recognition. It is their own bench, drawn from coprod's homepage diagram.</div></div>
+
+  <div class="s2"><div class="cv">
+    <div class="top"><span class="kk">The catch · 3/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <div class="pills">
+      <span>no DC sync</span><span>200 Hz bridge</span><span>vendor tool</span><span>custom firmware</span><span>async</span><span>USB-CAN adapter</span><span>vendor tool</span><span>isolated CAN</span>
+    </div>
+    <div class="bot"><div class="hh">Every adapter is one more thing to debug.</div><div class="bd">Parts rarely work together out of the box. So teams read datasheets, then test every connection, one by one.</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> tension. Each label is a real failure point from the same diagram.</div></div>
+
+  <div class="s2"><div class="cv">
+    <div class="top"><span class="kk">The cost · 4/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <div class="mid"><div class="huge">2–3<br>years</div></div>
+    <div class="bot"><div class="hh sm">of custom electronics and software. Often.</div><div class="bd">Before the robot does anything useful. The industry has a name for it: <b>integration hell</b>.</div><div class="src">coprod press release, Nov 2026</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> one shocking number, then the name of the problem.</div></div>
+
+  <div class="s2"><div class="cv">
+    <div class="top"><span class="kk">co:system · 5/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <svg viewBox="0 0 300 200" class="diag">
+      <g font-family="IBM Plex Mono" font-size="8" fill="#EFEDF5">
+        <rect x="14" y="84" width="70" height="30" rx="3" fill="#100E16" stroke="#EFEDF5"/><text x="49" y="102" text-anchor="middle">COMPUTE</text>
+        <line x1="84" y1="99" x2="290" y2="99" stroke="#A98BFF" stroke-width="3"/>
+        <g stroke="#A98BFF" stroke-width="1.5"><line x1="120" y1="99" x2="120" y2="140"/><line x1="170" y1="99" x2="170" y2="60"/><line x1="220" y1="99" x2="220" y2="140"/><line x1="268" y1="99" x2="268" y2="60"/></g>
+        <rect x="92" y="140" width="56" height="22" rx="3" fill="#100E16" stroke="#A98BFF"/><text x="120" y="154" text-anchor="middle">co:sense</text>
+        <rect x="144" y="38" width="52" height="22" rx="3" fill="#100E16" stroke="#A98BFF"/><text x="170" y="52" text-anchor="middle">co:act</text>
+        <rect x="192" y="140" width="56" height="22" rx="3" fill="#100E16" stroke="#A98BFF"/><text x="220" y="154" text-anchor="middle">co:power</text>
+        <rect x="236" y="38" width="60" height="22" rx="3" fill="#100E16" stroke="#A98BFF"/><text x="266" y="52" text-anchor="middle">co:battery</text>
+        <text x="186" y="118" text-anchor="middle" font-size="7" fill="#A98BFF">ETHERCAT · 100 MB/S</text>
+      </g>
+    </svg>
+    <div class="bot"><div class="hh">Now: one bus.</div><div class="bd">Every coprod module talks EtherCAT on the same cable. No adapters in between. That is co:system.</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> relief. The same robot, after. One line instead of five.</div></div>
+
+  <div class="s2"><div class="cv">
+    <div class="top"><span class="kk">co:system · 6/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <svg viewBox="0 0 300 150" class="diag">
+      <g stroke="#37333F"><line x1="20" y1="40" x2="280" y2="40"/><line x1="20" y1="75" x2="280" y2="75"/><line x1="20" y1="110" x2="280" y2="110"/></g>
+      <g stroke="#A98BFF" stroke-width="2">
+        <line x1="40" y1="28" x2="40" y2="122"/><line x1="92" y1="28" x2="92" y2="122"/><line x1="144" y1="28" x2="144" y2="122"/><line x1="196" y1="28" x2="196" y2="122"/><line x1="248" y1="28" x2="248" y2="122"/>
+      </g>
+      <g font-family="IBM Plex Mono" font-size="7" fill="#8C8C8C"><text x="22" y="36">sense</text><text x="22" y="71">act</text><text x="22" y="106">power</text></g>
+    </svg>
+    <div class="bot"><div class="hh">One clock.</div><div class="bd">Every module reads and acts on the same beat, 1,000 times a second, less than 20 µs apart. Balance needs that.</div><div class="src" style="color:#EFEDF5">1 kHz loop · jitter &lt; 20 µs · distributed clocks</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> the proof experts look for, shown as a timing diagram, not a claim.</div></div>
+
+  <div class="s2"><div class="cv">
+    <div class="top"><span class="kk">co:system · 7/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <pre class="code"><span class="c">python</span>
+<span class="v">import</span> cosystem <span class="v">as</span> cs
+<span class="v">from</span> cosystem.products <span class="v">import</span> Imu
+
+sys  = cs.System()
+eth0 = sys.add_interface(
+    cyclic_period_us=<span class="n">1000</span>,
+    interface=<span class="s">"eth0"</span>)
+imu  = eth0.add_device(Imu, alias=<span class="n">1</span>)
+sys.start()
+print(imu.orientation_euler)</pre>
+    <div class="bot"><div class="hh">One API.</div><div class="bd">A few lines of Python to read the sensor. C++ if you prefer.</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> the engineer's moment. Real code from coprod.co, readable in five seconds.</div></div>
+
+  <div class="s2"><div class="cv" style="background:#000">
+    <div class="top"><span class="kk">co:products · 8/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <div class="prod"><img src="assets/coact.png" alt="" style="width:62%"><img src="assets/cosense-card.png" alt="" style="width:44%;margin-left:-16%;margin-top:22%"></div>
+    <div class="bot"><div class="hh">Modules that snap together.</div><div class="bd">Sensing, motion, power and batteries. Build a whole robot, or drop one into yours.</div><div class="src" style="color:#EFEDF5">co:act · co:sense · co:power · co:battery</div></div>
+  </div><div class="trig"><b>Why they swipe:</b> after the idea, the object. Real product renders from the website.</div></div>
+
+  <div class="s2"><div class="cv" style="background:url(assets/poster-sim.jpg) 70% center/cover">
+    <div class="shade"></div>
+    <div class="top"><span class="kk">Start here · 9/9</span><img src="assets/coprod-mark.svg" alt=""></div>
+    <div class="bot"><div class="hh">Months, not years.</div><div class="bd">A small team and a few months, not dozens of engineers and years. Try co:dodo, our biped, first.</div><div class="swipe" style="margin-top:10px;font-size:11px">Drive it yourself. Link in the post ↓</div></div>
+  </div><div class="trig"><b>The action:</b> one ask, the lowest-effort one. Slides can't be clicked, so the slide points to the link in the post text.</div></div>
+
+</div>
+<div class="why" style="max-width:860px">v3 after two reviews. v1 was all text; v2 was all picture and made people guess. v3: the picture carries the idea, one plain sentence explains it. The test: if 100 people see the cover, every slide gives its own reason to swipe, and a 5-year-old and a 50-year-old both understand it without knowing what EtherCAT is.</div>
+
+<div class="day" style="margin-top:48px;max-width:1240px">Same carousel, three channels, three days, three captions</div>
+<div class="grid" style="margin-top:12px">
+  <div class="slot">
+    <div class="day">Mon · LinkedIn page · 8:30</div>
+    <div class="li">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt="" style="border-radius:4px;background:#0A0A0B"><div>
+        <div class="name">coprod</div><div class="meta">2,479 followers<br>Mon 8:30 · 🌐</div></div></div>
+      <div class="text">Most robotics teams don't lose their first years on the robot.
+
+They lose them on the wiring between its parts: different protocols, adapters, vendor tools, custom firmware. The industry calls it integration hell. It often takes two to three years.
+
+We built co:system to remove it. One bus. One clock. One API.
+
+9 slides, one minute. Then drive co:dodo, our biped, in your browser: coprod.co</div>
+      <img class="media" src="assets/cododo-floor.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover">
+      <div class="bar"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+    </div>
+    <div class="why"><b>LinkedIn:</b> engineering leads and founders. The problem in business terms first (time lost), then the fix, then one link.</div>
+  </div>
+  <div class="slot" style="width:360px">
+    <div class="day" style="width:360px">Wed · Instagram · 18:00</div>
+    <div class="ig">
+      <div class="hd"><img src="assets/coprod-mark.svg" alt="">coprod_inc <span>· Prilly, Switzerland</span></div>
+      <div class="slidebox"><img class="media" src="assets/cododo-floor.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><div class="count">1/9</div></div>
+      <div class="dots">● ○ ○ ○ ○ ○ ○ ○ ○</div>
+      <div class="icons">♡ 💬 ➤</div>
+      <div class="cap"><b>coprod_inc</b> Why does building a robot take years? 🤖
+Spoiler: it's not the robot. It's everything between its parts.
+
+Swipe to see what we're fixing →
+Drive our biped in your browser: <span class="lk">link in bio</span>.
+
+<span class="tag">#robotics #engineering #robots #hardware #EPFL</span></div>
+    </div>
+    <div class="why"><b>Instagram:</b> students and the curious. Shorter, a question and a spoiler, the link in bio because captions can't link.</div>
+  </div>
+  <div class="slot" style="width:400px">
+    <div class="day" style="width:400px">Sun · X · 15:00</div>
+    <div class="x">
+      <div class="head"><img class="av" src="assets/coprod-mark.svg" alt=""><div style="flex:1">
+        <div><span class="name">coprod</span> <span class="handle">@coprod_Inc · 15:00</span></div>
+        <div class="text">Why robots take 2–3 years to build. In four pictures.</div>
+        <div class="media-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000">
+          <img src="assets/x4-2.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:center bottom"><img src="assets/x4-3.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:center bottom">
+          <img src="assets/x4-5.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:center bottom"><img src="assets/x4-7.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:center bottom">
+        </div>
+        <div class="bar"><span>Reply</span><span>Repost</span><span>Like</span><span>Views</span></div>
+      </div></div>
+      <div class="thread"><div class="reply"><img class="av" src="assets/coprod-mark.svg" alt=""><div class="text" style="margin:0">Try it yourself. Our biped, in your browser, no install: <span class="lk">coprod.co</span></div></div></div>
+    </div>
+    <div class="why"><b>X:</b> engineers who scroll fast. X shows four images at most, so the four strongest slides, and the link in the reply.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ============ CATCH: Newsletter ============ -->
+<div class="section">
+<div class="label">Catch · 1</div>
+<h2>Build Log #1 · every two weeks</h2>
+<p class="sub">The "stay in the loop" list finally gets something. Built on what the best technical newsletters do: one hook, a point of view, real specifics instead of adjectives, and sections a reader can skim in three minutes. Every block ends in a pre-order, a quote request or the Discord.</p>
+<div class="day" style="margin-top:30px;max-width:1240px">From sign-up to Build Log #1: what a new subscriber gets</div>
+<div class="journey">
+  <div class="st"><div class="when">1 · coprod.co</div><div class="ttl">Signs up</div><p>The "stay in the loop" form. It records where they came from (UTM) and asks one optional question: what are you building? Humanoid · mobile / rover · arm · research or student · just following.</p></div>
+  <div class="ar">→</div>
+  <div class="st"><div class="when">2 · instantly</div><div class="ttl">Confirms</div><p>Double opt-in: one click to confirm. Standard in Switzerland and the EU, and it keeps the list clean.</p></div>
+  <div class="ar">→</div>
+  <div class="st"><div class="when">3 · right after</div><div class="ttl">Welcome</div><p>Three things to do now: drive co:dodo, join the Discord, pre-order co:sense. Ends with "hit reply: what are you building?"</p></div>
+  <div class="ar">→</div>
+  <div class="st"><div class="when">4 · day 3</div><div class="ttl">Start here</div><p>Integration hell in three minutes. The ask depends on the answer: teams get "request a quote", students get the Discord.</p></div>
+  <div class="ar">→</div>
+  <div class="st"><div class="when">5 · every 2nd Thu</div><div class="ttl">Build Log</div><p>The newsletter. Nobody gets it cold: by issue #1 they already know who we are.</p></div>
+</div>
+<div class="why" style="max-width:1100px">Measured per email: open and click rate, replies, unsubscribes, and pre-orders and quote requests tagged utm_source=email. One sender for all of it: buildlog@coprod.ch.</div>
+
+<div class="grid">
+  <div>
+    <div class="day" style="width:620px">Phase 1 · sign-up on coprod.co</div>
+    <span class="tagnow">TODAY · tested 20 Dec 2026</span>
+    <div class="site">
+      <div class="bar"><i></i><i></i><i></i> coprod.co · footer banner</div>
+      <div class="row"><div><div class="copy">We will inform you of future releases</div><div class="fine">We hate spam, we'll respect your inbox.</div></div><div class="fld"><span>E-Mail</span>Subscribe</div></div>
+      <div class="done">After submit: "Thank you. We will be in touch." If it fails, it opens an email to contact@coprod.ch.</div>
+    </div>
+    <div class="why" style="width:620px">Tested by signing up on 20 Dec: the page says "Thank you. We will be in touch." No confirmation or welcome email so far. One email field, no promise of what you'll get, no source recorded, nothing to do next.</div>
+    <div style="height:22px"></div>
+    <span class="tagnew">PROPOSED</span>
+    <div class="site">
+      <div class="bar"><i></i><i></i><i></i> coprod.co · footer banner and /community</div>
+      <div class="new">
+        <div class="k">Build Log · every two weeks</div>
+        <h4>What we shipped, what broke, what's next.</h4>
+        <p>Three minutes from the team building co:system. Two emails a month, never more.</p>
+        <div class="inp"><div>you@lab.com</div><b>Get the Build Log</b></div>
+        <p style="margin-top:12px;font-size:12px;color:#8C8C8C">Optional: what are you building?</p>
+        <div class="chips"><span class="on">Humanoid</span><span>Mobile / rover</span><span>Arm</span><span>Research or student</span><span>Just following</span></div>
+        <div class="ok"><b>Almost there.</b> Check your inbox and confirm. While you wait: drive co:dodo in your browser →</div>
+      </div>
+    </div>
+    <div class="why" style="width:620px">It says what you get and how often. It records the source (UTM, hidden) and one answer that decides which email comes on day 3. The "thank you" gives a next step instead of a dead end. The last box is what you see after you press the button.</div>
+  </div>
+  <div>
+    <div class="day" style="width:420px">Phase 2 · email 1 · confirm</div>
+    <div class="mail" style="width:420px">
+      <div class="chrome"><b>Build Log · coprod</b> &lt;buildlog@coprod.ch&gt;<br>Subject: <b>One click to confirm</b><br><span style="color:#888">Preview: Then the Build Log is yours.</span></div>
+      <div class="body">
+        <div class="top"><img src="assets/coprod-mark.svg" alt=""><span class="k">Confirm</span></div>
+        <div class="in">
+          <h3 style="font-size:22px">One click and you're in.</h3>
+          <p class="lede" style="font-size:14px">Confirm this is your email and we'll send the Build Log every two weeks. If you didn't sign up, ignore this and nothing happens.</p>
+          <div class="ctas" style="padding:14px 0 18px"><span class="btn p">Yes, send me the Build Log</span></div>
+        </div>
+        <div class="foot">coprod Inc · Prilly, Switzerland</div>
+      </div>
+    </div>
+    <div class="why" style="width:420px">Short on purpose: one button, nothing to read. The only job is the click. Double opt-in is the norm in Switzerland and the EU, and confirmed lists reach the inbox more often.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div>
+    <div class="day" style="width:620px">Phase 3 · email 2 · welcome</div>
+    <div class="mail">
+      <div class="chrome"><b>Build Log · coprod</b> &lt;buildlog@coprod.ch&gt;<br>Subject: <b>You're in. Start with the robot.</b><br><span style="color:#888">Preview: Three things to do before the next Build Log lands.</span></div>
+      <div class="body">
+        <div class="top"><img src="assets/coprod-mark.svg" alt=""><span class="k">Welcome</span></div>
+        <img class="hero" src="assets/poster-sim.jpg" alt="">
+        <div class="in">
+          <h3>You're in.</h3>
+          <p class="lede">Every two weeks you'll get the Build Log: what we shipped, what broke and what's next at coprod. Three minutes, no fluff. While you wait, three things:</p>
+          <div class="num"><div class="n">01</div><p><b>Drive co:dodo in your browser.</b> Our biped, running the same policy as the real robot. Press B for the ball.</p></div>
+          <div class="num"><div class="n">02</div><p><b>Meet the builders.</b> Our Discord is where people building with co:system ask, share and break things.</p></div>
+          <div class="num"><div class="n">03</div><p><b>Get the first module.</b> co:sense, a 9-axis AHRS on EtherCAT, shipping February 2027.</p></div>
+          <div class="ctas" style="padding:16px 0 6px"><span class="btn p">Play co:dodo</span><span class="btn">Join the Discord</span><span class="btn">Pre-order co:sense</span></div>
+          <div class="block" style="margin-top:10px"><p><b style="color:#EFEDF5">One question: what are you building?</b> Hit reply and tell us. Every answer is read by the team, and it shapes what we build next.</p><p style="margin-top:8px;color:#8C8C8C">The coprod team · Prilly, Switzerland</p></div>
+        </div>
+        <div class="foot">You get this because you signed up on coprod.co. Every two weeks, never more.</div>
+      </div>
+    </div>
+    <div class="why" style="width:620px">The welcome email is the one most people open. It gives three actions in order of effort, and the reply question does two jobs: it tells us who they are, and replies help the next emails land in the inbox.</div>
+  </div>
+  <div>
+    <div class="day" style="width:420px">Phase 4 · day 3</div>
+    <div class="mail" style="width:420px">
+      <div class="chrome"><b>Build Log · coprod</b> &lt;buildlog@coprod.ch&gt;<br>Subject: <b>Why robots take years to build</b><br><span style="color:#888">Preview: And how a small team does it in months.</span></div>
+      <div class="body">
+        <div class="top"><img src="assets/coprod-mark.svg" alt=""><span class="k">Start here</span></div>
+        <div class="in">
+          <h3 style="font-size:22px">It's not the robot. It's everything between its parts.</h3>
+          <p class="lede" style="font-size:14px">Different protocols, adapters, vendor tools, custom firmware. Often two to three years of work before the robot does anything useful. The industry calls it integration hell.</p>
+          <p class="lede" style="font-size:14px">co:system replaces it with one bus, one clock and one API. With it, a small team needs a few months, not years.</p>
+          <div class="block"><div class="k">If you're building a robot</div><span class="btn p" style="display:inline-block;margin-top:6px">Request a quote</span></div>
+          <div class="block"><div class="k">If you're a student or researcher</div><span class="btn" style="display:inline-block;margin-top:6px">Join the Discord</span></div>
+        </div>
+        <div class="foot">Sources: coprod press release, Nov 2026</div>
+      </div>
+    </div>
+    <div class="why" style="width:420px">One idea, the same story as the carousel. The ask changes with the answer from the sign-up form.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div>
+    <div class="day" style="width:620px">Phase 5 · email 4 · Build Log #1</div>
+    <div class="mail">
+      <div class="chrome"><b>Build Log · coprod</b> &lt;buildlog@coprod.ch&gt;<br>Subject: <b>Build Log #1: from a garage in the Alps to co:sense</b><br><span style="color:#888">Preview: A biped, a $6M round, and the first module you can order.</span></div>
+      <div class="body">
+        <div class="top"><img src="assets/coprod-mark.svg" alt=""><span class="k">Build Log · #1 · December</span></div>
+        <img class="hero" src="assets/team-garage.jpg" alt="">
+        <div class="in">
+          <h3>It started in a garage in the Alps. Now the first module is open for pre-order.</h3>
+          <p class="lede">The founders built a biped in their parents' garage to prove one idea: robot parts should just work together. Now co:sense, the first piece of co:system, can sit on your bench. Here is what shipped, what broke, and what is next. Three minutes.</p>
+
+          <div class="block"><div class="k">01 · Shipped</div>
+            <div class="prodrow"><img src="assets/cosense-card.png" alt=""><div>
+              <b>co:sense is open for pre-order.</b>
+              <p>9-axis AHRS with fusion on board, on EtherCAT. 37 × 38 × 10 mm. Shipping February 2027.</p>
+              <span class="btn p" style="display:inline-block;margin-top:8px">Pre-order co:sense</span>
+            </div></div>
+            <p style="margin-top:12px">Also: our $6M pre-seed, led by Founderful and PROTOTYPE. It pays for a prototyping workshop in Lausanne, where a build cycle drops from two weeks to 24 hours, plus full datasheets and digital-twin models for every module.</p></div>
+
+          <div class="block"><div class="k">02 · Under the hood</div>
+            <p>This is what reading an IMU looks like on co:system. No adapter, no vendor tool. Building something bigger? Tell us what you need.</p>
+            <pre class="mcode">sys  = cs.System()
+eth0 = sys.add_interface(cyclic_period_us=1000, interface="eth0")
+imu  = eth0.add_device(Imu, alias=1)
+sys.start()
+print(imu.orientation_euler)</pre><span class="btn" style="display:inline-block;margin-top:10px">Request a quote</span></div>
+
+          <div class="block"><div class="k">03 · What broke</div><p><b style="color:#EFEDF5">A sensor that kept leaving the bus.</b> Only on the test bench, only after twenty minutes. The cause: a cable that flexed every time the leg moved. The fix: new strain relief on the connector, and a bus check that now flags a weak link before it fails.</p><p style="margin-top:6px;color:#8C8C8C">Lesson: the bug was in the cable, not in the code. It usually is.</p></div>
+
+          <div class="block"><div class="k">04 · From the Discord</div>
+            <p>Office hours start this Thursday: one engineer, 30 minutes, bring the thing that is broken. And the co:dodo penalty challenge is open. Press B in the simulator and score.</p><span class="btn p" style="display:inline-block;margin-top:8px">Join the Discord</span></div>
+
+          <div class="block"><div class="k">05 · Watch</div>
+            <div class="prodrow"><img src="assets/poster-c1.jpg" alt="" style="width:92px;border-radius:4px"><div><p>Loïc on VENTURES: an hour on the nervous system of a robot, open source and competing with China.</p><span class="btn" style="display:inline-block;margin-top:6px">Watch the clip</span></div></div></div>
+        </div>
+        <div class="ctas"><span class="btn">Request a quote</span><span class="btn">Join the Discord</span><span class="btn">We're hiring</span></div>
+        <div class="foot">You get this because you asked to stay in the loop on coprod.co. Every two weeks, never more. · every link carries utm_source=newsletter&amp;utm_campaign=build-log-01</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ CATCH: Discord ============ -->
+<div class="section">
+<div class="label">Catch · 2</div>
+<h2>Discord · one community moment a week</h2>
+<p class="sub">The server is already well built: onboarding, forums, rules, the co:dodo reference build. Today it has 63 members and an empty #announcements. Week one fills it; from week two there is a reason to come back every week.</p>
+<div class="grid">
+  <div class="slot wide">
+    <div class="day">Mon · #announcements, backfilled</div>
+    <div class="dc">
+      <div class="ch"># announcements <span>· Official coprod news</span></div>
+      <div class="msg"><img class="av" src="assets/coprod-mark.svg" alt=""><div>
+        <div class="nm">coprod<span class="app">APP</span><small>Today at 9:00</small></div>
+        <div class="t">co:sense is open for pre-order. 📦
+9-axis AHRS, on-board fusion, EtherCAT. 37 × 38 × 10 mm. Shipping February 2027.
+Questions about it go in #help, tagged co:sense.</div>
+        <div class="emb"><b>co:sense AHRS</b><br><span style="font-size:13px;color:#B5BAC1">shop.coprod.co</span><img src="assets/cosense-hero.jpg" alt=""></div>
+      </div></div>
+    </div>
+    <div class="why">Every launch, release and event lands here first. Other servers can follow the channel.</div>
+  </div>
+
+  <div class="slot wide">
+    <div class="day">Thu · office hours + Wed · challenge</div>
+    <div class="dc">
+      <div class="ch"># events <span>· Office hours, build-alongs, demo days, meetups</span></div>
+      <div class="ev">
+        <div class="when">Thursday · 17:00 CET</div>
+        <div class="ttl">Office hours: bring the thing that is broken</div>
+        <div class="meta">🔊 office hours · one engineer, 30 minutes</div>
+        <span class="go">Interested</span>
+      </div>
+      <div class="msg"><img class="av" src="assets/coprod-mark.svg" alt=""><div>
+        <div class="nm">coprod<span class="app">APP</span><small>Wednesday at 12:00</small></div>
+        <div class="t">⚽ co:dodo penalty challenge, week 1
+1. Open the simulator at coprod.co. No install.
+2. Press B for the ball. Score with co:dodo.
+3. Post your clip in this thread.
+Best goal of the week gets shared on our X.</div>
+        <div class="emb"><img src="assets/poster-kick.jpg" alt="" style="margin-top:0"></div>
+      </div></div>
+    </div>
+    <div class="why">Both moments become content: the best goal is Saturday's X post, and an office-hours answer becomes next week's thread.</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ MIRROR ============ -->
+<div class="section">
+<div class="label">Mirror · YouTube + Instagram</div>
+<h2>Recuts only, three a week</h2>
+<p class="sub">No original work here: the same podcast clips and simulator footage, cut to 9:16, with titles written for search on YouTube and for the scroll on Instagram.</p>
+<div class="grid">
+  <div class="slot" style="width:340px">
+    <div class="day" style="width:340px">Mon · IG Reel · 18:00</div>
+    <div class="phone">
+      <video muted playsinline onclick="this.paused?this.play():this.pause()" preload="metadata" poster="assets/poster916-C1.jpg" src="../media/C1_hardware-is-hard_9x16.mp4"></video>
+      <div class="side">♡<br>💬<br>➤</div>
+      <div class="ov"><b>coprod_inc</b><div class="sub2">Hardware is hard. We're making it simple. 🔧 Loïc on VENTURES. Full episode: link in bio. #robotics #hardware</div></div>
+    </div>
+    <div class="why">Same clip as Monday on X, recut to 9:16 and a caption for the scroll.</div>
+  </div>
+  <div class="slot" style="width:340px">
+    <div class="day" style="width:340px">Wed · YT Short · 18:00</div>
+    <div class="phone">
+      <video muted playsinline onclick="this.paused?this.play():this.pause()" preload="metadata" poster="assets/poster916-C5.jpg" src="../media/C5_david-and-goliath_9x16.mp4"></video>
+      <div class="side">👍<br>👎<br>💬<br>↗</div>
+      <div class="ov"><b>David and Goliath in robotics #shorts</b><div class="sub2">@coprod-Inc · Subscribe</div></div>
+    </div>
+    <div class="why">YouTube grows through search, so the title says what people type, not an inside joke.</div>
+  </div>
+  <div class="slot" style="width:340px">
+    <div class="day" style="width:340px">Fri · IG Reel · 18:00</div>
+    <div class="phone">
+      <div style="position:relative"><video muted loop playsinline onclick="this.paused?this.play():this.pause()" preload="metadata" poster="assets/poster-kick916.jpg" src="assets/sim-kick-9x16.mp4" style="object-fit:cover"></video></div>
+      <div class="side">♡<br>💬<br>➤</div>
+      <div class="ov"><b>coprod_inc</b><div class="sub2">Our biped scores a penalty. In your browser. ⚽ Press B. Link in bio.</div></div>
+    </div>
+    <div class="why">The simulator clip from Wednesday on X, recut. The 16:9 capture is reframed around co:dodo. Tap any phone to play.</div>
+  </div>
+</div>
+<div class="day" style="margin-top:44px;max-width:1100px">YouTube · the Shorts shelf after week 2</div>
+<div class="yt">
+  <div class="ch"><img src="assets/coprod-mark.svg" alt=""><div><b>coprod</b><span>@coprod-Inc · Making Hardware Simple</span></div></div>
+  <div class="tabs"><span>Home</span><span>Videos</span><span class="on">Shorts</span><span>Playlists</span></div>
+  <div class="shelf">
+    <div><img src="assets/poster916-C1.jpg" alt=""><div class="t">Why robot hardware is so hard to build</div></div>
+    <div><img src="assets/poster916-C2.jpg" alt=""><div class="t">Robots today are cars before Bosch</div></div>
+    <div><img src="assets/poster916-C3.jpg" alt=""><div class="t">Open-source robotics: trust no one, not even us</div></div>
+    <div><img src="assets/poster916-C4.jpg" alt=""><div class="t">Who a robotics startup hires</div></div>
+    <div><img src="assets/poster916-C5.jpg" alt=""><div class="t">David and Goliath in robotics</div></div>
+  </div>
+</div>
+<div class="why" style="max-width:1100px">Every Short links to the full VENTURES episode and to coprod.co. View counts left out on purpose: there's no data yet.</div>
+</div>
+
+<!-- ============ MEASURE ============ -->
+<div class="section">
+<div class="label">Measure</div>
+<h2>Every Monday, one page</h2>
+<p class="sub">Business first, then community, then reach. The week 0 column uses public numbers from 17–19 December; the rest fills in as the weeks go. Pre-orders and quote requests start counting once tracking is set up in week one.</p>
+<div class="grid">
+<div class="report">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="k">Monday report · week 2</div><div style="font-family:'Space Grotesk';font-weight:700;font-size:22px;margin-top:4px">Where pre-orders and quote requests came from</div></div><img src="assets/coprod-mark.svg" alt="" style="width:30px"></div>
+  <table>
+    <tr><th>Metric</th><th>Week 0</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Day 30 target</th></tr>
+    <tr class="grp"><td colspan="7">Business</td></tr>
+    <tr><td>co:sense pre-orders, by source</td><td class="empty">tracking from wk 1</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">every one sourced</td></tr>
+    <tr><td>Quote requests, by source</td><td class="empty">tracking from wk 1</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">every one sourced</td></tr>
+    <tr class="grp"><td colspan="7">Community</td></tr>
+    <tr><td>Discord members</td><td class="n">63</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">150</td></tr>
+    <tr><td>Build Log subscribers</td><td class="empty">baseline wk 1</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">set from baseline</td></tr>
+    <tr class="grp"><td colspan="7">Reach</td></tr>
+    <tr><td>X followers</td><td class="n">3,882</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">4,500</td></tr>
+    <tr><td>LinkedIn followers</td><td class="n">2,479</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">2,850</td></tr>
+    <tr><td>Instagram followers</td><td class="n">123</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">250</td></tr>
+    <tr><td>YouTube subscribers</td><td class="n">20</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="n">100</td></tr>
+  </table>
+  <div class="dec"><div><b>Keep</b>What brought pre-orders or quotes this week.</div><div><b>Stop</b>What took time and moved nothing.</div><div><b>Try</b>One new thing next week.</div></div>
+  <div class="utm">
+    <b>One naming convention for every link.</b><br>
+    Friday's pre-order post → shop.coprod.co/…?utm_source=<b>x</b>&amp;utm_medium=<b>social</b>&amp;utm_campaign=<b>cosense-preorder</b>&amp;utm_content=<b>spec-card</b><br>
+    Loïc's post → utm_source=<b>linkedin</b>&amp;utm_medium=<b>founder</b>&amp;utm_content=<b>loic-cars-before-bosch</b><br>
+    Plus "How did you hear about us?" on the pre-order and the quote form, and one Discord invite link per channel.
+  </div>
+</div>
+</div>
+<div class="grid" style="margin-top:30px">
+<div class="report">
+  <div class="k" style="margin-top:4px">Monday report · start of week 3</div>
+  <h3 style="font-family:'Space Grotesk',system-ui,sans-serif;font-size:22px;margin-top:4px">Founder posts sell. Sunday posts don't.</h3>
+  <table>
+    <tr><th>Metric</th><th>Week 0</th><th>Week 1</th><th>Week 2</th><th>Change</th><th>Day 30 target</th></tr>
+    <tr class="grp"><td colspan="6">Business</td></tr>
+    <tr><td>co:sense pre-orders, that week</td><td class="empty">—</td><td class="n">5</td><td class="n">11</td><td class="n">+6</td><td class="n">every one sourced</td></tr>
+    <tr><td style="padding-left:22px;color:#8C8C8C">by source, week 2</td><td colspan="5" class="n" style="color:#C9C5D6">LinkedIn founder 5 · Build Log 3 · X 2 · Discord 1</td></tr>
+    <tr><td>Quote requests, that week</td><td class="empty">—</td><td class="n">1</td><td class="n">3</td><td class="n">+2</td><td class="n">every one sourced</td></tr>
+    <tr class="grp"><td colspan="6">Community</td></tr>
+    <tr><td>Discord members</td><td class="n">63</td><td class="n">78</td><td class="n">96</td><td class="n">+18</td><td class="n">150</td></tr>
+    <tr><td>Build Log subscribers</td><td class="empty">—</td><td class="n">214</td><td class="n">241</td><td class="n">+27</td><td class="n">set from baseline</td></tr>
+    <tr class="grp"><td colspan="6">Reach</td></tr>
+    <tr><td>X followers</td><td class="n">3,882</td><td class="n">3,931</td><td class="n">4,004</td><td class="n">+73</td><td class="n">4,500</td></tr>
+    <tr><td>LinkedIn followers</td><td class="n">2,479</td><td class="n">2,566</td><td class="n">2,651</td><td class="n">+85</td><td class="n">2,850</td></tr>
+    <tr><td>Instagram followers</td><td class="n">123</td><td class="n">139</td><td class="n">168</td><td class="n">+29</td><td class="n">250</td></tr>
+    <tr><td>YouTube subscribers</td><td class="n">20</td><td class="n">27</td><td class="n">38</td><td class="n">+11</td><td class="n">100</td></tr>
+  </table>
+  <div class="dec">
+    <div><b>Keep</b><span style="color:#EFEDF5">Two founder posts a week. Loïc's and Vincent's posts brought 5 of 11 pre-orders, more than all brand posts together.</span></div>
+    <div><b>Stop</b><span style="color:#EFEDF5">X on Sunday afternoon: lowest reach of the week for the same work. Sunday's post moves to Saturday morning.</span></div>
+    <div><b>Try</b><span style="color:#EFEDF5">X at 17:00 instead of 15:00 for one week. Only this slot changes, so we know what moved.</span></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ============ NEEDS ============ -->
+<div class="section">
+<div class="label">What I need from the team</div>
+<h2>Small asks, by area</h2>
+<p class="sub">Everything above runs on one person. These are the few things only the team can give.</p>
+<div class="needs">
+  <div class="nd"><div class="k">Email marketing</div><ul>
+    <li><b>buildlog@coprod.ch</b> created and authenticated (SPF, DKIM, DMARC) by whoever runs the domain.</li>
+    <li>Access to the newsletter tool and the sign-up form on coprod.co.</li>
+    <li>OK to add double opt-in and the "what are you building?" question.</li></ul></div>
+  <div class="nd"><div class="k">Social media</div><ul>
+    <li>Admin on X, the LinkedIn page, Instagram and YouTube.</li>
+    <li><b>Loïc:</b> 1 hour in week 1, then 30 minutes a week to edit and post his drafts. <b>Vincent:</b> one post every two weeks.</li>
+    <li>One approver, 24-hour turnaround. Embargo dates for anything pre-release.</li></ul></div>
+  <div class="nd"><div class="k">Discord &amp; community</div><ul>
+    <li>Admin rights, and one invite link per channel so every join has a source.</li>
+    <li>One engineer for 30 minutes of office hours a week.</li>
+    <li>Someone who answers when I'm offline, so no question waits a weekend.</li></ul></div>
+  <div class="nd"><div class="k">Content from engineering</div><ul>
+    <li>15 minutes with each engineer in week 1, to fill a 30-day story backlog.</li>
+    <li>One real "what broke" every two weeks for the Build Log.</li>
+    <li>Raw footage from the bench: phones are fine.</li></ul></div>
+  <div class="nd"><div class="k">Measurement</div><ul>
+    <li>Shopify analytics and the order-source report.</li>
+    <li>UTMs as hidden fields on the quote form.</li>
+    <li>Web analytics access.</li></ul></div>
+  <div class="nd"><div class="k">Decisions</div><ul>
+    <li>One set of module names everywhere (co:act or co:motion).</li>
+    <li>Agree the day-30 targets after week-1 baselines.</li>
+    <li>What success means for this role, in one sentence.</li></ul></div>
+</div>
+</div>
+
+<p style="max-width:780px;margin:56px auto 40px;padding:20px 24px 0;border-top:1px solid #221F2B;font:13px/1.6 Manrope,system-ui,sans-serif;color:#8B85A0"><b style="color:#EFEDF5;font-weight:600">Unofficial spec work made from coprod's public material.</b> The "What broke" item and the after-two-weeks report are illustrative; everything else comes from coprod's public channels. <a href="../index.html#week2" style="color:#A98BFF">← Back to the presentation</a></p>
+</body>
+</html>

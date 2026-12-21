@@ -495,6 +495,7 @@ fs.cpSync(path.join(ROOT, "src"), path.join(OUT, "assets"), { recursive: true })
 if (fs.existsSync(path.join(ROOT, "images"))) fs.cpSync(path.join(ROOT, "images"), path.join(OUT, "images"), { recursive: true });
 if (fs.existsSync(path.join(ROOT, "media"))) fs.cpSync(path.join(ROOT, "media"), path.join(OUT, "media"), { recursive: true });
 if (fs.existsSync(path.join(ROOT, "files"))) fs.cpSync(path.join(ROOT, "files"), path.join(OUT, "files"), { recursive: true });
+if (fs.existsSync(path.join(ROOT, "coprod"))) fs.cpSync(path.join(ROOT, "coprod"), path.join(OUT, "coprod"), { recursive: true });
 
 write("index.html", home());
 write("work/index.html", workIndex());
