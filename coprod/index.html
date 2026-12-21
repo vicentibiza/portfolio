@@ -9,7 +9,7 @@
 <meta property="og:title" content="Week one at coprod, a week early">
 <meta property="og:description" content="A landing film, five podcast clips and a 30-day plan with week 2 already made. Unofficial spec work by Vicent Parra Ibiza.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://vicentibiza.com/coprod/og-image.jpg">
+<meta property="og:image" content="https://vicentibiza.com/coprod/og-image.jpg?v=2">
 <meta property="og:url" content="https://vicentibiza.com/coprod/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Cpath d='M16 18l16 30 16-30' fill='none' stroke='%23A98BFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -60,10 +60,18 @@ nav .me{margin-left:auto;color:var(--mute2)}
 #pop .src{display:block;margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--mute2)}
 #pop .src a{color:var(--violet)}
 /* cover */
-#cover{border-top:0;padding-top:112px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
+#cover{border-top:0;padding-top:96px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
 #cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 #cover .wrap{position:relative}
 .hero-film{margin-top:36px}.hero-film .film-cap{margin-top:26px}.hero-film .film-cap h2{margin-top:10px}.hero-film .film-cap .lead{margin-top:10px}
+.sixty2{margin-top:26px}.s2grid b .flens{text-transform:none}.sixty2 .label span{color:var(--mute2)}
+.s2grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.s2grid a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:rgba(16,14,22,.7);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.s2grid a:hover{border-color:var(--violet);transform:translateY(-2px)}
+.s2grid b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);font-weight:500;margin-bottom:6px}
+.s2grid span{font-size:15px;line-height:1.4}
+@media(min-width:901px){.hero-film .film.bleed{width:100%;margin-left:0}}
+@media(max-width:900px){.s2grid{gap:8px}.s2grid a{padding:10px 8px;text-align:center}.s2grid b{margin:0;font-size:11px;letter-spacing:.06em}.s2grid a>span{display:none}.s2grid b .fl{display:none}}
 .sixty{margin-top:44px;display:grid;grid-template-columns:200px 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px}
 .sixty ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .sixty li{font-size:15px;color:var(--ink)}
@@ -589,7 +597,15 @@ const C = ""; // everything lives inside this folder
 <section id="cover"><div class="grid-bg"></div><div class="wrap">
   <div class="label">Growth, Brand &amp; Marketing<span class="dk"> · application</span> · 21 Dec 2026</div>
   <h1 style="margin-top:18px">Week one at coprod,<br>a week early.</h1>
-  <p class="lead" style="margin-top:22px">On our call you said content production is the first thing you'd hand over. Here is a week of it, made over a weekend from coprod's public material.</p>
+  <p class="lead" style="margin-top:22px">On our call you said content production is the first thing you'd hand over. Here is a week of it, made in less than 48 hours from coprod's public material.</p>
+  <div class="sixty2">
+    <div class="label">If you have 60 seconds <span>· the whole page takes about 5 minutes</span></div>
+    <div class="s2grid">
+      <a href="#film" id="s2film"><b>▶ Film<span class="fl"> · <span class="flens">69 s</span></span></b><span>The landing film, ending on the co:sense pre-order.</span></a>
+      <a href="#clips"><b>Clips · 5</b><span>Five ideas from Loïc's episode, each with its post.</span></a>
+      <a href="#week2"><b>Week 2</b><span>Every post, the Build Log and the Discord, already made.</span></a>
+    </div>
+  </div>
   <div id="film" class="hero-film">
   <div class="film bleed" id="filmbox"></div>
   <div class="film-cap"><div class="label">01 · Landing film</div><h2>The nervous system of the robot.</h2><p class="lead">coprod.co has no film yet, and the co:sense pre-order only has stills. This one is for the home page and ends on the pre-order.</p></div>
@@ -598,16 +614,6 @@ const C = ""; // everything lives inside this folder
     <span><b>Made from</b>simulator capture, launch and garage footage, <span class="tip" tabindex="0" data-tip="Rendered in Blender from the co:sense 3D model that coprod.co itself loads in the browser. No detail invented." data-src="coprod.co|https://coprod.co">coprod's own 3D model of co:sense</span></span>
   </div>
   </div>
-  <p class="inv">1 film · 5 clips × 2 formats · 10 posts and emails, mocked up · 9-slide carousel · Build Log #1 · 30-day calendar, 89 pieces · Monday report</p>
-  <div class="sixty">
-    <div class="label">If you have 60 seconds <span style="color:var(--mute2)">· the whole page takes about 5 minutes</span></div>
-    <ol>
-      <li><b>FILM · ABOVE</b>A <span class="flen">69-second</span> film for the home page, ending on the co:sense pre-order.</li>
-      <li><b>CLIPS</b>Five clips from Loïc's episode, cut and captioned, each with its post.</li>
-      <li><b>PLAN</b>30 days, with week 2 already made: every post, the Build Log, the Discord and the Monday report.</li>
-    </ol>
-  </div>
-  <div class="cta-row"><a class="btn p" href="#clips">See the clips</a><a class="btn" href="#week2">See week 2</a></div>
   <p class="small" style="margin-top:18px">Made by Vicent Parra Ibiza · 5 years of brand content · last year in-house at Livo: 10M+ views, mostly organic. <a href="#who">More →</a></p>
 </div></section>
 
@@ -640,7 +646,6 @@ const C = ""; // everything lives inside this folder
     <span class="small" id="hint">Hover to preview. Click to watch with sound and read the post.</span>
   </div>
   <div class="clips" id="cliplist"></div>
-  <p class="small" style="margin-top:22px">Four more cuts are ready as reserves: the paint roller, build it open, a SendCutSend for Europe, and the machines built an hour away in the Jura.</p>
 </div></section>
 
 <!-- LOIC'S VOICE -->
@@ -663,7 +668,7 @@ const C = ""; // everything lives inside this folder
     <div><b>X</b><span class="v"><s>3,882</s><i>→</i><strong class="tip" tabindex="0" data-tip="Native posts instead of reposts, plus founder amplification.">4,500</strong></span></div>
     <div><b>LinkedIn</b><span class="v"><s>2,479</s><i>→</i><strong class="tip" tabindex="0" data-tip="Founder posts tag the page.">2,850</strong></span></div>
   </div>
-  <p class="small targets-cap">17 Dec 2026, public profiles → proposed target for day 30, reset with week-1 data. Hover or tap a target for the reasoning. Build Log: baseline in week 1.</p>
+  <p class="small targets-cap">Public profiles on 17 Dec 2026 → target for day 30. Hover or tap a target for the reasoning.</p>
 
   <!-- 3.1 -->
   <div class="part"><span class="num">4.1</span><h3>The weekly engine: the bench is the content</h3></div>
@@ -770,7 +775,7 @@ print(imu.orientation_euler)</pre><span class="btn" style="display:inline-block;
             <div class="prodrow"><img loading="lazy" decoding="async" src="assets/img/poster-c1.webp" alt="" style="width:92px;border-radius:4px"><div><p>Loïc on VENTURES: an hour on the nervous system of a robot, open source and competing with China.</p><span class="btn" style="display:inline-block;margin-top:6px">Watch the clip</span></div></div></div>
         </div>
         <div class="ctas"><span class="btn">Request a quote</span><span class="btn">Join the Discord</span><span class="btn">We're hiring</span></div>
-        <div class="foot">You get this because you asked to stay in the loop on coprod.co. Every two weeks, never more. · every link carries utm_source=newsletter&amp;utm_campaign=build-log-01</div>
+        <div class="foot">You get this because you asked to stay in the loop on coprod.co. Every two weeks, never more. · Unofficial spec work made from coprod's public material</div>
       </div>
     </div>
     <div class="why">Every second Thursday. What shipped, what broke, what's next, and one ask per section. Scroll inside the card to read it all.</div>
@@ -834,7 +839,7 @@ print(imu.orientation_euler)</pre><span class="btn" style="display:inline-block;
   <div class="who">
     <div>
       <p class="lead">Five years of brand content end to end: strategy, script, shoot, edit and community. Last year in-house at Livo, a Barcelona healthtech: Instagram, TikTok and LinkedIn, B2B and B2C, plus events.</p>
-      <p class="lead" style="margin-top:14px">New to hardware, close to robotics and physical AI. I build my own production systems: this pack is one weekend of them.</p>
+      <p class="lead" style="margin-top:14px">New to hardware, close to robotics and physical AI. I build my own production systems: this pack took less than 48 hours.</p>
       <p style="margin-top:22px"><a class="btn" href="https://vicentibiza.com" target="_blank" rel="noopener">Portfolio · vicentibiza.com</a></p>
     </div>
     <div>
@@ -908,6 +913,7 @@ function vimeoURL(u, opts){
 if (DRAFT) document.body.classList.add("draft");
 document.querySelectorAll("[data-c]").forEach(a=>{ a.href = C + a.dataset.c; a.target="_blank"; a.rel="noopener"; });
 
+const s2f=document.getElementById("s2film"); if(s2f) s2f.addEventListener("click",e=>{e.preventDefault();const fb=document.getElementById("filmbox");fb.scrollIntoView({behavior:"smooth",block:"center"});const p=fb.querySelector(".sound");if(p)setTimeout(()=>p.click(),400);});
 /* film: muted loop preview, then play with sound */
 (function(){
   const box = document.getElementById("filmbox"), src = MEDIA.film;

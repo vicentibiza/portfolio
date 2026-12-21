@@ -9,7 +9,7 @@
 <meta property="og:title" content="Week one at coprod, a week early">
 <meta property="og:description" content="A landing film, five podcast clips and a 30-day plan with week 2 already made. Unofficial spec work by Vicent Parra Ibiza.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://vicentibiza.com/coprod/og-image.jpg">
+<meta property="og:image" content="https://vicentibiza.com/coprod/og-image.jpg?v=2">
 <meta property="og:url" content="https://vicentibiza.com/coprod/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Cpath d='M16 18l16 30 16-30' fill='none' stroke='%23A98BFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -60,10 +60,18 @@ nav .me{margin-left:auto;color:var(--mute2)}
 #pop .src{display:block;margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--mute2)}
 #pop .src a{color:var(--violet)}
 /* cover */
-#cover{border-top:0;padding-top:112px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
+#cover{border-top:0;padding-top:96px;background:radial-gradient(1200px 600px at 80% 10%,rgba(169,139,255,.13),transparent 60%),var(--bg)}
 #cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 #cover .wrap{position:relative}
 .hero-film{margin-top:36px}.hero-film .film-cap{margin-top:26px}.hero-film .film-cap h2{margin-top:10px}.hero-film .film-cap .lead{margin-top:10px}
+.sixty2{margin-top:26px}.s2grid b .flens{text-transform:none}.sixty2 .label span{color:var(--mute2)}
+.s2grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.s2grid a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:rgba(16,14,22,.7);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.s2grid a:hover{border-color:var(--violet);transform:translateY(-2px)}
+.s2grid b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);font-weight:500;margin-bottom:6px}
+.s2grid span{font-size:15px;line-height:1.4}
+@media(min-width:901px){.hero-film .film.bleed{width:100%;margin-left:0}}
+@media(max-width:900px){.s2grid{gap:8px}.s2grid a{padding:10px 8px;text-align:center}.s2grid b{margin:0;font-size:11px;letter-spacing:.06em}.s2grid a>span{display:none}.s2grid b .fl{display:none}}
 .sixty{margin-top:44px;display:grid;grid-template-columns:200px 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px}
 .sixty ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .sixty li{font-size:15px;color:var(--ink)}
@@ -742,7 +750,7 @@ const C = ""; // everything lives inside this folder
 
 <section id="how"><div class="wrap">
   <div class="label">05 · How this pack was made</div>
-  <h2>One weekend, only public material.</h2>
+  <h2>Less than 48 hours, only public material.</h2>
   <ul class="steps" style="margin-top:14px">
     <li><span>Collect</span>Only public material: the VENTURES episode, the webinar, the launch and garage videos, coprod.co and the press release. Every fact traced back to one of them.</li>
     <li><span>Select</span>Full transcript of the episode, five cuts chosen against written criteria: one idea each, hook in three seconds, safe for coprod's customers.</li>
@@ -803,6 +811,7 @@ function vimeoURL(u, opts){
 if (DRAFT) document.body.classList.add("draft");
 document.querySelectorAll("[data-c]").forEach(a=>{ a.href = C + a.dataset.c; a.target="_blank"; a.rel="noopener"; });
 
+const s2f=document.getElementById("s2film"); if(s2f) s2f.addEventListener("click",e=>{e.preventDefault();const fb=document.getElementById("filmbox");fb.scrollIntoView({behavior:"smooth",block:"center"});const p=fb.querySelector(".sound");if(p)setTimeout(()=>p.click(),400);});
 /* film: muted loop preview, then play with sound */
 (function(){
   const box = document.getElementById("filmbox"), src = MEDIA.film;
