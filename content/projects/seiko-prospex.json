@@ -11,6 +11,7 @@
   "format": "Spec ad · Generative AI",
   "year": "2026",
   "label": "Spec ad",
+  "spec": true,
   "tags": [
     "genai",
     "film"

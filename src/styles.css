@@ -100,6 +100,7 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .pic img { width: 100%; height: 100%; object-fit: cover; }
 .about p + p { margin-top: 18px; max-width: 38em; }
 .ct { margin-top: clamp(36px, 5vw, 80px); }
+.ct .go { margin-top: 22px; padding-left: 22px; }
 .ct > div { display: flex; gap: 22px; margin-top: 12px; }
 .mail { font-size: clamp(21px, 1.75vw, 28px); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size .6s var(--o); }
 .mail:hover { background-size: 0 1px; }
@@ -136,10 +137,10 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .txt { padding: clamp(56px, 8vw, 130px) var(--p); }
 .txt h2 { font-weight: 560; margin-top: 28px; }
 .txt h2 + p { color: #cfc5b7; max-width: 36em; }
-.ht .go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border-radius: 24px; background: var(--ink); color: var(--bg); font-weight: 560; white-space: nowrap; transition: background .3s; }
+.go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border-radius: 24px; background: var(--ink); color: var(--bg); font-weight: 560; white-space: nowrap; transition: background .3s; }
 .go svg { width: 14px; height: 14px; fill: currentColor; }
-.ht .go[href^="#"] { padding-left: 22px; }
-.ht .go:hover { background: #fff; }
+.go[href^="#"] { padding-left: 22px; }
+.go:hover { background: #fff; }
 .facts, .tools { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 5px 16px; align-content: start; }
 .facts dt, .tools dt { color: var(--soft); }
 .res { padding: 0 var(--p) clamp(56px, 8vw, 130px); }

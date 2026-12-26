@@ -34,6 +34,7 @@ Campos útiles:
   Para móvil, dentro de `loop` puedes añadir una versión vertical (810×1440): `"mobile": { "src": "…-m.mp4", "poster": "…-m.webp" }`. El `poster` es la portada fija del trabajo (1440×810, no hace falta que salga en el vídeo): se ve en el lateral de la portada y en Work.
 - `stills`: si no hay `loop`, lista de 3–5 fotogramas que se van cortando solos.
 - `videos`: `type` puede ser `vimeo`, `youtube` o `mp4`.
+- `spec: true`: el trabajo no fue un encargo; pone "Spec film for…" en la portada, en Work y en el caso.
 - `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
 - `showFilms: true`: enseña los `videos` (mp4 con `poster`) en grande, debajo de la presentación.
 - `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `clipsFirst: true` los pone antes de las capturas.
@@ -45,6 +46,9 @@ Sube las imágenes a `images/nombre-del-proyecto/` (en GitHub: *Add file → Upl
 Después ejecuta `python3 tools/small-images.py`: crea en `images/_sm/` las copias ligeras para móvil. Si no lo haces, la web funciona igual, pero pesa más.
 
 En `content/photography.json`, `cover` es la foto que abre la página, `captions` el pie que sale al ampliar cada foto (`"travel-12.webp": "Kurdistan, Iran"`), `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
+
+## CV
+El PDF está en `files/CV_VicentIbiza.pdf` y se descarga desde la portada, About y Contact. El repositorio es público: usa una versión sin teléfono.
 
 ## Vídeos
 Los vídeos viven en `media/` dentro de la propia web (sin anuncios ni reproductores de terceros). Para añadir uno:

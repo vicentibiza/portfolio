@@ -88,7 +88,8 @@ function media(p, L, { sizes = "100vw", lazy = false, still = false, wide = fals
   const list = p.stills?.length ? p.stills : [p.cover];
   return `<div class="med">${list.map((s, i) => img(s, L, { sizes, lazy, defer: i > 0, cls: `${i ? "" : "on"}${i % 2 ? "b" : ""}` })).join("")}</div>`;
 }
-const credit = (p) => `${p.brand}. ${p.role}`;
+// spec: el trabajo no fue un encargo de la marca, y se dice también en la portada
+const credit = (p) => `${p.spec ? "Spec film for " : ""}${p.brand}. ${p.role}`;
 
 // Reparte imágenes en filas de la misma altura sin recortar ninguna
 function rows(items, target) {
@@ -183,7 +184,7 @@ ${footer ? `<footer class="foot"><p>© ${year} ${esc(site.name)}</p><div><a href
 </body>
 </html>`;
 }
-const contactLinks = () => `<div class="ct"><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a><div><a class="lk" href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a class="lk" href="${esc(site.instagram)}" rel="noopener">Instagram</a></div></div>`;
+const contactLinks = (L) => `<div class="ct"><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a><div><a class="lk" href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a class="lk" href="${esc(site.instagram)}" rel="noopener">Instagram</a></div>${site.cv ? `<a class="go" href="${esc(asset(site.cv, L))}" download>Download CV</a>` : ""}</div>`;
 const person = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: site.role, url: BASE + "/", email: `mailto:${site.email}`, image: `${BASE}/${site.portrait}`, sameAs: [site.linkedin, site.instagram] };
 
 // ---------- páginas ----------
@@ -202,7 +203,7 @@ ${tiles}
 </section>
 <section class="sec" aria-label="Photographs">${wall(photos(photo.home), L, { target: 4.4, cls: "tight" })}</section>
 <section class="sec about"><div class="pic rise">${img(site.portrait, L, { alt: `Portrait of ${site.name}`, sizes: "(max-aspect-ratio:1/1) 100vw, 45vw" })}</div>
-<div><p class="big">${esc(site.homeAbout)}</p><p class="soft">${esc(site.location)}</p>${contactLinks()}</div></section>`;
+<div><p class="big">${esc(site.homeAbout)}</p><p class="soft">${esc(site.location)}</p>${contactLinks(L)}</div></section>`;
   return layout({ depth: 0, body, active: "home", cls: "home", jsonld: person });
 }
 
@@ -227,7 +228,7 @@ function igEmbed(u) {
 function projectPage(p, i) {
   const L = makeLink(2);
   const next = projects[(i + 1) % projects.length];
-  const facts = [[p.label ? "For" : "Client", p.brand], ["Role", p.role], ["Format", p.format], ["Sector", p.sector], ["Year", p.year], ...(p.credits || []).filter((c) => c.name !== site.name).map((c) => [c.role, c.name, c.url])]
+  const facts = [[p.spec ? "Spec film for" : p.label ? "For" : "Client", p.brand], ["Role", p.role], ["Format", p.format], ["Sector", p.sector], ["Year", p.year], ...(p.credits || []).filter((c) => c.name !== site.name).map((c) => [c.role, c.name, c.url])]
     .filter(([, v]) => v)
     .map(([k, v, u]) => `<dt>${esc(k)}</dt><dd>${u ? `<a class="in" href="${esc(u)}" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`)
     .join("");
@@ -288,19 +289,20 @@ function aboutPage() {
   const L = makeLink(1);
   const row = (title, html) => `<div><h2>${title}</h2><div>${html}</div></div>`;
   const body = `<section class="sec about first"><div class="pic">${img(site.portrait, L, { alt: `Portrait of ${site.name}`, sizes: "(max-aspect-ratio:1/1) 100vw, 45vw", lazy: false })}</div>
-<div><h1 class="vh">About</h1>${site.about.map((t, i) => `<p class="${i ? "soft" : "big"}">${esc(t)}</p>`).join("")}${contactLinks()}</div></section>
+<div><h1 class="vh">About</h1>${site.about.map((t, i) => `<p class="${i ? "soft" : "big"}">${esc(t)}</p>`).join("")}${contactLinks(L)}</div></section>
 <section class="story">
 ${row("What I do", site.capabilities.map((c) => { const p = projects.find((x) => x.slug === c.proof); return `<p><strong>${esc(c.title)}.</strong> ${esc(c.text)}${p ? ` <a class="in" href="${L(`work/${p.slug}/`)}">See ${esc(p.title)}</a>` : ""}</p>`; }).join(""))}
 ${row("Tools", `<dl class="tools">${(site.tools || []).map((g) => `<dt>${esc(g.group)}</dt><dd>${g.items.map(esc).join(", ")}</dd>`).join("")}</dl>`)}
 ${row("Languages", `<p>${site.languages.map(esc).join(", ")}</p>`)}
-${row("Based in", `<p>${esc(site.location)}</p>`)}
+${row("Based in", `<p>${esc(site.location)}</p><p>${esc(site.work || "")}</p>`)}
 ${site.brands?.length ? row("Brands and collaborations", brandsList(L)) : ""}
 </section>`;
   return layout({ depth: 1, title: "About", description: site.about[0], active: "about", body, canonical: "about/", jsonld: person });
 }
 
 function contactPage() {
-  const body = `<section class="head tall"><h1 class="vh">Contact</h1><p class="big">Brand films, campaigns, content systems or a role on your team. Tell me what you&#39;re working on.</p>${contactLinks()}<p class="soft">${esc(site.location)}</p></section>`;
+  const L = makeLink(1);
+  const body = `<section class="head tall"><h1 class="vh">Contact</h1><p class="big">Brand films, campaigns, content systems or a role on your team. Tell me what you&#39;re working on.</p>${contactLinks(L)}<p class="soft">${esc(site.location)}<br>${esc(site.work || "")}</p></section>`;
   return layout({ depth: 1, title: "Contact", active: "contact", body, canonical: "contact/" });
 }
 

@@ -11,6 +11,7 @@
   "format": "Spec ad",
   "year": "2024",
   "label": "Spec ad",
+  "spec": true,
   "tags": [
     "film"
   ],
