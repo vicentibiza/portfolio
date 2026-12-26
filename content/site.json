@@ -127,7 +127,6 @@
     {
       "group": "Design",
       "items": [
-        "Canva",
         "Figma"
       ]
     },
@@ -139,18 +138,6 @@
         "Metricool",
         "Buffer",
         "Google Analytics"
-      ]
-    },
-    {
-      "group": "Productivity & collaboration",
-      "items": [
-        "Notion",
-        "Slack",
-        "Google Workspace",
-        "Asana",
-        "Trello",
-        "Zoom",
-        "Loom"
       ]
     }
   ]
