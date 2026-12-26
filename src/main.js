@@ -86,6 +86,7 @@
   const isCase = (u) => !!u && /\/(work\/[^/]+|photography)\//.test(new URL(u).pathname);
   addEventListener("pageswap", (e) => {
     if (!e.viewTransition) return;
+    e.viewTransition.ready.catch(() => {}); e.viewTransition.finished.catch(() => {});
     clear();
     const to = e.activation?.entry?.url, m = isCase(to) ? pick(slug(to)) : $(".hero .med");
     if (!m || m.getBoundingClientRect().bottom < innerHeight * .25) return;
