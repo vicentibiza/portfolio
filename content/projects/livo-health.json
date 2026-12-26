@@ -135,5 +135,9 @@
     "images/livo-health/run-club.webp",
     "images/livo-health/event-stand.webp",
     "images/livo-health/screening.webp"
-  ]
+  ],
+  "loop": {
+    "src": "media/loops/livo.mp4",
+    "poster": "media/loops/livo.webp"
+  }
 }

@@ -165,5 +165,9 @@
   "stills": [
     "images/base360/cover.webp",
     "images/base360/frame-01.webp"
-  ]
+  ],
+  "loop": {
+    "src": "media/loops/base360.mp4",
+    "poster": "media/loops/base360.webp"
+  }
 }
