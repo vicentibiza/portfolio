@@ -185,6 +185,8 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .nxt .cap > span { transform: none; }
 .nxt:hover .med { transform: scale(1.03); }
 .case .foot { margin-top: 20px; }
+.photo .blk { scroll-margin-top: 0; }
+.photo .foot { margin-top: clamp(80px, 10vw, 160px); }
 
 /* Viewer for photographs and films */
 dialog { border: 0; padding: 0; margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; background: var(--bg); color: var(--ink); }

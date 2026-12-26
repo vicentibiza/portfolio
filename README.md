@@ -43,7 +43,7 @@ Sube las imágenes a `images/nombre-del-proyecto/` (en GitHub: *Add file → Upl
 
 Después ejecuta `python3 tools/small-images.py`: crea en `images/_sm/` las copias ligeras para móvil. Si no lo haces, la web funciona igual, pero pesa más.
 
-En `content/photography.json`, `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
+En `content/photography.json`, `cover` es la foto que abre la página, `captions` el pie que sale al ampliar cada foto (`"travel-12.webp": "Kurdistan, Iran"`), `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
 
 ## Vídeos
 Los vídeos viven en `media/` dentro de la propia web (sin anuncios ni reproductores de terceros). Para añadir uno:

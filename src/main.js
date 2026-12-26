@@ -83,7 +83,7 @@
     const m = t && $(".med", t), r = m?.getBoundingClientRect();
     return r && r.bottom > 0 && r.top < innerHeight ? m : null;
   };
-  const isCase = (u) => !!u && /\/work\/[^/]+\//.test(new URL(u).pathname);
+  const isCase = (u) => !!u && /\/(work\/[^/]+|photography)\//.test(new URL(u).pathname);
   addEventListener("pageswap", (e) => {
     if (!e.viewTransition) return;
     clear();

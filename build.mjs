@@ -115,13 +115,13 @@ function wall(items, L, { target = 3.6, cls = "" } = {}) {
       return `<div class="row">${row
         .map((it) => {
           const f = ratio(it.src);
-          return `<figure style="--f:${f.toFixed(4)}"${f > 1.2 || it === odd ? ' class="l"' : ""}><a class="shot" href="${esc(asset(it.src, L))}" data-lb${it.caption ? ` data-cap="${esc(it.caption)}"` : ""}>${img(it.src, L, { alt: it.alt || it.caption || "", sizes: `(max-aspect-ratio:1/1) ${f > 1.2 || it === odd ? 100 : 50}vw, ${Math.round((f / total) * 100)}vw` })}</a>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`;
+          return `<figure style="--f:${f.toFixed(4)}"${f > 1.2 || it === odd ? ' class="l"' : ""}><a class="shot" href="${esc(asset(it.src, L))}" data-lb${it.caption || it.zoom ? ` data-cap="${esc(it.caption || it.zoom)}"` : ""}>${img(it.src, L, { alt: it.alt || it.caption || "", sizes: `(max-aspect-ratio:1/1) ${f > 1.2 || it === odd ? 100 : 50}vw, ${Math.round((f / total) * 100)}vw` })}</a>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`;
         })
         .join("")}</div>`;
     })
     .join("")}</div>`;
 }
-const photos = (names) => names.map((n) => ({ src: photo.imageBase + n + photo.imageSuffix, alt: photo.alt?.[n] || "Photograph by Vicent Ibiza" }));
+const photos = (names) => names.map((n) => ({ src: photo.imageBase + n + photo.imageSuffix, alt: photo.alt?.[n] || "Photograph by Vicent Ibiza", zoom: photo.captions?.[n] }));
 
 const vimeoId = (u) => u.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1] || u;
 const youtubeId = (u) => u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] || u;
@@ -173,7 +173,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
-${header || `<header class="bar"><div><a class="me" href="${L("")}">${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}</p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>`}
+${header || `<header class="bar${cls.includes("case") ? " cb" : ""}"><div><a class="me" href="${L("")}">${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}</p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>`}
 <main id="main">
 ${body}
 </main>
@@ -273,9 +273,10 @@ ${next.slug !== p.slug ? `<a class="nxt" data-id="${next.slug}" href="${L(`work/
 
 function photographyPage() {
   const L = makeLink(1);
-  const body = `<section class="head"><h1>Photography</h1><p class="big">${esc(photo.intro)}</p><div class="filters">${photo.galleries.map((g) => `<a href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("")}</div></section>
+  const nav = photo.galleries.map((g) => `<a class="lk" href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("");
+  const body = `<section class="hero">${media({ stills: [photo.imageBase + photo.cover + photo.imageSuffix] }, L)}<div class="ht"><div><h1>Photography</h1><p>${esc(photo.intro)}</p></div><div class="fl">${nav}</div></div></section>
 ${photo.galleries.map((g) => `<section class="blk" id="${esc(g.slug)}"><h2>${esc(g.title)}</h2>${wall(photos(g.images), L, { target: 3.2 })}</section>`).join("")}`;
-  return layout({ depth: 1, title: "Photography", description: photo.intro, active: "photography", body, canonical: "photography/" });
+  return layout({ depth: 1, title: "Photography", description: photo.intro, active: "photography", body, canonical: "photography/", cls: "case photo" });
 }
 
 function brandsList(L) {
