@@ -96,6 +96,7 @@
   });
   addEventListener("pagereveal", (e) => {
     const from = window.navigation?.activation?.from?.url;
+    e.viewTransition?.ready.catch(() => {}); // a skipped transition is fine
     if (st && isCase(from)) { store("lead", slug(from)); lead(slug(from)); }
     if (!e.viewTransition) return;
     clear();
@@ -104,7 +105,7 @@
     const at = JSON.parse(store("at") || "null"), v = $("video", m);
     if (at?.id === id && at.t >= 0) { if (v) v.currentTime = at.t; else if ($$("img", m)[at.t]?.src) show(m, at.t); }
     name(m, "film");
-    e.viewTransition.finished.finally(() => { clear(); play(); });
+    e.viewTransition.finished.catch(() => {}).then(() => { clear(); play(); });
   });
   addEventListener("pageshow", (e) => { if (e.persisted) { clear(); if (st) setBusy(false); play(); last = performance.now(); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("dialog[open]")) $("[data-close]")?.click(); });
