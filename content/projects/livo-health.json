@@ -138,6 +138,10 @@
   ],
   "loop": {
     "src": "media/loops/livo.mp4",
-    "poster": "media/loops/livo.webp"
+    "poster": "media/loops/livo.webp",
+    "mobile": {
+      "src": "media/loops/livo-m.mp4",
+      "poster": "media/loops/livo-m.webp"
+    }
   }
 }

@@ -168,6 +168,10 @@
   ],
   "loop": {
     "src": "media/loops/base360.mp4",
-    "poster": "media/loops/base360.webp"
+    "poster": "media/loops/base360.webp",
+    "mobile": {
+      "src": "media/loops/base360-m.mp4",
+      "poster": "media/loops/base360-m.webp"
+    }
   }
 }

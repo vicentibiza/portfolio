@@ -10,7 +10,8 @@
   let paused = calm || store("paused") === "1", busy = false, beat = 0;
   const seen = new WeakSet();
   const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); film(e.target); }), { rootMargin: "80px" });
-  const film = (m) => { const v = $("video", m); if (v) paused || !seen.has(m) ? v.pause() : v.play().catch(() => {}); };
+  const waits = (m) => !!m.closest(".tile.sm"); // beside the lead: a still cover
+  const film = (m) => { const v = $("video", m); if (v) paused || !seen.has(m) || waits(m) ? v.pause() : v.play().catch(() => {}); };
   const play = () => {
     root.classList.toggle("play", !paused);
     $$(".med").forEach(film);
@@ -28,7 +29,7 @@
     beat++;
     $$(".med").forEach((m, q) => {
       const f = $$("img", m);
-      if (f.length < 2 || (beat + q) % 2 || !seen.has(m)) return;
+      if (f.length < 2 || (beat + q) % 2 || !seen.has(m) || waits(m)) return;
       const n = (f.findIndex((x) => x.classList.contains("on")) + 1) % f.length;
       if (f[n].complete && f[n].naturalWidth) show(m, n);
     });
@@ -37,7 +38,7 @@
   // ---------- Home stage ----------
   const st = $(".stage"), tiles = st ? $$(".tile", st) : [];
   let order = tiles.map((_, i) => i), turn = 0, last = performance.now();
-  const put = () => order.forEach((t, i) => { const e = tiles[t]; e.style.setProperty("--s", i); e.classList.toggle("lead", !i); e.classList.toggle("sm", i > 0); });
+  const put = () => order.forEach((t, i) => { const e = tiles[t]; e.style.setProperty("--s", i); e.classList.toggle("lead", !i); e.classList.toggle("sm", i > 0); const m = $(".med", e); film(m); if (i && !$("video", m)) show(m, 0); });
   const lead = (id) => { const t = tiles.findIndex((e) => e.dataset.id === id), i = order.indexOf(t); if (i > 0) { [order[0], order[i]] = [order[i], order[0]]; put(); } if (t >= 0) turn = t; };
   const box = (e) => ({ left: e.offsetLeft + "px", top: e.offsetTop + "px", width: e.offsetWidth + "px", height: e.offsetHeight + "px" });
   const setBusy = (v) => { busy = v; st.classList.toggle("busy", v); };
@@ -50,6 +51,7 @@
     const o = { duration: 1250, easing: EASE };
     await Promise.allSettled([A.animate([a, box(A)], o).finished, B.animate([b, box(B)], o).finished]);
     A.style.zIndex = B.style.zIndex = "";
+    const v = $("video", A); if (v?.currentTime) v.currentTime = 0;
     setBusy(false); last = performance.now();
   };
   if (st) {
@@ -63,6 +65,7 @@
     setInterval(() => {
       const idle = !paused && !busy && !document.hidden && scrollY < innerHeight * .5 && !st.matches(":hover") && !$(":focus-visible", st) && !$("dialog[open]");
       if (!idle) { last = performance.now(); return; }
+      if (performance.now() - last > 2500) { const v = $("video", tiles[(turn + 1) % tiles.length]); if (v) v.preload = "auto"; } // ready before it leads
       if (performance.now() - last > 6200) { last = performance.now(); turn = (turn + 1) % tiles.length; swap(order.indexOf(turn)); }
     }, 300);
   } else play();
