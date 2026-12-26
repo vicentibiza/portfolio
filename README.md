@@ -34,6 +34,7 @@ Campos útiles:
   Para móvil, dentro de `loop` puedes añadir una versión vertical (810×1440): `"mobile": { "src": "…-m.mp4", "poster": "…-m.webp" }`. El `poster` es la portada fija del trabajo (1440×810, no hace falta que salga en el vídeo): se ve en el lateral de la portada y en Work.
 - `stills`: si no hay `loop`, lista de 3–5 fotogramas que se van cortando solos.
 - `videos`: `type` puede ser `vimeo`, `youtube` o `mp4`.
+- `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
 - `showFilms: true`: enseña los `videos` (mp4 con `poster`) en grande, debajo de la presentación.
 - `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `clipsFirst: true` los pone antes de las capturas.
 - `socialFirst: true`: para casos sin film; pone las publicaciones (`social`) justo después de las cifras.

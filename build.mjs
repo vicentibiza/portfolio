@@ -129,7 +129,7 @@ const youtubeId = (u) => u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})
 function filmLink(v, i, L) {
   const [w, h] = v.type === "mp4" && v.poster && exists(v.poster) ? dims(v.poster) : [16, 9];
   const embed = v.type === "vimeo" ? `https://player.vimeo.com/video/${vimeoId(v.src)}?dnt=1&autoplay=1` : v.type === "youtube" ? `https://www.youtube-nocookie.com/embed/${youtubeId(v.src)}?rel=0&autoplay=1` : "";
-  return `<a class="lk" href="${esc(asset(v.src, L))}" data-film="${esc(embed || asset(v.src, L))}" data-kind="${embed ? "embed" : "file"}" style="--r:${(w / h).toFixed(4)}">${i ? esc(v.caption || "Second film") : "Watch the film"}</a>`;
+  return `<a class="${i ? "lk" : "go"}" href="${esc(asset(v.src, L))}" data-film="${esc(embed || asset(v.src, L))}" data-kind="${embed ? "embed" : "file"}" style="--r:${(w / h).toFixed(4)}">${i ? esc(v.caption || "Second film") : `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Watch the film`}</a>`;
 }
 
 // Imagen con botón de play que abre el vídeo en grande
@@ -250,8 +250,8 @@ function projectPage(p, i) {
   const big = gal.length && ratio(gal[0].src) > 1.2 ? [gal[0]] : [];
   const gallery = gal.length ? `<section class="gal">${big.length ? wall(big.map(alt), L, { cls: "wide" }) : ""}${wall(gal.slice(big.length).map(alt), L, { target: 3.3 })}</section>` : "";
   const body = `<article>
-<section class="hero">${media(p, L)}<div class="ht"><div><h1>${esc(p.title)}</h1><p>${esc(credit(p))}</p></div><div class="fl">${(p.showFilms ? p.videos.slice(0, 1) : p.videos || []).map((v, k) => filmLink(v, k, L)).join("")}${!p.videos?.length && social ? `<a class="lk" href="#content">See the content</a>` : ""}</div></div></section>
-<section class="txt"><p class="big">${esc(p.subtitle)}</p><dl class="facts">${facts}</dl></section>
+<section class="hero">${media(p, L)}<div class="ht"><div><h1>${esc(p.title)}</h1><p>${esc(credit(p))}</p></div><div class="fl">${(p.showFilms ? p.videos.slice(0, 1) : p.videos || []).map((v, k) => filmLink(v, k, L)).join("")}${!p.videos?.length && social ? `<a class="go" href="#content">See the content</a>` : ""}</div></div></section>
+<section class="txt"><div><p class="big">${esc(p.subtitle)}</p>${p.did ? `<h2>What I did</h2><p>${esc(p.did)}</p>` : ""}</div><dl class="facts">${facts}</dl></section>
 ${results}
 ${films}
 ${p.clipsFirst ? clips : ""}
@@ -276,7 +276,7 @@ function photographyPage() {
   const nav = photo.galleries.map((g) => `<a class="lk" href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("");
   const body = `<section class="hero">${media({ stills: [photo.imageBase + photo.cover + photo.imageSuffix] }, L)}<div class="ht"><div><h1>Photography</h1><p>${esc(photo.intro)}</p></div><div class="fl">${nav}</div></div></section>
 ${photo.galleries.map((g) => `<section class="blk" id="${esc(g.slug)}"><h2>${esc(g.title)}</h2>${wall(photos(g.images), L, { target: 3.2 })}</section>`).join("")}`;
-  return layout({ depth: 1, title: "Photography", description: photo.intro, active: "photography", body, canonical: "photography/", cls: "case photo" });
+  return layout({ depth: 1, title: "Photography", description: photo.intro, image: "images/og/photography.jpg", active: "photography", body, canonical: "photography/", cls: "case photo" });
 }
 
 function brandsList(L) {

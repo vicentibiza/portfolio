@@ -134,6 +134,12 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .ht .lk:hover { text-decoration-color: #fff; }
 .txt, .story > div { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(28px, 7vw, 130px); }
 .txt { padding: clamp(56px, 8vw, 130px) var(--p); }
+.txt h2 { font-weight: 560; margin-top: 28px; }
+.txt h2 + p { color: #cfc5b7; max-width: 36em; }
+.ht .go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border-radius: 24px; background: var(--ink); color: var(--bg); font-weight: 560; white-space: nowrap; transition: background .3s; }
+.go svg { width: 14px; height: 14px; fill: currentColor; }
+.ht .go[href^="#"] { padding-left: 22px; }
+.ht .go:hover { background: #fff; }
 .facts, .tools { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 5px 16px; align-content: start; }
 .facts dt, .tools dt { color: var(--soft); }
 .res { padding: 0 var(--p) clamp(56px, 8vw, 130px); }
@@ -251,6 +257,7 @@ dialog > p { padding: 12px var(--p); text-align: center; color: var(--soft); min
   .hero { height: 86svh; }
   .ht { flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 8px; }
   .ht > div:first-child { padding-bottom: 0; }
+  .ht .go { margin: 12px 0 8px; }
   .facts, .tools { grid-template-columns: 7em minmax(0, 1fr); }
   .tools dd { margin-bottom: 6px; }
   .nxt { height: 56svh; margin-inline: 0; }
