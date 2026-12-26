@@ -31,7 +31,7 @@ Campos útiles:
 - `tags`: `film`, `genai`, `social`, `photo` → alimentan los filtros de /work.
 - `label`: Spec ad, In-house, Concept… Solo cambia la ficha del caso; no se ve en la portada.
 - `loop`: vídeo corto, sin sonido, que se mueve en la portada y abre el caso: `{ "src": "media/loops/nombre.mp4", "poster": "media/loops/nombre.webp" }`. 8–12 s, 1440 px de ancho, menos de 4 MB.
-  Para móvil, dentro de `loop` puedes añadir una versión vertical (810×1440): `"mobile": { "src": "…-m.mp4", "poster": "…-m.webp" }`. En el lateral de la portada solo se ve el `poster`, quieto.
+  Para móvil, dentro de `loop` puedes añadir una versión vertical (810×1440): `"mobile": { "src": "…-m.mp4", "poster": "…-m.webp" }`. El `poster` es la portada fija del trabajo (1440×810, no hace falta que salga en el vídeo): se ve en el lateral de la portada y en Work.
 - `stills`: si no hay `loop`, lista de 3–5 fotogramas que se van cortando solos.
 - `videos`: `type` puede ser `vimeo`, `youtube` o `mp4`.
 

@@ -10,7 +10,7 @@
   let paused = calm || store("paused") === "1", busy = false, beat = 0;
   const seen = new WeakSet();
   const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); film(e.target); }), { rootMargin: "80px" });
-  const waits = (m) => !!m.closest(".tile.sm"); // beside the lead: a still cover
+  const waits = (m) => !!m.closest(".tile.sm, .card:not(:hover)"); // beside the lead, and on the work page, a still cover
   const film = (m) => { const v = $("video", m); if (v) paused || !seen.has(m) || waits(m) ? v.pause() : v.play().catch(() => {}); };
   const play = () => {
     root.classList.toggle("play", !paused);
@@ -19,6 +19,9 @@
     if (b) { b.hidden = false; b.classList.toggle("off", paused); b.setAttribute("aria-label", paused ? "Play moving images" : "Pause moving images"); }
   };
   $$(".med").forEach((m) => io.observe(m));
+  // The cover stays until its film is really playing
+  $$(".med > video").forEach((v) => { const m = v.parentNode; if (v.readyState < 3 || v.paused) m.classList.add("wait"); v.addEventListener("playing", () => m.classList.remove("wait")); });
+  if (matchMedia("(hover: hover)").matches) $$(".card").forEach((c) => ["pointerenter", "pointerleave"].forEach((e) => c.addEventListener(e, () => { const m = $(".med", c), v = $("video", m); if (!v) return show(m, 0); if (e === "pointerleave") { m.classList.add("wait"); v.pause(); } else { v.currentTime = 0; film(m); } })));
   $(".pz")?.addEventListener("click", () => { paused = !paused; store("paused", paused ? "1" : "0"); play(); });
   // Stills after the first one load once the page is ready
   const fill = () => $$("img[data-src]").forEach((i) => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; });

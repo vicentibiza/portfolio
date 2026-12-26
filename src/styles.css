@@ -37,12 +37,12 @@ strong { font-weight: 560; }
 .med > picture { display: block; }
 .med > picture > img { width: 100%; height: 100%; object-fit: cover; }
 .med > video { position: absolute; inset: 0; transition: opacity .5s; }
-.tile.sm video { opacity: 0; }
+.tile.sm video, .med.wait > video { opacity: 0; }
 .med > img { position: absolute; inset: 0; opacity: 0; }
 .med > img.on { opacity: 1; }
 .play .med > img.on { animation: push 3.2s linear both; }
 .play .med > img.on.b { animation-name: pull; }
-.play .tile.sm .med > img { animation: none; }
+.play .tile.sm .med > img, .play .card:not(:hover) .med > img { animation: none; }
 @keyframes push { from { transform: scale(1.005); } to { transform: scale(1.06); } }
 @keyframes pull { from { transform: scale(1.06); } to { transform: scale(1.005); } }
 

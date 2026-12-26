@@ -79,10 +79,10 @@ function img(src, L, { alt = "", sizes = "100vw", lazy = true, cls = "", defer =
 }
 
 // Imagen viva de un trabajo: vídeo en bucle (loop) o fotogramas que se van cortando (stills)
-// still: en el lateral de la portada solo se ve la imagen fija; el vídeo se carga cuando pasa a ser el principal
-function media(p, L, { sizes = "100vw", lazy = false, still = false } = {}) {
+// still: se ve la portada fija (poster); el vídeo se carga al pasar a principal o, en Work, al poner el ratón encima
+function media(p, L, { sizes = "100vw", lazy = false, still = false, wide = false } = {}) {
   if (p.loop?.src) {
-    const tall = p.loop.mobile, src = (u) => esc(asset(u, L)), on = 'media="(max-aspect-ratio:1/1)"', [w, h] = dims(p.loop.poster);
+    const tall = !wide && p.loop.mobile, src = (u) => esc(asset(u, L)), on = 'media="(max-aspect-ratio:1/1)"', [w, h] = dims(p.loop.poster);
     return `<div class="med"><picture>${tall ? `<source ${on} srcset="${src(tall.poster)}">` : ""}<img src="${src(p.loop.poster)}" width="${w}" height="${h}" alt=""${lazy ? ' loading="lazy"' : ""}></picture><video muted loop playsinline${still ? "" : " autoplay"} preload="${lazy || still ? "none" : "auto"}" aria-hidden="true" tabindex="-1">${tall ? `<source ${on} src="${src(tall.src)}" type="video/mp4">` : ""}<source src="${src(p.loop.src)}" type="video/mp4"></video></div>`;
   }
   const list = p.stills?.length ? p.stills : [p.cover];
@@ -209,7 +209,7 @@ function workIndex() {
   const used = [...new Set(list.flatMap((p) => p.tags || []))];
   const body = `<section class="head"><h1>Work</h1><div class="filters" role="group" aria-label="Filter work" hidden><button aria-pressed="true" data-f="all">All</button>${used.map((t) => `<button aria-pressed="false" data-f="${esc(t)}">${esc(TAGS[t] || t)}</button>`).join("")}</div></section>
 <div class="cards">${list
-    .map((p) => `<a class="card" data-id="${p.slug}" data-tags="${esc((p.tags || []).join(" "))}" href="${L(p.slug === "photography" ? "photography/" : `work/${p.slug}/`)}"><div class="fr">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 100vw, 50vw", lazy: true })}</div><h2>${esc(p.title)}</h2><p>${esc(p.role ? credit(p) : p.brand)}</p></a>`)
+    .map((p) => `<a class="card" data-id="${p.slug}" data-tags="${esc((p.tags || []).join(" "))}" href="${L(p.slug === "photography" ? "photography/" : `work/${p.slug}/`)}"><div class="fr">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 100vw, 50vw", lazy: true, still: true, wide: true })}</div><h2>${esc(p.title)}</h2><p>${esc(p.role ? credit(p) : p.brand)}</p></a>`)
     .join("")}</div>`;
   return layout({ depth: 1, title: "Work", description: "Brand films, campaigns, social content and generative AI productions.", body, active: "work", canonical: "work/" });
 }
