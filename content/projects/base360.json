@@ -28,18 +28,21 @@
   "clipsIntro": "Rebuilt for vertical, not cropped: each chapter recomposed at 1080×1920, with animated captions on the beat of the voice for sound-off scrolling.",
   "clips": [
     {
-      "type": "vimeo",
-      "src": "https://vimeo.com/1250314136",
+      "type": "mp4",
+      "src": "media/base360/opening.mp4",
+      "poster": "media/base360/opening.webp",
       "caption": "Opening"
     },
     {
-      "type": "vimeo",
-      "src": "https://vimeo.com/1250314191",
+      "type": "mp4",
+      "src": "media/base360/guests.mp4",
+      "poster": "media/base360/guests.webp",
       "caption": "01 · Guests"
     },
     {
-      "type": "vimeo",
-      "src": "https://vimeo.com/1250314208",
+      "type": "mp4",
+      "src": "media/base360/claude.mp4",
+      "poster": "media/base360/claude.webp",
       "caption": "06 · Claude"
     }
   ],
@@ -66,7 +69,7 @@
     {
       "heading": "Challenge",
       "body": [
-        "A selection test for a Video Content Editor role: turn the founder's voice-over and raw 4K footage into a landing page film for base360.ai. The motion design brief link was broken, so the live website became the brief: its product, its components and its brand.",
+        "A selection test for a Video Content Editor role: turn the founder's voice-over and raw 4K footage into a landing page film for base360.ai. The live website was my guide: its product, its components and its brand.",
         "Before starting, I broke down 13 reference product films every half second (pacing, camera moves, how UI is revealed), keeping the technique and never the look, and mirrored 40 pages of the site to work with the real components."
       ]
     },
@@ -101,19 +104,6 @@
         "images/base360/process-engine.webp",
         "images/base360/process-davinci.webp"
       ]
-    },
-    {
-      "caption": "Feedback rounds: a live counter for \"billion-dollar\", and the logo turned into a hub that hands off between chapters.",
-      "images": [
-        "images/base360/cover.webp",
-        "images/base360/process-hub.webp"
-      ]
-    },
-    {
-      "caption": "Quality control, before / after: doubled text during a transition, caught in the frame-by-frame review.",
-      "images": [
-        "images/base360/process-qc.webp"
-      ]
     }
   ],
   "galleryTitle": "Chapters",
@@ -123,20 +113,8 @@
       "caption": "Opening"
     },
     {
-      "src": "images/base360/frame-02.webp",
-      "caption": "01 · Guests"
-    },
-    {
-      "src": "images/base360/frame-03.webp",
-      "caption": "02 · Bookings"
-    },
-    {
       "src": "images/base360/frame-04.webp",
       "caption": "03 · Cleaning"
-    },
-    {
-      "src": "images/base360/frame-05.webp",
-      "caption": "04 · AI agents"
     },
     {
       "src": "images/base360/frame-06.webp",
@@ -145,10 +123,6 @@
     {
       "src": "images/base360/frame-07.webp",
       "caption": "06 · Claude"
-    },
-    {
-      "src": "images/base360/frame-08.webp",
-      "caption": "Closing"
     }
   ],
   "credits": [
@@ -173,5 +147,6 @@
       "src": "media/loops/base360-m.mp4",
       "poster": "media/loops/base360-m.webp"
     }
-  }
+  },
+  "clipsFirst": true
 }

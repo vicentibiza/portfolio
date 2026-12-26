@@ -232,7 +232,7 @@ function projectPage(p, i) {
   const results = p.results?.length ? `<section class="res"><dl>${p.results.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}</dl>${p.resultsNote ? `<p class="soft">${esc(p.resultsNote)}</p>` : ""}</section>` : "";
   const story = p.sections?.length ? `<section class="story">${p.sections.map((s) => `<div><h2>${esc(s.heading)}</h2><div>${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>`).join("")}</section>` : "";
   const clips = p.clips?.length
-    ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : `<video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>`}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
+    ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : `<a class="clip" href="${esc(asset(c.src, L))}" data-film="${esc(asset(c.src, L))}" data-kind="file" style="--r:${ratio(c.poster).toFixed(4)}" aria-label="Play ${esc(c.caption || "clip")}">${img(c.poster, L, { sizes: "310px" })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
     : "";
   const social = p.social?.length
     ? block(p.socialTitle || "On social", `<div class="posts" tabindex="0" role="region" aria-label="Posts">${p.social.map((s) => (typeof s === "string" ? { url: s } : s)).map((s) => { const e = igEmbed(s.url); return e ? `<div class="post"><div${s.likes === false ? ' class="nl"' : ""}><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram</a></div>` : ""; }).join("")}</div>`, p.socialIntro, "content")
@@ -249,10 +249,11 @@ function projectPage(p, i) {
 <section class="hero">${media(p, L)}<div class="ht"><div><h1>${esc(p.title)}</h1><p>${esc(credit(p))}</p></div><div class="fl">${(p.videos || []).map((v, k) => filmLink(v, k, L)).join("")}${!p.videos?.length && social ? `<a class="lk" href="#content">See the content</a>` : ""}</div></div></section>
 <section class="txt"><p class="big">${esc(p.subtitle)}</p><dl class="facts">${facts}</dl></section>
 ${results}
+${p.clipsFirst ? clips : ""}
 ${p.socialFirst ? social : ""}
 ${gallery}
 ${story}
-${clips}
+${p.clipsFirst ? "" : clips}
 ${p.socialFirst ? "" : social}
 ${charts}
 ${proc ? block("From reference to frame", proc) : ""}
