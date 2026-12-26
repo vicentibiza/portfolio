@@ -8,7 +8,7 @@
   "sector": "Watches & luxury goods",
   "role": "Creative Director · AI Producer",
   "format": "Spec ad · Generative AI",
-  "year": "",
+  "year": "2026",
   "label": "Spec ad",
   "tags": [
     "genai",
@@ -57,10 +57,6 @@
       "caption": ""
     },
     {
-      "src": "images/seiko-prospex/watch.webp",
-      "caption": ""
-    },
-    {
       "src": "images/seiko-prospex/entering.webp",
       "caption": ""
     },
@@ -97,6 +93,10 @@
   },
   "loop": {
     "src": "media/loops/seiko.mp4",
-    "poster": "media/loops/seiko.webp"
+    "poster": "media/loops/seiko.webp",
+    "mobile": {
+      "src": "media/loops/seiko-m.mp4",
+      "poster": "media/loops/seiko-m.webp"
+    }
   }
 }
