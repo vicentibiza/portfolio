@@ -8,7 +8,7 @@
   "sector": "Automotive & travel",
   "role": "Producer & Assistant Director",
   "format": "Spec ad",
-  "year": "",
+  "year": "2024",
   "label": "Spec ad",
   "tags": [
     "film"
@@ -41,9 +41,9 @@
     {
       "heading": "My role",
       "body": [
-        "The concept came from director Gustavo. I helped develop the story and adapt it to Madeira's locations and production needs.",
-        "Pre-production: location research, travel itineraries, crew responsibilities, shot lists, scene requirements and logistics. On set: working alongside the director, following the production documents, tracking planned shots and supporting decisions on location. Post: creative review of the edit, colour and sound, feedback and sourcing extra resources.",
-        "The constant was balancing creative ambition with practical execution for a small team across many locations."
+        "Pre-production: location research, itineraries, shot lists and logistics, adapting director Gustavo Benedito's concept to Madeira.",
+        "On set: working alongside the director, tracking planned shots and supporting decisions on location.",
+        "Post: creative review of the edit, colour and sound."
       ]
     }
   ],
@@ -77,22 +77,15 @@
       "caption": ""
     },
     {
-      "src": "images/dacia-madeira/frame-08.webp",
-      "caption": ""
-    },
-    {
       "src": "images/dacia-madeira/frame-09.webp",
-      "caption": ""
-    },
-    {
-      "src": "images/dacia-madeira/frame-10.webp",
       "caption": ""
     }
   ],
   "credits": [
     {
       "role": "Director",
-      "name": "Gustavo"
+      "name": "Gustavo Benedito",
+      "url": "https://www.instagram.com/gustavo.visuals/"
     },
     {
       "role": "Producer & Assistant Director",
@@ -111,7 +104,8 @@
     "src": "media/loops/madeira.mp4",
     "poster": "media/loops/madeira.webp",
     "mobile": {
-      "poster": "media/loops/madeira-m.webp"
+      "poster": "media/loops/madeira-m.webp",
+      "src": "media/loops/madeira-m.mp4"
     }
   }
 }

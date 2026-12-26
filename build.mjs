@@ -227,9 +227,9 @@ function igEmbed(u) {
 function projectPage(p, i) {
   const L = makeLink(2);
   const next = projects[(i + 1) % projects.length];
-  const facts = [[p.label ? "For" : "Client", p.brand], ["Role", p.role], ["Format", p.format], ["Sector", p.sector], ["Year", p.year], ...(p.credits || []).filter((c) => c.name !== site.name).map((c) => [c.role, c.name])]
+  const facts = [[p.label ? "For" : "Client", p.brand], ["Role", p.role], ["Format", p.format], ["Sector", p.sector], ["Year", p.year], ...(p.credits || []).filter((c) => c.name !== site.name).map((c) => [c.role, c.name, c.url])]
     .filter(([, v]) => v)
-    .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
+    .map(([k, v, u]) => `<dt>${esc(k)}</dt><dd>${u ? `<a class="in" href="${esc(u)}" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`)
     .join("");
   const block = (title, html, note = "", id = "") => `<section class="blk"${id ? ` id="${id}"` : ""}><h2>${esc(title)}</h2>${note ? `<p class="soft nt">${esc(note)}</p>` : ""}${html}</section>`;
   const results = p.results?.length ? `<section class="res"><dl>${p.results.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}</dl>${p.resultsNote ? `<p class="soft">${esc(p.resultsNote)}</p>` : ""}</section>` : "";
