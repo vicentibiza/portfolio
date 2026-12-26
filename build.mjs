@@ -228,14 +228,14 @@ function projectPage(p, i) {
     .filter(([, v]) => v)
     .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
     .join("");
-  const block = (title, html, note = "") => `<section class="blk"><h2>${esc(title)}</h2>${note ? `<p class="soft nt">${esc(note)}</p>` : ""}${html}</section>`;
+  const block = (title, html, note = "", id = "") => `<section class="blk"${id ? ` id="${id}"` : ""}><h2>${esc(title)}</h2>${note ? `<p class="soft nt">${esc(note)}</p>` : ""}${html}</section>`;
   const results = p.results?.length ? `<section class="res"><dl>${p.results.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}</dl>${p.resultsNote ? `<p class="soft">${esc(p.resultsNote)}</p>` : ""}</section>` : "";
   const story = p.sections?.length ? `<section class="story">${p.sections.map((s) => `<div><h2>${esc(s.heading)}</h2><div>${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>`).join("")}</section>` : "";
   const clips = p.clips?.length
     ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : `<video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>`}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
     : "";
   const social = p.social?.length
-    ? block(p.socialTitle || "On social", `<div class="posts" tabindex="0" role="region" aria-label="Posts">${p.social.map((s) => (typeof s === "string" ? { url: s } : s)).map((s) => { const e = igEmbed(s.url); return e ? `<div class="post"><div${s.likes === false ? ' class="nl"' : ""}><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram</a></div>` : ""; }).join("")}</div>`, p.socialIntro)
+    ? block(p.socialTitle || "On social", `<div class="posts" tabindex="0" role="region" aria-label="Posts">${p.social.map((s) => (typeof s === "string" ? { url: s } : s)).map((s) => { const e = igEmbed(s.url); return e ? `<div class="post"><div${s.likes === false ? ' class="nl"' : ""}><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram</a></div>` : ""; }).join("")}</div>`, p.socialIntro, "content")
     : "";
   const charts = p.charts?.length ? `<section class="blk charts">${p.charts.map((c) => `<figure><a class="shot" href="${esc(asset(c.src, L))}" data-lb data-cap="${esc(c.caption || "")}">${img(c.src, L, { alt: c.caption || "Results chart" })}</a><figcaption>${esc(c.caption || "")}</figcaption></figure>`).join("")}</section>` : "";
   const proc = (Array.isArray(p.process) ? p.process : p.process?.images?.length ? [p.process] : [])
@@ -246,13 +246,14 @@ function projectPage(p, i) {
   const big = gal.length && ratio(gal[0].src) > 1.2 ? [gal[0]] : [];
   const gallery = gal.length ? `<section class="gal">${big.length ? wall(big.map(alt), L, { cls: "wide" }) : ""}${wall(gal.slice(big.length).map(alt), L, { target: 3.3 })}</section>` : "";
   const body = `<article>
-<section class="hero">${media(p, L)}<div class="ht"><div><h1>${esc(p.title)}</h1><p>${esc(credit(p))}</p></div><div class="fl">${(p.videos || []).map((v, k) => filmLink(v, k, L)).join("")}</div></div></section>
+<section class="hero">${media(p, L)}<div class="ht"><div><h1>${esc(p.title)}</h1><p>${esc(credit(p))}</p></div><div class="fl">${(p.videos || []).map((v, k) => filmLink(v, k, L)).join("")}${!p.videos?.length && social ? `<a class="lk" href="#content">See the content</a>` : ""}</div></div></section>
 <section class="txt"><p class="big">${esc(p.subtitle)}</p><dl class="facts">${facts}</dl></section>
 ${results}
+${p.socialFirst ? social : ""}
 ${gallery}
 ${story}
 ${clips}
-${social}
+${p.socialFirst ? "" : social}
 ${charts}
 ${proc ? block("From reference to frame", proc) : ""}
 ${p.disclaimer ? `<p class="soft note">${esc(p.disclaimer)}</p>` : ""}

@@ -143,6 +143,7 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .res dt { color: var(--soft); margin-top: 4px; }
 .res > p { margin-top: 24px; max-width: 38em; }
 .gal { padding: 0 var(--p); }
+.blk + .gal { padding-top: clamp(56px, 8vw, 130px); }
 .gal .wall + .wall { margin-top: var(--gap); }
 .story { padding: clamp(70px, 9vw, 150px) var(--p) 0; display: grid; gap: clamp(40px, 5vw, 80px); }
 .story h2, .blk > h2 { font-weight: 560; }

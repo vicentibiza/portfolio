@@ -58,58 +58,28 @@
       "caption": "Livo Run Club"
     },
     {
-      "src": "images/livo-health/cover.webp",
-      "caption": "Co-founder of Livo, live on national television"
+      "src": "images/livo-health/doctor.webp",
+      "caption": "Interview with a doctor"
     },
     {
       "src": "images/livo-health/run-club-poster.webp",
       "caption": "Run Club campaign key visual"
     },
     {
-      "src": "images/livo-health/tardeo.webp",
-      "caption": "Tardeo Livo"
-    },
-    {
-      "src": "images/livo-health/event-stand.webp",
-      "caption": "Congress stand"
-    },
-    {
-      "src": "images/livo-health/stationery.webp",
-      "caption": "Stationery"
-    },
-    {
-      "src": "images/livo-health/merch.webp",
-      "caption": "Merchandise"
-    },
-    {
       "src": "images/livo-health/screening.webp",
       "caption": "Film screening for healthcare workers"
     },
     {
-      "src": "images/livo-health/campaign-1.webp",
-      "caption": "AI-generated imagery for the website"
+      "src": "images/livo-health/cover.webp",
+      "caption": "Co-founder of Livo, live on national television"
     },
     {
-      "src": "images/livo-health/campaign-2.webp",
-      "caption": "AI-generated imagery for the website"
-    },
-    {
-      "src": "images/livo-health/behind-the-scenes.webp",
-      "caption": "At work in the Livo office"
+      "src": "images/livo-health/event-stand.webp",
+      "caption": "Congress stand"
     }
   ],
   "credits": [],
   "disclaimer": "Some productions involved external creative specialists coordinated by me; credit for their work belongs to them.",
-  "charts": [
-    {
-      "src": "images/livo-health/chart-views.png",
-      "caption": "Cumulative content views, Instagram and TikTok (approximate)"
-    },
-    {
-      "src": "images/livo-health/chart-followers.png",
-      "caption": "Audience growth, Instagram and TikTok (approximate)"
-    }
-  ],
   "galleryTitle": "Highlights",
   "social": [
     {
@@ -143,5 +113,6 @@
       "src": "media/loops/livo-m.mp4",
       "poster": "media/loops/livo-m.webp"
     }
-  }
+  },
+  "socialFirst": true
 }
