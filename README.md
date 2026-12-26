@@ -4,7 +4,7 @@ Web estática, sin suscripciones. El contenido vive en archivos de texto (`conte
 
 ```
 content/
-  site.json            ← tus datos: rol, intro, email, redes, marcas, capacidades, about, showreel, CV
+  site.json            ← tus datos: rol, intro, email, redes, marcas, capacidades, about
   photography.json     ← galerías de fotografía
   projects/
     livo-health.json   ← un archivo = un caso de estudio
@@ -12,7 +12,6 @@ content/
     _plantilla.json    ← copia esta para crear un caso nuevo
 images/                ← imágenes optimizadas (WebP, ~2000 px)
 media/                 ← vídeos MP4 y sus fotogramas de portada
-files/                 ← tu CV en PDF, por ejemplo files/vicent-ibiza-cv.pdf
 src/                   ← diseño (styles.css) y comportamiento (main.js)
 build.mjs              ← genera la web (no hace falta tocarlo)
 ```
@@ -30,22 +29,17 @@ build.mjs              ← genera la web (no hace falta tocarlo)
 Campos útiles:
 - `order`: posición (1 = primero). `featured: true` = aparece en la portada.
 - `tags`: `film`, `genai`, `social`, `photo` → alimentan los filtros de /work.
-- `label`: etiqueta sobre la imagen (Spec ad, In-house, Concept…).
-- `metric`: el dato que aparece en la tarjeta (ej. "10M+ social views").
+- `label`: Spec ad, In-house, Concept… Solo cambia la ficha del caso; no se ve en la portada.
+- `loop`: vídeo corto, sin sonido, que se mueve en la portada y abre el caso: `{ "src": "media/loops/nombre.mp4", "poster": "media/loops/nombre.webp" }`. 8–12 s, 1440 px de ancho, menos de 4 MB.
+- `stills`: si no hay `loop`, lista de 3–5 fotogramas que se van cortando solos.
 - `videos`: `type` puede ser `vimeo`, `youtube` o `mp4`.
 
 ## Imágenes
 Sube las imágenes a `images/nombre-del-proyecto/` (en GitHub: *Add file → Upload files*) y referéncialas como `images/nombre-del-proyecto/portada.jpg`. Exporta a 2000 px de ancho máximo, JPG/WebP calidad ~80, para que la web cargue rápido.
 
-## Showreel
-Cuando lo tengas, súbelo a Vimeo o YouTube y en `content/site.json` rellena:
-```json
-"showreel": { "type": "vimeo", "src": "https://vimeo.com/123456789", "poster": "" }
-```
-La portada sustituirá automáticamente los fotogramas por el vídeo en bucle.
+Después ejecuta `python3 tools/small-images.py`: crea en `images/_sm/` las copias ligeras para móvil. Si no lo haces, la web funciona igual, pero pesa más.
 
-## CV
-Sube el PDF a `files/` y pon `"cv": "files/vicent-ibiza-cv.pdf"` en `site.json`. Aparecerá un botón *Download CV*.
+En `content/photography.json`, `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
 
 ## Vídeos
 Los vídeos viven en `media/` dentro de la propia web (sin anuncios ni reproductores de terceros). Para añadir uno:

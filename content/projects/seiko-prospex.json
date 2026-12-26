@@ -1,6 +1,6 @@
 {
   "slug": "seiko-prospex",
-  "order": 5,
+  "order": 2,
   "featured": true,
   "title": "Beneath The Surface",
   "subtitle": "An independent AI-generated spec film about time, human purpose and ocean conservation.",
@@ -49,11 +49,11 @@
   ],
   "gallery": [
     {
-      "src": "images/seiko-prospex/coast.webp",
+      "src": "images/seiko-prospex/diver.webp",
       "caption": ""
     },
     {
-      "src": "images/seiko-prospex/diver.webp",
+      "src": "images/seiko-prospex/coast.webp",
       "caption": ""
     },
     {
@@ -94,5 +94,9 @@
       "images/seiko-prospex/process-product-result.webp",
       "images/seiko-prospex/process-coralreef-result.webp"
     ]
+  },
+  "loop": {
+    "src": "media/loops/seiko.mp4",
+    "poster": "media/loops/seiko.webp"
   }
 }

@@ -1,6 +1,6 @@
 {
   "slug": "luxury-wellness-resort",
-  "order": 3,
+  "order": 4,
   "featured": true,
   "title": "The Art of Renewal",
   "subtitle": "A recruitment challenge for a luxury wellness resort, turned into a complete GenAI campaign system in a ~48-hour production sprint.",
@@ -59,10 +59,6 @@
   "gallery": [
     {
       "src": "images/luxury-wellness-resort/frame-01.webp",
-      "caption": ""
-    },
-    {
-      "src": "images/luxury-wellness-resort/frame-02.webp",
       "caption": ""
     },
     {
@@ -145,5 +141,9 @@
         "images/luxury-wellness-resort/frame-07.webp"
       ]
     }
-  ]
+  ],
+  "loop": {
+    "src": "media/loops/resort.mp4",
+    "poster": "media/loops/resort.webp"
+  }
 }

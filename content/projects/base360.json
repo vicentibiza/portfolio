@@ -1,6 +1,6 @@
 {
   "slug": "base360",
-  "order": 2,
+  "order": 5,
   "featured": true,
   "title": "Already Done",
   "subtitle": "A 2:40 landing page film and three social cuts for Base360, an AI platform for short-term rental operators, made in 48 hours from raw footage to delivery.",
@@ -161,5 +161,9 @@
       "name": "Raouf Yousfi, founder of Base360"
     }
   ],
-  "disclaimer": "Made as a recruitment test from footage and a voice-over script provided by Base360. Not a commissioned or published Base360 campaign."
+  "disclaimer": "Made as a recruitment test from footage and a voice-over script provided by Base360. Not a commissioned or published Base360 campaign.",
+  "stills": [
+    "images/base360/cover.webp",
+    "images/base360/frame-01.webp"
+  ]
 }

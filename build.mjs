@@ -3,8 +3,9 @@
 //       node build.mjs --local  -> igual, pero con enlaces que funcionan abriendo los archivos en el ordenador
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "_site");
 const LOCAL = process.argv.includes("--local");
 
@@ -22,147 +23,118 @@ const projects = fs
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const year = new Date().getFullYear();
-// Versión de los estilos/scripts: cambia en cada publicación para que el navegador no use una copia antigua
+const BASE = (site.url || "").replace(/\/$/, "");
+// Cambia en cada publicación para que el navegador no use estilos antiguos
 const V = Date.now().toString(36);
-// Tamaño de imagen leído de la cabecera del archivo (WebP, PNG, JPEG) para equilibrar las galerías
+const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+const external = (u) => /^(https?:|data:)/.test(u);
+
+// Tamaño de imagen leído de la cabecera del archivo (WebP, PNG, JPEG, SVG)
 const dimCache = new Map();
-function imageRatio(rel) {
-  if (!rel || /^(https?:|data:)/.test(rel)) return 16 / 9;
+function dims(rel) {
+  if (!rel || external(rel)) return [1600, 900];
   if (dimCache.has(rel)) return dimCache.get(rel);
-  let r = 16 / 9;
-  try {
-    const b = fs.readFileSync(path.join(ROOT, rel));
-    let w, h;
-    if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
-      const t = b.toString("ascii", 12, 16);
-      if (t === "VP8X") { w = 1 + b.readUIntLE(24, 3); h = 1 + b.readUIntLE(27, 3); }
-      else if (t === "VP8 ") { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
-      else if (t === "VP8L") { const n = b.readUInt32LE(21); w = 1 + (n & 0x3fff); h = 1 + ((n >> 14) & 0x3fff); }
-    } else if (b[0] === 0x89 && b.toString("ascii", 1, 4) === "PNG") { w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
-    else if (b[0] === 0xff && b[1] === 0xd8) {
-      let i = 2;
-      while (i < b.length) {
-        const m = b[i + 1], len = b.readUInt16BE(i + 2);
-        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { h = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; }
-        i += 2 + len;
-      }
-    }
-    if (w && h) r = w / h;
-  } catch {}
-  dimCache.set(rel, r);
-  return r;
-}
-
-// Reparte las imágenes en columnas para que todas terminen a la misma altura (sin recortar ninguna)
-function balance(items, n) {
-  const hs = items.map((it) => 1 / it.ratio);
-  const cols = Array.from({ length: n }, () => []);
-  const sum = (c) => c.reduce((a, i) => a + hs[i], 0);
-  [...hs.keys()].sort((a, b) => hs[b] - hs[a]).forEach((i) => cols.reduce((m, c) => (sum(c) < sum(m) ? c : m)).push(i));
-  const spread = () => { const t = cols.map(sum); return Math.max(...t) - Math.min(...t); };
-  for (let improved = true, guard = 0; improved && guard < 500; guard++) {
-    improved = false;
-    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
-      if (a === b) continue;
-      for (const i of [...cols[a]]) {
-        const before = spread();
-        cols[a].splice(cols[a].indexOf(i), 1); cols[b].push(i);
-        if (spread() < before - 1e-9) { improved = true; continue; }
-        cols[b].pop(); cols[a].push(i);
-        for (const j of [...cols[b]]) {
-          cols[a].splice(cols[a].indexOf(i), 1, j); cols[b].splice(cols[b].indexOf(j), 1, i);
-          if (spread() < before - 1e-9) { improved = true; break; }
-          cols[b].splice(cols[b].indexOf(i), 1, j); cols[a].splice(cols[a].indexOf(j), 1, i);
-        }
-      }
+  let w, h;
+  if (!exists(rel)) throw new Error(`Falta el archivo ${rel}`);
+  const b = fs.readFileSync(path.join(ROOT, rel));
+  if (rel.endsWith(".svg")) {
+    const m = b.toString("utf8").match(/viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/);
+    [w, h] = m ? [+m[1], +m[2]] : [200, 100];
+  } else if (b.toString("ascii", 0, 4) === "RIFF") {
+    const t = b.toString("ascii", 12, 16);
+    if (t === "VP8X") { w = 1 + b.readUIntLE(24, 3); h = 1 + b.readUIntLE(27, 3); }
+    else if (t === "VP8 ") { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
+    else if (t === "VP8L") { const n = b.readUInt32LE(21); w = 1 + (n & 0x3fff); h = 1 + ((n >> 14) & 0x3fff); }
+  } else if (b[0] === 0x89) { w = b.readUInt32BE(16); h = b.readUInt32BE(20); }
+  else if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i < b.length; ) {
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { h = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; }
+      i += 2 + b.readUInt16BE(i + 2);
     }
   }
-  const totals = cols.map(sum);
-  const even = (Math.max(...totals) - Math.min(...totals)) / Math.max(...totals) < 0.12;
-  return { cols: cols.map((c) => c.sort((x, y) => x - y).map((i) => items[i])), even };
+  const d = w && h ? [w, h] : [1600, 900];
+  dimCache.set(rel, d);
+  return d;
 }
+const ratio = (rel) => dims(rel)[0] / dims(rel)[1];
 
-function galleryHTML(items, nIn, L, cls = "") {
-  let n = nIn;
-  // items: [{src, caption, alt}]
-  const its = items.map((it) => ({ ...it, ratio: imageRatio(it.src) }));
-  const fig = (it) => `<figure><img src="${esc(asset(it.src, L))}" alt="${esc(it.alt || it.caption || "")}" loading="lazy" data-lb style="aspect-ratio:${it.ratio.toFixed(4)}">${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`;
-  if (Array.isArray(n) && its.every((it) => Math.abs(it.ratio - its[0].ratio) / its[0].ratio < 0.03)) n = n[0];
-  const same = its.every((it) => Math.abs(it.ratio - its[0].ratio) / its[0].ratio < 0.03);
-  if (same) {
-    // Todas iguales: rejilla; si sobra una, la primera ocupa todo el ancho
-    const lead = its.length % n !== 0 && n === 2;
-    return `<div class="grid-gal cols-${n}${lead ? " lead" : ""} ${cls}">${its.map(fig).join("")}</div>`;
-  }
-  // n puede ser una lista de opciones de columnas: se elige la que deja los finales más igualados
-  const opts = (Array.isArray(n) ? n : [n]).map((k) => ({ k, ...balance(its, k) }));
-  const score = (o) => { const t = o.cols.map((c) => c.reduce((a, it) => a + 1 / it.ratio, 0)); return (Math.max(...t) - Math.min(...t)) / Math.max(...t); };
-  const pick = opts.find((o) => score(o) < 0.03) || opts.reduce((m, o) => (score(o) < score(m) ? o : m));
-  const { cols, even } = pick; n = pick.k;
-  return `<div class="masonry cols-${n}${even ? " even" : ""} ${cls}">${cols.map((c) => `<div class="mcol">${c.map(fig).join("")}</div>`).join("")}</div>`;
-}
-
-function brandsStrip(L, label = true) {
-  const list = (site.brands || []).map((b) => (typeof b === "string" ? { name: b } : b));
-  if (!list.length) return "";
-  const items = list
-    .map((b) => `<li>${b.logo ? `<img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" style="aspect-ratio:${(b.logo.endsWith(".svg") ? imageRatioSvg(b.logo) : imageRatio(b.logo)).toFixed(3)}">` : `<span>${esc(b.name)}</span>`}</li>`)
-    .join("");
-  return `<div class="marquee" aria-label="Brands and collaborations">${label ? `<p class="marquee-label">Brands & collaborations</p>` : ""}<div class="marquee-track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></div>`;
-}
-function imageRatioSvg(rel) {
-  try {
-    const s = fs.readFileSync(path.join(ROOT, rel), "utf8");
-    const m = s.match(/viewBox="([\d.\-]+)[ ,]+([\d.\-]+)[ ,]+([\d.\-]+)[ ,]+([\d.\-]+)"/);
-    if (m) return +m[3] / +m[4];
-  } catch {}
-  return 2;
-}
-
-// Rutas de imagen: URLs externas se dejan igual; las locales (images/...) se hacen relativas a cada página
-const asset = (u, L) => (!u || /^(https?:|data:)/.test(u) ? u || "" : L(u));
+// Rutas: las externas se dejan igual; las locales se hacen relativas a cada página
+const asset = (u, L) => (!u || external(u) ? u || "" : L(u));
 const TAGS = { film: "Film", genai: "Generative AI", social: "Social & brand content", photo: "Photography" };
-
-// Enlaces relativos para que funcione en cualquier dominio o subcarpeta (GitHub Pages incluido)
 const makeLink = (depth) => (p = "") => {
-  const prefix = depth ? "../".repeat(depth) : "./";
+  const prefix = depth === "abs" ? "/" : depth ? "../".repeat(depth) : "./";
   if (p === "") return prefix + (LOCAL ? "index.html" : "");
   if (p.endsWith("/")) return prefix + p + (LOCAL ? "index.html" : "");
   return prefix + p;
 };
 
-function videoEmbed(v, { autoplay = false, L = (x) => x } = {}) {
-  if (!v || !v.src) return "";
-  if (v.type === "youtube") {
-    const id = v.src.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] || v.src;
-    const q = autoplay ? "?autoplay=1&mute=1&loop=1&playlist=" + id + "&controls=0" : "?rel=0";
-    return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}${q}" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+// Imagen con versión ligera para móvil (images/_sm, se crea con tools/small-images.py)
+function img(src, L, { alt = "", sizes = "100vw", lazy = true, cls = "", defer = false } = {}) {
+  const [w, h] = dims(src);
+  const sm = src.replace(/^images\//, "images/_sm/");
+  const set = !external(src) && exists(sm) ? `${L(sm)} 1000w, ${L(src)} ${w}w` : "";
+  const d = defer ? "data-" : ""; // defer: la carga main.js después de lo importante
+  return `<img ${d}src="${esc(asset(src, L))}"${set ? ` ${d}srcset="${esc(set)}" sizes="${sizes}"` : ""} width="${w}" height="${h}" alt="${esc(alt)}"${lazy && !defer ? ' loading="lazy"' : ""}${cls ? ` class="${cls}"` : ""}>`;
+}
+
+// Imagen viva de un trabajo: vídeo en bucle (loop) o fotogramas que se van cortando (stills)
+function media(p, L, { sizes = "100vw", lazy = false } = {}) {
+  if (p.loop?.src) return `<div class="med"><video src="${esc(asset(p.loop.src, L))}" poster="${esc(asset(p.loop.poster, L))}" muted loop playsinline autoplay preload="${lazy ? "none" : "auto"}" aria-hidden="true" tabindex="-1"></video></div>`;
+  const list = p.stills?.length ? p.stills : [p.cover];
+  return `<div class="med">${list.map((s, i) => img(s, L, { sizes, lazy, defer: i > 0, cls: `${i ? "" : "on"}${i % 2 ? "b" : ""}` })).join("")}</div>`;
+}
+const credit = (p) => `${p.brand}. ${p.role}`;
+
+// Reparte imágenes en filas de la misma altura sin recortar ninguna
+function rows(items, target) {
+  const r = items.map((it) => ratio(it.src)), n = items.length, best = [0], cut = [0];
+  for (let j = 1; j <= n; j++) {
+    best[j] = Infinity;
+    for (let i = j - 1, s = 0; i >= 0; i--) {
+      s += r[i];
+      const c = best[i] + (s / target - target / s) ** 2;
+      if (c < best[j]) { best[j] = c; cut[j] = i; }
+    }
   }
-  if (v.type === "vimeo") {
-    const id = v.src.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1] || v.src;
-    const q = autoplay ? "?background=1" : "?dnt=1";
-    return `<div class="embed"><iframe src="https://player.vimeo.com/video/${esc(id)}${q}" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
-  }
-  const poster = v.poster ? ` poster="${esc(asset(v.poster, L))}"` : "";
-  const src = asset(v.src, L);
-  return autoplay
-    ? `<video class="vid" src="${esc(src)}"${poster} autoplay muted loop playsinline></video>`
-    : `<video class="vid" src="${esc(src)}"${poster} controls playsinline preload="metadata"></video>`;
+  const out = [];
+  for (let j = n; j > 0; j = cut[j]) out.unshift(items.slice(cut[j], j));
+  return out;
+}
+function wall(items, L, { target = 3.6, cls = "" } = {}) {
+  // En móvil las verticales van de dos en dos; si son impares, la última ocupa todo el ancho
+  const tall = items.filter((it) => ratio(it.src) <= 1.2);
+  const odd = tall.length % 2 ? tall.at(-1) : null;
+  return `<div class="wall ${cls}">${rows(items, target)
+    .map((row) => {
+      const total = row.reduce((a, it) => a + ratio(it.src), 0);
+      return `<div class="row">${row
+        .map((it) => {
+          const f = ratio(it.src);
+          return `<figure style="--f:${f.toFixed(4)}"${f > 1.2 || it === odd ? ' class="l"' : ""}><a class="shot" href="${esc(asset(it.src, L))}" data-lb${it.caption ? ` data-cap="${esc(it.caption)}"` : ""}>${img(it.src, L, { alt: it.alt || it.caption || "", sizes: `(max-aspect-ratio:1/1) ${f > 1.2 || it === odd ? 100 : 50}vw, ${Math.round((f / total) * 100)}vw` })}</a>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`;
+        })
+        .join("")}</div>`;
+    })
+    .join("")}</div>`;
+}
+const photos = (names) => names.map((n) => ({ src: photo.imageBase + n + photo.imageSuffix, alt: photo.alt?.[n] || "Photograph by Vicent Ibiza" }));
+
+const vimeoId = (u) => u.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1] || u;
+const youtubeId = (u) => u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1] || u;
+// Botón que abre el film; el reproductor externo solo se carga al pulsarlo
+function filmLink(v, i, L) {
+  const [w, h] = v.type === "mp4" && v.poster && exists(v.poster) ? dims(v.poster) : [16, 9];
+  const embed = v.type === "vimeo" ? `https://player.vimeo.com/video/${vimeoId(v.src)}?dnt=1&autoplay=1` : v.type === "youtube" ? `https://www.youtube-nocookie.com/embed/${youtubeId(v.src)}?rel=0&autoplay=1` : "";
+  return `<a class="lk" href="${esc(asset(v.src, L))}" data-film="${esc(embed || asset(v.src, L))}" data-kind="${embed ? "embed" : "file"}" style="--r:${(w / h).toFixed(4)}">${i ? esc(v.caption || "Second film") : "Watch the film"}</a>`;
 }
 
 // ---------- plantilla común ----------
-function layout({ depth, title, description, image, active, body, canonical, noindex = false }) {
+function layout({ depth, title, description, image, active, body, canonical = "", noindex = false, cls = "", header, footer = true, jsonld }) {
   const L = makeLink(depth);
   const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
   const desc = description || site.intro;
-  const ogRel = image || (fs.existsSync(path.join(ROOT, "images/og/home.jpg")) ? "images/og/home.jpg" : site.ogImage);
-  const og = /^https?:/.test(ogRel) ? ogRel : site.url ? site.url.replace(/\/$/, "") + "/" + ogRel : ogRel;
-  const nav = [
-    ["work/", "Work", "work"],
-    ["photography/", "Photography", "photography"],
-    ["about/", "About", "about"],
-    ["contact/", "Contact", "contact"],
-  ]
+  const og = `${BASE}/${image || "images/og/home.jpg"}`;
+  const nav = [["work/", "Work", "work"], ["photography/", "Photos", "photography"], ["about/", "About", "about"], ["contact/", "Contact", "contact"]]
     .map(([href, label, key]) => `<a href="${L(href)}"${active === key ? ' aria-current="page"' : ""}>${label}</a>`)
     .join("");
   return `<!DOCTYPE html>
@@ -172,287 +144,159 @@ function layout({ depth, title, description, image, active, body, canonical, noi
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(`${BASE}/${canonical}`)}">`}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(og)}">
-${site.url ? `<meta property="og:url" content="${esc(site.url.replace(/\/$/, "") + "/" + (canonical || ""))}">` : ""}
+<meta property="og:url" content="${esc(`${BASE}/${canonical}`)}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(fullTitle)}">
-<meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${esc(og)}">
-<meta name="theme-color" content="#141414">
-${noindex ? '<meta name="robots" content="noindex">' : ""}
+<meta name="theme-color" content="#14110e">
 <link rel="icon" href="${L("assets/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${L("assets/favicon-32.png")}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${L("assets/apple-touch-icon.png")}">
 <link rel="manifest" href="${L("site.webmanifest")}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="${L("assets/fonts/hanken-grotesk.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L("assets/styles.css")}?v=${V}">
+<link rel="expect" href="#end" blocking="render">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
-<body>
+<body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="logo" href="${L("")}">Vicent Ibiza</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav">${nav}</nav>
-</header>
+${header || `<header class="bar"><div><a class="me" href="${L("")}">${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}</p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>`}
 <main id="main">
 ${body}
 </main>
-${contactBand(L)}
-<footer class="foot">
-  <span>© ${year} ${esc(site.name)}</span>
-  <span class="foot-links"><a href="${esc(site.instagram)}" rel="noopener">Instagram</a><a href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a href="mailto:${esc(site.email)}">Email</a><a href="${L("privacy/")}">Privacy</a></span>
-</footer>
-<button class="to-top" aria-label="Back to top" hidden>↑</button>
-<div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><button class="lb-prev" aria-label="Previous">‹</button><img alt=""><button class="lb-next" aria-label="Next">›</button></div>
-<script src="${L("assets/main.js")}?v=${V}" defer></script>
+${footer ? `<footer class="foot"><p>© ${year} ${esc(site.name)}</p><div><a href="mailto:${esc(site.email)}">Email</a><a href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a href="${esc(site.instagram)}" rel="noopener">Instagram</a><a href="${L("privacy/")}">Privacy</a></div></footer>` : ""}
+<script src="${L("assets/main.js")}?v=${V}"></script>
+<i id="end" hidden></i>
 </body>
 </html>`;
 }
-
-function contactBand(L) {
-  return `<section class="band ink contact-band" aria-labelledby="cta-h">
-  <div class="wrap">
-    <p class="kicker">Let's talk</p>
-    <h2 id="cta-h">Have a project in mind?</h2>
-    <p class="lead">Let's create something worth remembering.</p>
-    <a class="big-mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
-    <div class="row-btns">
-      <a class="btn light" href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a>
-      <a class="btn ghost-light" href="${esc(site.instagram)}" rel="noopener">Instagram</a>
-      ${site.cv ? `<a class="btn ghost-light" href="${esc(site.cv.startsWith("http") ? site.cv : L(site.cv))}">Download CV</a>` : ""}
-    </div>
-  </div>
-</section>`;
-}
-
-function card(p, L, big = false) {
-  return `<article class="card${big ? " big" : ""}" data-tags="${esc((p.tags || []).join(" "))}">
-  <a href="${L(`work/${p.slug}/`)}">
-    <div class="card-img"><img src="${esc(asset(p.cover, L))}" alt="${esc(p.title)}" loading="lazy"></div>
-    <div class="card-meta">
-      <p class="card-brand">${esc(p.brand)} <span>· ${esc(p.format)}</span></p>
-      <h3>${esc(p.title)}</h3>
-      <p class="card-role">${esc(p.role)}</p>
-      ${p.metric ? `<p class="card-metric">${esc(p.metric)}</p>` : ""}
-    </div>
-  </a>
-</article>`;
-}
+const contactLinks = () => `<div class="ct"><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a><div><a class="lk" href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a class="lk" href="${esc(site.instagram)}" rel="noopener">Instagram</a></div></div>`;
+const person = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: site.role, url: BASE + "/", email: `mailto:${site.email}`, image: `${BASE}/${site.portrait}`, sameAs: [site.linkedin, site.instagram] };
 
 // ---------- páginas ----------
+const photoTile = { slug: "photography", title: "Photography", brand: "Live music and travel", role: "", stills: photos(photo.tile || photo.home.slice(0, 5)).map((p) => p.src) };
+
 function home() {
   const L = makeLink(0);
-  const featured = projects.filter((p) => p.featured);
-  const sr = site.showreel || {};
-  const heroMedia = sr.src
-    ? `<div class="reel">${videoEmbed(sr, { autoplay: true, L })}</div>`
-    : `<div class="frames">${featured
-        .slice(0, 3)
-        .map((p) => `<a class="frame" href="${L(`work/${p.slug}/`)}"><img src="${esc(asset(p.cover, L))}" alt="${esc(p.title)}"><span>${esc(p.title)}</span></a>`)
-        .join("")}</div>`;
-  const caps = (site.capabilities || [])
-    .map((c) => {
-      const p = projects.find((x) => x.slug === c.proof);
-      return `<div class="cap"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${p ? `<a class="arrow" href="${L(`work/${p.slug}/`)}">See ${esc(p.title)}</a>` : ""}</div>`;
-    })
-    .join("");
-  const strip = photo.galleries
-    .flatMap((g) => g.images.slice(0, 3))
-    .map((i) => `<img src="${esc(asset(photo.imageBase + i + photo.imageSuffix, L))}" alt="" loading="lazy">`)
-    .join("");
-  const body = `
-<section class="hero ink">
-  <div class="hero-text">
-    <p class="kicker">${esc(site.location)}</p>
-    <h1>${esc(site.role)}</h1>
-    <p class="lead">${esc(site.tagline)} ${esc(site.intro)}</p>
-    <div class="row-btns"><a class="btn light" href="${L("work/")}">View work</a><a class="btn ghost-light" href="${L("contact/")}">Contact</a></div>
-  </div>
-  ${heroMedia}
+  const list = [...projects.filter((p) => p.featured), photoTile];
+  const tiles = list
+    .map((p, i) => `<a class="tile ${i ? "sm" : "lead"}" style="--s:${i}" data-id="${p.slug}" href="${L(p === photoTile ? "photography/" : `work/${p.slug}/`)}">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 60vw, 80vw" })}<span class="cap"><span><b>${esc(p.title)}</b><i>${esc(p.role ? credit(p) : p.brand)}</i></span></span></a>`)
+    .join("\n");
+  const body = `<h1 class="vh">${esc(site.name)}, ${esc(site.shortRole.toLowerCase())}</h1>
+<section class="stage" aria-label="Work" style="--n:${list.length - 1}">
+${tiles}
+<button class="pz" hidden aria-label="Pause moving images"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button>
 </section>
-${site.brands?.length ? `<section class="brands">${brandsStrip(L)}</section>` : ""}
-<section class="band" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="head-row"><h2 id="work-h">Selected work</h2><a class="arrow" href="${L("work/")}">All work</a></div>
-    <div class="grid${(featured.length - 1) % 3 === 0 ? " three" : ""}">${featured.map((p, i) => card(p, L, i === 0)).join("")}</div>
-  </div>
-</section>
-<section class="band sand" aria-labelledby="cap-h">
-  <div class="wrap">
-    <h2 id="cap-h">What I do</h2>
-    <div class="caps">${caps}</div>
-  </div>
-</section>
-<section class="band" aria-labelledby="about-h">
-  <div class="wrap about-teaser">
-    <img src="${esc(asset(site.portrait, L))}" alt="Portrait of ${esc(site.name)}" loading="lazy">
-    <div>
-      <h2 id="about-h">About</h2>
-      <p class="lead">${esc(site.about[0])}</p>
-      <p>${esc(site.about[2] || "")}</p>
-      <a class="arrow" href="${L("about/")}">More about me</a>
-    </div>
-  </div>
-</section>
-<section class="band" aria-labelledby="ph-h">
-  <div class="wrap"><div class="head-row"><h2 id="ph-h">Photography</h2><a class="arrow" href="${L("photography/")}">Travel & live music</a></div></div>
-  <div class="photo-strip">${strip}</div>
-</section>`;
-  return layout({ depth: 0, body, active: "home", canonical: "" });
+<section class="sec" aria-label="Photographs">${wall(photos(photo.home), L, { target: 4.4, cls: "tight" })}</section>
+<section class="sec about"><div class="pic rise">${img(site.portrait, L, { alt: `Portrait of ${site.name}`, sizes: "(max-aspect-ratio:1/1) 100vw, 45vw" })}</div>
+<div><p class="big">${esc(site.homeAbout)}</p><p class="soft">${esc(site.location)}</p>${contactLinks()}</div></section>`;
+  return layout({ depth: 0, body, active: "home", cls: "home", jsonld: person });
 }
 
 function workIndex() {
   const L = makeLink(1);
-  const used = [...new Set(projects.flatMap((p) => p.tags || []))];
-  const filters = `<div class="filters" role="group" aria-label="Filter work"><button aria-pressed="true" data-f="all">All</button>${used
-    .map((t) => `<button aria-pressed="false" data-f="${esc(t)}">${esc(TAGS[t] || t)}</button>`)
+  const list = [...projects, { ...photoTile, tags: ["photo"] }];
+  const used = [...new Set(list.flatMap((p) => p.tags || []))];
+  const body = `<section class="head"><h1>Work</h1><div class="filters" role="group" aria-label="Filter work" hidden><button aria-pressed="true" data-f="all">All</button>${used.map((t) => `<button aria-pressed="false" data-f="${esc(t)}">${esc(TAGS[t] || t)}</button>`).join("")}</div></section>
+<div class="cards">${list
+    .map((p) => `<a class="card" data-id="${p.slug}" data-tags="${esc((p.tags || []).join(" "))}" href="${L(p.slug === "photography" ? "photography/" : `work/${p.slug}/`)}"><div class="fr">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 100vw, 50vw", lazy: true })}</div><h2>${esc(p.title)}</h2><p>${esc(p.role ? credit(p) : p.brand)}</p></a>`)
     .join("")}</div>`;
-  const body = `<section class="band page-head"><div class="wrap"><h1>Work</h1><p class="lead">Brand films, campaigns, social content and generative AI productions.</p>${filters}</div></section>
-<section class="band tight"><div class="wrap"><div class="grid">${projects.map((p) => card(p, L)).join("")}</div></div></section>`;
-  return layout({ depth: 1, title: "Work", body, active: "work", canonical: "work/" });
+  return layout({ depth: 1, title: "Work", description: "Brand films, campaigns, social content and generative AI productions.", body, active: "work", canonical: "work/" });
+}
+
+function igEmbed(u) {
+  const m = String(u).match(/instagram\.com\/(p|reel|reels|tv)\/([\w-]+)/);
+  if (m) return `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`;
+  const t = String(u).match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/);
+  return t ? `https://www.tiktok.com/embed/v2/${t[1]}` : null;
 }
 
 function projectPage(p, i) {
   const L = makeLink(2);
   const next = projects[(i + 1) % projects.length];
-  const meta = [
-    ["Client", p.brand],
-    ["Sector", p.sector],
-    ["Role", p.role],
-    ["Format", p.format],
-    ["Year", p.year],
-  ]
+  const facts = [[p.label ? "For" : "Client", p.brand], ["Role", p.role], ["Format", p.format], ["Sector", p.sector], ["Year", p.year], ...(p.credits || []).filter((c) => c.name !== site.name).map((c) => [c.role, c.name])]
     .filter(([, v]) => v)
-    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)
+    .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
     .join("");
-  const videos = (p.videos || [])
-    .map((v) => `<figure class="video-fig">${videoEmbed(v, { L })}${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ""}</figure>`)
-    .join("");
-  const results = p.results?.length
-    ? `<div class="results">${p.results.map((r) => `<div><strong>${esc(r.value)}</strong><span>${esc(r.label)}</span></div>`).join("")}</div>${p.resultsNote ? `<p class="note">${esc(p.resultsNote)}</p>` : ""}`
-    : "";
-  const charts = p.charts?.length
-    ? `<div class="charts">${p.charts.map((c) => `<figure><img src="${esc(asset(c.src, L))}" alt="${esc(c.caption || "Results chart")}" loading="lazy" data-lb>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`
-    : "";
-  const sections = (p.sections || [])
-    .map((s) => `<div class="story-row"><h2>${esc(s.heading)}</h2><div>${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>`)
-    .join("");
-  const procRows = Array.isArray(p.process) ? p.process : p.process?.images?.length ? [p.process] : [];
-  const process = procRows.length
-    ? `<h2 class="gal-h">From reference to frame</h2>${procRows
-        .map((r) => `<figure class="process"><div class="n${r.images.length}">${r.images.map((src) => `<img src="${esc(asset(src, L))}" alt="" loading="lazy" data-lb>`).join("")}</div>${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ""}</figure>`)
-        .join("")}`
-    : "";
-  const gallery = p.gallery?.length
-    ? `<h2 class="gal-h">${esc(p.galleryTitle || "Selected frames")}</h2>${galleryHTML(p.gallery.map((g) => ({ ...g, alt: g.caption || p.title })), 2, L)}`
-    : "";
-  const igEmbed = (u) => {
-    const m = String(u).match(/instagram\.com\/(p|reel|reels|tv)\/([\w-]+)/);
-    if (m) return `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`;
-    const t = String(u).match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/);
-    if (t) return `https://www.tiktok.com/embed/v2/${t[1]}`;
-    return null;
-  };
-  const social = p.social?.length
-    ? `<h2 class="gal-h">${esc(p.socialTitle || "On social")}</h2>${p.socialIntro ? `<p class="note">${esc(p.socialIntro)}</p>` : ""}<div class="h-scroll"><button class="hs-btn hs-prev" aria-label="Previous posts">‹</button><div class="social-scroller">${p.social
-        .map((s) => (typeof s === "string" ? { url: s } : s))
-        .map((s) => { const e = igEmbed(s.url); return e ? `<div class="ig-card"><div class="ig-clip${s.likes === false ? " no-likes" : ""}"><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a class="ig-open" href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a></div>` : ""; })
-        .join("")}</div><button class="hs-btn hs-next" aria-label="Next posts">›</button></div>`
-    : "";
+  const block = (title, html, note = "") => `<section class="blk"><h2>${esc(title)}</h2>${note ? `<p class="soft nt">${esc(note)}</p>` : ""}${html}</section>`;
+  const results = p.results?.length ? `<section class="res"><dl>${p.results.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}</dl>${p.resultsNote ? `<p class="soft">${esc(p.resultsNote)}</p>` : ""}</section>` : "";
+  const story = p.sections?.length ? `<section class="story">${p.sections.map((s) => `<div><h2>${esc(s.heading)}</h2><div>${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>`).join("")}</section>` : "";
   const clips = p.clips?.length
-    ? `<h2 class="gal-h">${esc(p.clipsTitle || "Social cuts")}</h2>${p.clipsIntro ? `<p class="note">${esc(p.clipsIntro)}</p>` : ""}<div class="clips">${p.clips
-        .map((c) => `<figure>${c.type === "vimeo" ? `<div class="vclip"><iframe src="https://player.vimeo.com/video/${esc((c.src.match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1] || c.src)}?dnt=1" title="${esc(c.caption || "Video")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : `<video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>`}${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`)
-        .join("")}</div>`
+    ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : `<video src="${esc(asset(c.src, L))}"${c.poster ? ` poster="${esc(asset(c.poster, L))}"` : ""} controls playsinline preload="metadata"></video>`}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
     : "";
-  const credits = p.credits?.length
-    ? `<dl class="credits">${p.credits.map((c) => `<div><dt>${esc(c.role)}</dt><dd>${esc(c.name)}</dd></div>`).join("")}</dl>`
+  const social = p.social?.length
+    ? block(p.socialTitle || "On social", `<div class="posts" tabindex="0" role="region" aria-label="Posts">${p.social.map((s) => (typeof s === "string" ? { url: s } : s)).map((s) => { const e = igEmbed(s.url); return e ? `<div class="post"><div${s.likes === false ? ' class="nl"' : ""}><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram</a></div>` : ""; }).join("")}</div>`, p.socialIntro)
     : "";
-  const body = `
-<section class="case-hero ink">
-  <div class="wrap">
-    <a class="back" href="${L("work/")}">All work</a>
-    ${p.label ? `<p class="kicker">${esc(p.label)}</p>` : ""}
-    <h1>${esc(p.title)}</h1>
-    <p class="lead">${esc(p.subtitle)}</p>
-    <dl class="meta">${meta}</dl>
-  </div>
-  <div class="case-cover">${videos ? "" : `<img src="${esc(asset(p.cover, L))}" alt="${esc(p.title)}">`}</div>
-</section>
-${videos ? `<section class="band ink tight"><div class="wrap videos${p.videos.length === 2 ? " two" : ""}">${videos}</div></section>` : ""}
-<section class="band"><div class="wrap">
-  ${results}
-  ${charts}
-  ${social}
-  <div class="story">${sections}</div>
-  ${clips}
-  ${process}
-  ${gallery}
-  ${credits}
-  ${p.disclaimer ? `<p class="disclaimer"><strong>Project note.</strong> ${esc(p.disclaimer)}</p>` : ""}
-</div></section>
-${next && next.slug !== p.slug ? `<a class="next" href="${L(`work/${next.slug}/`)}"><span>Next project</span><strong>${esc(next.title)}</strong><img src="${esc(asset(next.cover, L))}" alt="" loading="lazy"></a>` : ""}`;
-  return layout({ depth: 2, title: p.title, description: p.subtitle, image: fs.existsSync(path.join(ROOT, `images/og/${p.slug}.jpg`)) ? `images/og/${p.slug}.jpg` : p.cover, active: "work", body, canonical: `work/${p.slug}/` });
+  const charts = p.charts?.length ? `<section class="blk charts">${p.charts.map((c) => `<figure><a class="shot" href="${esc(asset(c.src, L))}" data-lb data-cap="${esc(c.caption || "")}">${img(c.src, L, { alt: c.caption || "Results chart" })}</a><figcaption>${esc(c.caption || "")}</figcaption></figure>`).join("")}</section>` : "";
+  const proc = (Array.isArray(p.process) ? p.process : p.process?.images?.length ? [p.process] : [])
+    .map((r) => `<figure class="proc">${wall(r.images.map((src) => ({ src, alt: "" })), L, { target: r.images.length > 3 ? 5.3 : 99, cls: "ps" })}${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ""}</figure>`)
+    .join("");
+  const gal = p.gallery || [];
+  const alt = (g) => ({ ...g, alt: g.caption || `Frame from ${p.title}` });
+  const big = gal.length && ratio(gal[0].src) > 1.2 ? [gal[0]] : [];
+  const gallery = gal.length ? `<section class="gal">${big.length ? wall(big.map(alt), L, { cls: "wide" }) : ""}${wall(gal.slice(big.length).map(alt), L, { target: 3.3 })}</section>` : "";
+  const body = `<article>
+<section class="hero">${media(p, L)}<div class="ht"><div><h1>${esc(p.title)}</h1><p>${esc(credit(p))}</p></div><div class="fl">${(p.videos || []).map((v, k) => filmLink(v, k, L)).join("")}</div></div></section>
+<section class="txt"><p class="big">${esc(p.subtitle)}</p><dl class="facts">${facts}</dl></section>
+${results}
+${gallery}
+${story}
+${clips}
+${social}
+${charts}
+${proc ? block("From reference to frame", proc) : ""}
+${p.disclaimer ? `<p class="soft note">${esc(p.disclaimer)}</p>` : ""}
+</article>
+${next.slug !== p.slug ? `<a class="nxt" data-id="${next.slug}" href="${L(`work/${next.slug}/`)}">${media({ ...next, stills: next.stills?.slice(0, 1) }, L, { lazy: true })}<span class="cap"><span><b>${esc(next.title)}</b><i>${esc(credit(next))}</i></span></span></a>` : ""}`;
+  const header = `<header class="bar cb"><div><a class="me" href="${L("")}">${esc(site.name)}</a></div><nav aria-label="Main"><a href="${L("work/")}">Work</a><a href="${L("")}" data-close>Close</a></nav></header>`;
+  const og = `images/og/${p.slug}.jpg`;
+  const jsonld = { "@context": "https://schema.org", "@type": "CreativeWork", name: p.title, description: p.subtitle, url: `${BASE}/work/${p.slug}/`, image: `${BASE}/${exists(og) ? og : p.cover}`, creator: { "@type": "Person", name: site.name, url: BASE + "/" } };
+  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, header, cls: "case", jsonld });
 }
 
 function photographyPage() {
-  const body = `<section class="band page-head"><div class="wrap"><h1>Photography</h1><p class="lead">${esc(photo.intro)}</p>
-<div class="filters">${photo.galleries.map((g) => `<a class="pill" href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("")}</div></div></section>
-${photo.galleries
-  .map(
-    (g) => `<section class="band tight" id="${esc(g.slug)}"><div class="wrap"><h2>${esc(g.title)}</h2>${galleryHTML(g.images.map((i) => ({ src: photo.imageBase + i + photo.imageSuffix, alt: `${g.title} photograph` })), g.columns || [3, 2], makeLink(1), "photos")}</div></section>`
-  )
-  .join("")}`;
+  const L = makeLink(1);
+  const body = `<section class="head"><h1>Photography</h1><p class="big">${esc(photo.intro)}</p><div class="filters">${photo.galleries.map((g) => `<a href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("")}</div></section>
+${photo.galleries.map((g) => `<section class="blk" id="${esc(g.slug)}"><h2>${esc(g.title)}</h2>${wall(photos(g.images), L, { target: 3.2 })}</section>`).join("")}`;
   return layout({ depth: 1, title: "Photography", description: photo.intro, active: "photography", body, canonical: "photography/" });
+}
+
+function brandsList(L) {
+  const list = (site.brands || []).map((b) => (typeof b === "string" ? { name: b } : b));
+  return `<ul class="logos">${list.map((b) => { if (!b.logo) return `<li>${esc(b.name)}</li>`; const r = ratio(b.logo); return `<li><img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" loading="lazy" style="aspect-ratio:${r.toFixed(3)};height:${Math.min(30, 118 / r).toFixed(0)}px"></li>`; }).join("")}</ul>`;
 }
 
 function aboutPage() {
   const L = makeLink(1);
-  const row = (title, html) => `<div class="about-row"><h2>${title}</h2><div>${html}</div></div>`;
-  const tools = (site.tools || [])
-    .map((g) => `<div class="tool-group"><h3>${esc(g.group)}</h3><ul class="tags">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`)
-    .join("");
-  const body = `<section class="band page-head"><div class="wrap about">
-  <div>
-    <h1>About</h1>
-    ${site.about.map((t, i) => `<p${i === 0 ? ' class="lead"' : ""}>${esc(t)}</p>`).join("")}
-    <div class="row-btns"><a class="btn" href="${L("work/")}">View work</a>${site.cv ? `<a class="btn ghost" href="${esc(site.cv.startsWith("http") ? site.cv : L(site.cv))}">Download CV</a>` : ""}</div>
-  </div>
-  <img src="${esc(asset(site.portrait, L))}" alt="Portrait of ${esc(site.name)}">
-</div></section>
-<section class="brands">${brandsStrip(L)}</section>
-<section class="band"><div class="wrap about-rows">
-  ${row("Capabilities", `<ul class="cap-list">${site.capabilities.map((c) => `<li><strong>${esc(c.title)}</strong><span>${esc(c.text)}</span></li>`).join("")}</ul>`)}
-  ${tools ? row("Tools", `<div class="tools">${tools}</div>`) : ""}
-  ${row("Languages", `<ul class="plain-list">${site.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`)}
-  ${row("Based in", `<p class="big-fact">${esc(site.location)}</p>`)}
-</div></section>`;
-  return layout({ depth: 1, title: "About", active: "about", body, canonical: "about/" });
+  const row = (title, html) => `<div><h2>${title}</h2><div>${html}</div></div>`;
+  const body = `<section class="sec about first"><div class="pic">${img(site.portrait, L, { alt: `Portrait of ${site.name}`, sizes: "(max-aspect-ratio:1/1) 100vw, 45vw", lazy: false })}</div>
+<div><h1 class="vh">About</h1>${site.about.map((t, i) => `<p class="${i ? "soft" : "big"}">${esc(t)}</p>`).join("")}${contactLinks()}</div></section>
+<section class="story">
+${row("What I do", site.capabilities.map((c) => { const p = projects.find((x) => x.slug === c.proof); return `<p><strong>${esc(c.title)}.</strong> ${esc(c.text)}${p ? ` <a class="in" href="${L(`work/${p.slug}/`)}">See ${esc(p.title)}</a>` : ""}</p>`; }).join(""))}
+${row("Tools", `<dl class="tools">${(site.tools || []).map((g) => `<dt>${esc(g.group)}</dt><dd>${g.items.map(esc).join(", ")}</dd>`).join("")}</dl>`)}
+${row("Languages", `<p>${site.languages.map(esc).join(", ")}</p>`)}
+${row("Based in", `<p>${esc(site.location)}</p>`)}
+${site.brands?.length ? row("Brands and collaborations", brandsList(L)) : ""}
+</section>`;
+  return layout({ depth: 1, title: "About", description: site.about[0], active: "about", body, canonical: "about/", jsonld: person });
 }
 
 function contactPage() {
-  const body = `<section class="band page-head"><div class="wrap"><h1>Contact</h1><p class="lead">Brand films, campaigns, content systems or a role on your team. Tell me what you're working on.</p>
-<dl class="contact-list">
-<div><dt>Email</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></dd></div>
-<div><dt>LinkedIn</dt><dd><a href="${esc(site.linkedin)}" rel="noopener">${esc(site.linkedin.replace(/^https?:\/\//, ""))}</a></dd></div>
-<div><dt>Instagram</dt><dd><a href="${esc(site.instagram)}" rel="noopener">${esc(site.instagram.replace(/^https?:\/\//, ""))}</a></dd></div>
-<div><dt>Based in</dt><dd>${esc(site.location)}</dd></div>
-</dl></div></section>`;
+  const body = `<section class="head tall"><h1 class="vh">Contact</h1><p class="big">Brand films, campaigns, content systems or a role on your team. Tell me what you&#39;re working on.</p>${contactLinks()}<p class="soft">${esc(site.location)}</p></section>`;
   return layout({ depth: 1, title: "Contact", active: "contact", body, canonical: "contact/" });
 }
 
 function privacyPage() {
-  const body = `<section class="band page-head"><div class="wrap prose"><h1>Privacy</h1>
-<p>This website is a personal portfolio. It does not use cookies, analytics or contact forms, and it does not collect personal data.</p>
-<p>Fonts are loaded from Google Fonts and some videos may be served by third-party platforms (such as YouTube or Vimeo), which may process technical data like your IP address under their own privacy policies.</p>
-<p>If you email me, I'll use your message only to reply. Contact: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p></div></section>`;
+  const body = `<section class="head prose"><h1>Privacy</h1>
+<p>This website is a personal portfolio. It does not use analytics or contact forms, and it does not set cookies or collect personal data of its own.</p>
+<p>Some case pages include videos from Vimeo and posts from Instagram. When they load, those services receive technical data such as your IP address and may use cookies under their own privacy policies.</p>
+<p>If you email me, I&#39;ll use your message only to reply. Contact: <a class="in" href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p></section>`;
   return layout({ depth: 1, title: "Privacy", body, canonical: "privacy/" });
 }
 
@@ -469,17 +313,18 @@ function signaturePage() {
 <div style="font-size:13px;line-height:20px;padding-top:6px"><a href="${base}" style="color:#9B2C1F;text-decoration:none;font-weight:bold">${esc(host)}</a> &nbsp;·&nbsp; <a href="mailto:${esc(site.email)}" style="color:#141414;text-decoration:none">${esc(site.email)}</a></div>
 <div style="font-size:12px;line-height:18px;color:#8A8178"><a href="${esc(site.linkedin)}" style="color:#8A8178;text-decoration:none">LinkedIn</a> &nbsp;·&nbsp; <a href="${esc(site.instagram)}" style="color:#8A8178;text-decoration:none">Instagram</a> &nbsp;·&nbsp; ${esc(site.location.split(" · ")[0])}</div>
 </td></tr></table>`;
-  const body = `<section class="band page-head"><div class="wrap prose"><h1>Email signature</h1>
-<p class="lead">Selecciona la firma de abajo (desde el icono hasta "Spain"), cópiala y pégala en Gmail → Configuración → Ver todos los ajustes → General → Firma.</p>
-<div class="sig-box">${sig}</div>
-<p class="note">Página privada: no aparece en el menú ni en buscadores.</p></div></section>`;
+  const body = `<section class="head prose"><h1>Email signature</h1>
+<p>Selecciona la firma de abajo (desde el icono hasta "Spain"), cópiala y pégala en Gmail → Configuración → Ver todos los ajustes → General → Firma.</p>
+<div class="sig">${sig}</div>
+<p class="soft">Página privada: no aparece en el menú ni en buscadores.</p></section>`;
   return layout({ depth: 1, title: "Email signature", body, canonical: "signature/", noindex: true });
 }
 
 function notFound() {
-  // 404 se sirve desde cualquier ruta: usa enlaces absolutos a la raíz del sitio publicado
-  const body = `<section class="band page-head"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn't exist. Head back to the portfolio.</p><a class="btn" href="${esc(site.url || "/")}">Back home</a></div></section>`;
-  return layout({ depth: 0, title: "Not found", body });
+  // La 404 se sirve desde cualquier ruta: todos sus enlaces son absolutos
+  const L = makeLink("abs");
+  const body = `<section class="head tall"><h1 class="big">This page doesn&#39;t exist</h1><a class="lk" href="${L("")}">Back to the work</a></section>`;
+  return layout({ depth: "abs", title: "Not found", body, noindex: true });
 }
 
 // ---------- escritura ----------
@@ -507,12 +352,11 @@ write("privacy/index.html", privacyPage());
 write("404.html", notFound());
 write("signature/index.html", signaturePage());
 fs.copyFileSync(path.join(ROOT, "src/favicon.ico"), path.join(OUT, "favicon.ico"));
-write("site.webmanifest", JSON.stringify({ name: site.name, short_name: "Vicent Ibiza", icons: [{ src: "assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#141414", background_color: "#141414", display: "browser" }));
+write("site.webmanifest", JSON.stringify({ name: site.name, short_name: "Vicent Ibiza", icons: [{ src: "assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#14110e", background_color: "#14110e", display: "browser" }));
 
-const base = (site.url || "").replace(/\/$/, "");
 const urls = ["", "work/", "photography/", "about/", "contact/", ...projects.map((p) => `work/${p.slug}/`)];
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${base}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${BASE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 write(".nojekyll", "");
 
 console.log(`✔ ${projects.length} proyectos · web generada en _site/${LOCAL ? " (modo local)" : ""}`);

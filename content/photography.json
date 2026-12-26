@@ -38,5 +38,54 @@
     }
   ],
   "imageBase": "images/photography/",
-  "imageSuffix": ""
+  "imageSuffix": "",
+  "home": [
+    "live-music-06.webp",
+    "live-music-03.webp",
+    "travel-07.webp",
+    "travel-12.webp",
+    "live-music-08.webp",
+    "travel-13.webp",
+    "travel-14.webp",
+    "live-music-05.webp",
+    "live-music-02.webp",
+    "travel-06.webp",
+    "live-music-04.webp",
+    "travel-09.webp",
+    "live-music-07.webp",
+    "live-music-01.webp"
+  ],
+  "tile": [
+    "live-music-06.webp",
+    "travel-14.webp",
+    "live-music-03.webp",
+    "live-music-07.webp",
+    "travel-07.webp",
+    "travel-06.webp"
+  ],
+  "alt": {
+    "live-music-06.webp": "Singer in red light, mid-shout",
+    "live-music-03.webp": "Singer under a fall of sparks",
+    "travel-07.webp": "A diver in mid-air beside a cliff",
+    "travel-12.webp": "A man in a headscarf looks into the lens",
+    "live-music-08.webp": "Performer inside a triangle of light",
+    "travel-13.webp": "Two women walking a road below a volcano",
+    "travel-14.webp": "A veiled woman seen between two shoulders",
+    "live-music-05.webp": "DJ at the decks",
+    "live-music-02.webp": "Stage glowing red behind a crowd",
+    "travel-06.webp": "A man leans off a boat into the sea",
+    "live-music-04.webp": "Dancer mid-step on stage",
+    "travel-09.webp": "A figure under a bent tree in blue fog",
+    "live-music-07.webp": "Stadium crowd at night",
+    "live-music-01.webp": "Dancer kneeling on tarmac",
+    "travel-01.webp": "A man standing in the light of an iron gate",
+    "travel-02.webp": "Florence cathedral seen through branches",
+    "travel-03.webp": "Wet sand reflecting a cloudy sunset",
+    "travel-04.webp": "A cyclist between two sea rocks",
+    "travel-05.webp": "A woman sitting on driftwood by a cove",
+    "travel-08.webp": "Green fog in a pine forest",
+    "travel-10.webp": "A woman waving from a stone terrace",
+    "travel-11.webp": "Two silhouettes walking through a bazaar arch",
+    "travel-15.webp": "The Milky Way above a dark ridge"
+  }
 }

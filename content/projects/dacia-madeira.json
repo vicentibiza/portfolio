@@ -1,6 +1,6 @@
 {
   "slug": "dacia-madeira",
-  "order": 4,
+  "order": 1,
   "featured": true,
   "title": "The Island Unfolds",
   "subtitle": "An independent automotive spec film in Madeira, where a road trip becomes a story about exploration, friendship and adventure.",
@@ -99,5 +99,12 @@
       "name": "Vicent Ibiza"
     }
   ],
-  "disclaimer": "Independent spec film made through a barter collaboration with a local rental company. Not commissioned by Dacia."
+  "disclaimer": "Independent spec film made through a barter collaboration with a local rental company. Not commissioned by Dacia.",
+  "stills": [
+    "images/dacia-madeira/frame-02.webp",
+    "images/dacia-madeira/frame-01.webp",
+    "images/dacia-madeira/frame-09.webp",
+    "images/dacia-madeira/frame-04.webp",
+    "images/dacia-madeira/frame-10.webp"
+  ]
 }

@@ -1,8 +1,10 @@
 {
   "name": "Vicent Ibiza",
   "role": "Creative Producer & Brand Content Director",
+  "shortRole": "Creative producer",
   "tagline": "Film, Photography & Generative AI.",
   "intro": "I develop and produce branded visual work from concept to final delivery, combining hands-on production with generative AI.",
+  "homeAbout": "I produce films and content for brands, from the first idea to the last export. When something goes wrong on set, I say what happened, what we have and what we can do.",
   "location": "Spain · Open to Switzerland & remote",
   "url": "https://vicentibiza.com",
   "email": "hello@vicentibiza.com",
@@ -88,7 +90,7 @@
     }
   ],
   "about": [
-    "I'm a multidisciplinary creative producer from Valencia with more than four years of experience in branded content, film, photography and live productions.",
+    "I'm a multidisciplinary creative producer with more than four years of experience in branded content, film, photography and live productions.",
     "I've worked across automotive, healthcare, hospitality, music and live events, taking projects from concept to delivery: brand content, audiovisual productions and campaigns.",
     "Today I bring that production experience and creative discipline to generative AI, using new tools to expand what a small team can make while keeping storytelling, craft and brand identity at the centre.",
     "I'm also building modular, AI-assisted workflows for recurring brand content that connect ideation, scripting, production, human review and publishing."

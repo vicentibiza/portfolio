@@ -1,79 +1,150 @@
 {
-  // Menú móvil
-  const btn = document.querySelector(".menu-btn");
-  const nav = document.getElementById("nav");
-  if (btn && nav) {
-    btn.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "Close" : "Menu";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(.72,0,.12,1)";
+  const store = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
+  const slug = (url) => (url ? new URL(url).pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop() || "" : "");
+  const here = slug(location.href);
+
+  // ---------- Moving images ----------
+  let paused = calm || store("paused") === "1", busy = false, beat = 0;
+  const seen = new WeakSet();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); film(e.target); }), { rootMargin: "80px" });
+  const film = (m) => { const v = $("video", m); if (v) paused || !seen.has(m) ? v.pause() : v.play().catch(() => {}); };
+  const play = () => {
+    root.classList.toggle("play", !paused);
+    $$(".med").forEach(film);
+    const b = $(".pz");
+    if (b) { b.hidden = false; b.classList.toggle("off", paused); b.setAttribute("aria-label", paused ? "Play moving images" : "Pause moving images"); }
+  };
+  $$(".med").forEach((m) => io.observe(m));
+  $(".pz")?.addEventListener("click", () => { paused = !paused; store("paused", paused ? "1" : "0"); play(); });
+  // Stills after the first one load once the page is ready
+  const fill = () => $$("img[data-src]").forEach((i) => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; });
+  document.readyState === "complete" ? fill() : addEventListener("load", fill);
+  const show = (m, n) => $$("img", m).forEach((f, i) => f.classList.toggle("on", i === n));
+  setInterval(() => {
+    if (paused || busy || document.hidden) return;
+    beat++;
+    $$(".med").forEach((m, q) => {
+      const f = $$("img", m);
+      if (f.length < 2 || (beat + q) % 2 || !seen.has(m)) return;
+      const n = (f.findIndex((x) => x.classList.contains("on")) + 1) % f.length;
+      if (f[n].complete && f[n].naturalWidth) show(m, n);
     });
-  }
+  }, 1400);
 
-  // Filtros de la página Work
-  const filters = document.querySelectorAll(".filters button[data-f]");
-  filters.forEach((b) =>
-    b.addEventListener("click", () => {
-      const f = b.dataset.f;
-      filters.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      document.querySelectorAll(".card").forEach((c) => {
-        c.hidden = f !== "all" && !c.dataset.tags.split(" ").includes(f);
-      });
-    })
-  );
+  // ---------- Home stage ----------
+  const st = $(".stage"), tiles = st ? $$(".tile", st) : [];
+  let order = tiles.map((_, i) => i), turn = 0, last = performance.now();
+  const put = () => order.forEach((t, i) => { const e = tiles[t]; e.style.setProperty("--s", i); e.classList.toggle("lead", !i); e.classList.toggle("sm", i > 0); });
+  const lead = (id) => { const t = tiles.findIndex((e) => e.dataset.id === id), i = order.indexOf(t); if (i > 0) { [order[0], order[i]] = [order[i], order[0]]; put(); } if (t >= 0) turn = t; };
+  const box = (e) => ({ left: e.offsetLeft + "px", top: e.offsetTop + "px", width: e.offsetWidth + "px", height: e.offsetHeight + "px" });
+  const setBusy = (v) => { busy = v; st.classList.toggle("busy", v); };
+  const swap = async (i) => {
+    if (busy || i < 1) return;
+    setBusy(true);
+    const A = tiles[order[0]], B = tiles[order[i]], a = box(A), b = box(B);
+    [order[0], order[i]] = [order[i], order[0]]; put();
+    A.style.zIndex = 2; B.style.zIndex = 3;
+    const o = { duration: 1250, easing: EASE };
+    await Promise.allSettled([A.animate([a, box(A)], o).finished, B.animate([b, box(B)], o).finished]);
+    A.style.zIndex = B.style.zIndex = "";
+    setBusy(false); last = performance.now();
+  };
+  if (st) {
+    play();
+    const f = store("lead"); if (f) lead(f);
+    if (!calm && !store("seen") && scrollY < 5) {
+      root.classList.add("intro"); setBusy(true);
+      setTimeout(() => { root.classList.remove("intro"); setBusy(false); last = performance.now(); }, 2800);
+    }
+    store("seen", "1");
+    setInterval(() => {
+      const idle = !paused && !busy && !document.hidden && scrollY < innerHeight * .5 && !st.matches(":hover") && !$(":focus-visible", st) && !$("dialog[open]");
+      if (!idle) { last = performance.now(); return; }
+      if (performance.now() - last > 6200) { last = performance.now(); turn = (turn + 1) % tiles.length; swap(order.indexOf(turn)); }
+    }, 300);
+  } else play();
 
-  // Visor de imágenes (galerías)
-  const lb = document.querySelector(".lightbox");
-  const imgs = [...document.querySelectorAll("img[data-lb]")];
-  if (lb && imgs.length) {
-    const big = lb.querySelector("img");
-    let i = 0;
-    const show = (n) => {
-      i = (n + imgs.length) % imgs.length;
-      big.src = imgs[i].currentSrc || imgs[i].src;
-      big.alt = imgs[i].alt;
-    };
-    const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
-    imgs.forEach((im, n) => im.addEventListener("click", () => { show(n); lb.hidden = false; document.body.style.overflow = "hidden"; }));
-    lb.querySelector(".lb-close").addEventListener("click", close);
-    lb.querySelector(".lb-prev").addEventListener("click", () => show(i - 1));
-    lb.querySelector(".lb-next").addEventListener("click", () => show(i + 1));
-    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-    document.addEventListener("keydown", (e) => {
-      if (lb.hidden) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") show(i - 1);
-      if (e.key === "ArrowRight") show(i + 1);
-    });
-  }
-
-  // Carruseles horizontales con flechas
-  document.querySelectorAll(".h-scroll").forEach((h) => {
-    const sc = h.querySelector(".social-scroller");
-    const prev = h.querySelector(".hs-prev"), next = h.querySelector(".hs-next");
-    const step = () => Math.max(296, sc.clientWidth * 0.8);
-    const upd = () => { prev.disabled = sc.scrollLeft < 8; next.disabled = sc.scrollLeft + sc.clientWidth > sc.scrollWidth - 8; };
-    prev.addEventListener("click", () => sc.scrollBy({ left: -step() }));
-    next.addEventListener("click", () => sc.scrollBy({ left: step() }));
-    sc.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  // ---------- Page to page: the pressed image grows into the case ----------
+  const name = (e, n) => { if (e) e.style.viewTransitionName = n; };
+  const clear = () => $$(".med").forEach((m) => name(m, ""));
+  const pick = (id) => {
+    const hero = $(".hero .med");
+    if (hero && id === here) return hero;
+    const t = $$(".tile, .card, .nxt").find((e) => e.dataset.id === id);
+    const m = t && $(".med", t), r = m?.getBoundingClientRect();
+    return r && r.bottom > 0 && r.top < innerHeight ? m : null;
+  };
+  const isCase = (u) => !!u && /\/work\/[^/]+\//.test(new URL(u).pathname);
+  addEventListener("pageswap", (e) => {
+    if (!e.viewTransition) return;
+    clear();
+    const to = e.activation?.entry?.url, m = isCase(to) ? pick(slug(to)) : $(".hero .med");
+    if (!m || m.getBoundingClientRect().bottom < innerHeight * .25) return;
+    name(m, "film");
+    const v = $("video", m);
+    store("at", JSON.stringify({ id: isCase(to) ? slug(to) : here, t: v ? v.currentTime : $$("img", m).findIndex((x) => x.classList.contains("on")) }));
+    if (st) store("lead", slug(to));
   });
+  addEventListener("pagereveal", (e) => {
+    const from = window.navigation?.activation?.from?.url;
+    if (st && isCase(from)) { store("lead", slug(from)); lead(slug(from)); }
+    if (!e.viewTransition) return;
+    clear();
+    const id = isCase(location.href) ? here : slug(from), m = pick(id);
+    if (!m) return;
+    const at = JSON.parse(store("at") || "null"), v = $("video", m);
+    if (at?.id === id && at.t >= 0) { if (v) v.currentTime = at.t; else if ($$("img", m)[at.t]?.src) show(m, at.t); }
+    name(m, "film");
+    e.viewTransition.finished.finally(() => { clear(); play(); });
+  });
+  addEventListener("pageshow", (e) => { if (e.persisted) { clear(); if (st) setBusy(false); play(); last = performance.now(); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("dialog[open]")) $("[data-close]")?.click(); });
 
-  // Botón volver arriba
-  const top = document.querySelector(".to-top");
-  if (top) {
-    top.hidden = false;
-    const onScroll = () => top.classList.toggle("show", window.scrollY > Math.max(500, window.innerHeight * 0.8));
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
-  }
+  // ---------- Work filter ----------
+  const filters = $$("button[data-f]");
+  if (filters.length) filters[0].parentNode.hidden = false;
+  filters.forEach((b) => b.addEventListener("click", () => {
+    filters.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const go = () => $$(".card").forEach((c) => (c.hidden = b.dataset.f !== "all" && !c.dataset.tags.split(" ").includes(b.dataset.f)));
+    document.startViewTransition && !calm ? document.startViewTransition(go) : go();
+  }));
 
-  // Aparición suave al hacer scroll
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const els = document.querySelectorAll(".card, .cap, .story-row, .results > div");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    els.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  // ---------- Viewer ----------
+  const shots = $$("a[data-lb]"), films = $$("a[data-film]");
+  const viewer = (label) => { const d = document.createElement("dialog"); d.setAttribute("aria-label", label); document.body.append(d); d.addEventListener("click", (e) => { if (e.target.dataset.q === "0") d.close(); }); d.addEventListener("close", () => { root.style.overflow = ""; }); return d; };
+  const plain = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button);
+  if (shots.length) {
+    let d, i = 0;
+    const go = (n) => { i = (n + shots.length) % shots.length; const s = shots[i], im = $("img", d); im.src = s.href; im.alt = $("img", s).alt; $("p", d).textContent = s.dataset.cap || ""; };
+    shots.forEach((s, n) => s.addEventListener("click", (e) => {
+      if (!plain(e)) return;
+      e.preventDefault();
+      if (!d) {
+        d = viewer("Image");
+        d.innerHTML = '<div class="bar"><button data-q="0" autofocus>Close</button><div><button data-q="-1">Previous</button><button data-q="1">Next</button></div></div><img alt=""><p aria-live="polite"></p>';
+        d.addEventListener("click", (x) => { const q = +x.target.dataset.q; if (q) go(i + q); });
+        d.addEventListener("keydown", (x) => { if (x.key === "ArrowRight") go(i + 1); if (x.key === "ArrowLeft") go(i - 1); });
+        let x0 = null;
+        d.addEventListener("pointerdown", (x) => (x0 = x.pointerType === "touch" ? x.clientX : null));
+        d.addEventListener("pointerup", (x) => { const k = x0 === null ? 0 : x.clientX - x0; if (Math.abs(k) > 50) go(i - Math.sign(k)); x0 = null; });
+      }
+      go(n); d.showModal(); root.style.overflow = "hidden";
+    }));
   }
+  films.forEach((a) => a.addEventListener("click", (e) => {
+    if (!plain(e)) return;
+    e.preventDefault();
+    const d = viewer("Film"), embed = a.dataset.kind === "embed";
+    d.innerHTML = '<div class="bar"><button data-q="0">Close</button></div><div class="scr"></div>';
+    const v = document.createElement(embed ? "iframe" : "video");
+    if (embed) { v.allow = "autoplay; fullscreen; picture-in-picture"; v.title = "Film"; } else { v.controls = v.playsInline = true; }
+    v.src = a.dataset.film; v.style.setProperty("--r", a.style.getPropertyValue("--r"));
+    $(".scr", d).append(v);
+    d.addEventListener("close", () => d.remove());
+    d.showModal(); root.style.overflow = "hidden";
+    if (!embed) v.play().catch(() => {});
+  }));
 }
