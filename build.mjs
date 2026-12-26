@@ -83,7 +83,7 @@ function img(src, L, { alt = "", sizes = "100vw", lazy = true, cls = "", defer =
 function media(p, L, { sizes = "100vw", lazy = false, still = false, wide = false } = {}) {
   if (p.loop?.src) {
     const tall = !wide && p.loop.mobile, src = (u) => esc(asset(u, L)), on = 'media="(max-aspect-ratio:1/1)"', [w, h] = dims(p.loop.poster);
-    return `<div class="med"><picture>${tall ? `<source ${on} srcset="${src(tall.poster)}">` : ""}<img src="${src(p.loop.poster)}" width="${w}" height="${h}" alt=""${lazy ? ' loading="lazy"' : ""}></picture><video muted loop playsinline${still ? "" : " autoplay"} preload="${lazy || still ? "none" : "auto"}" aria-hidden="true" tabindex="-1">${tall ? `<source ${on} src="${src(tall.src)}" type="video/mp4">` : ""}<source src="${src(p.loop.src)}" type="video/mp4"></video></div>`;
+    return `<div class="med"><picture>${tall?.poster ? `<source ${on} srcset="${src(tall.poster)}">` : ""}<img src="${src(p.loop.poster)}" width="${w}" height="${h}" alt=""${lazy ? ' loading="lazy"' : ""}></picture><video muted loop playsinline${still ? "" : " autoplay"} preload="${lazy || still ? "none" : "auto"}" aria-hidden="true" tabindex="-1">${tall?.src ? `<source ${on} src="${src(tall.src)}" type="video/mp4">` : ""}<source src="${src(p.loop.src)}" type="video/mp4"></video></div>`;
   }
   const list = p.stills?.length ? p.stills : [p.cover];
   return `<div class="med">${list.map((s, i) => img(s, L, { sizes, lazy, defer: i > 0, cls: `${i ? "" : "on"}${i % 2 ? "b" : ""}` })).join("")}</div>`;

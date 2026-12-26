@@ -109,6 +109,9 @@
   ],
   "loop": {
     "src": "media/loops/madeira.mp4",
-    "poster": "media/loops/madeira.webp"
+    "poster": "media/loops/madeira.webp",
+    "mobile": {
+      "poster": "media/loops/madeira-m.webp"
+    }
   }
 }
