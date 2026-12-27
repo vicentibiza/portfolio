@@ -21,7 +21,7 @@ for p in pages:
     h=re.sub(r'<iframe[^>]*></iframe>',ifr,h)
     h=re.sub(r' data-film="https[^"]*" data-kind="embed"','',h)
     h=re.sub(r'\?v=\w+"','"',h)
-    h=re.sub(r'<a class="go" href="[^"]*\.pdf" download>([^<]*)</a>',r'<span class="go">\1 (en la web real)</span>',h)
+    h=re.sub(r'<a class="(\w+)" href="[^"]*\.pdf"[^>]* download>([^<]*)</a>',r'<span class="\1">\2 (en la web real)</span>',h)
     h=h.replace('</title>','</title>\n<meta name="claude:search" content="Private preview of a filmmaker and photographer portfolio website: a dark, warm screening room home with moving work, case pages, photography, about and contact.">',1)
     h=re.sub(r' (data-)?srcset="[^"]* 1000w[^"]*"','',h)
     for a in re.findall(r'(?:src|href|poster|data-src|data-film|srcset)="([^"]+)"',h):

@@ -27,15 +27,17 @@ strong { font-weight: 560; }
 .bar { height: var(--hd); padding: 0 var(--p); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .bar > *, .fl { display: flex; gap: clamp(14px, 1.8vw, 28px); align-items: center; }
 .bar p { color: var(--soft); }
+.bar p span { margin-left: 1.2em; }
+.st { display: none; }
 .bar a, .lk, .foot a, .filters > * { min-height: 44px; display: inline-flex; align-items: center; color: var(--soft); transition: color .3s; white-space: nowrap; }
 .bar .me { color: var(--ink); font-weight: 560; }
 .bar a:hover, .lk:hover, .foot a:hover, .filters > *:hover, [aria-current=page], .filters [aria-pressed=true] { color: var(--ink); }
 
 /* Media that moves: a loop, or stills cut like film */
 .med { position: absolute; inset: 0; overflow: hidden; transition: opacity .5s, transform 1.2s var(--o); }
-.med > * { width: 100%; height: 100%; object-fit: cover; }
+.med > * { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 50%; }
 .med > picture { display: block; }
-.med > picture > img { width: 100%; height: 100%; object-fit: cover; }
+.med > picture > img { width: 100%; height: 100%; object-fit: cover; object-position: inherit; }
 .med > video { position: absolute; inset: 0; transition: opacity .5s; }
 .tile.sm video, .med.wait > video { opacity: 0; }
 .med > img { position: absolute; inset: 0; opacity: 0; }
@@ -237,7 +239,8 @@ dialog > p { padding: 12px var(--p); text-align: center; color: var(--soft); min
 @media (max-aspect-ratio: 1/1) {
   .bar { padding: 0 14px; }
   .bar p { display: none; }
-  .stage { margin: 0; --g: 4px; }
+  .stage { margin: 0; --g: 4px; height: calc(100svh - var(--hd) - 46px); }
+  .st { display: block; padding: 11px 14px 0; font-size: 15px; color: var(--soft); }
   .tile { --b: min(21cqh, 36cqw); --t: calc((100cqw - (var(--n) - 1) * var(--g)) / var(--n)); }
   .tile.lead { width: 100cqw; height: calc(100cqh - var(--b) - var(--g)); }
   .tile.sm { left: calc((var(--s) - 1) * (var(--t) + var(--g))); top: calc(100cqh - var(--b)); width: var(--t); height: var(--b); }

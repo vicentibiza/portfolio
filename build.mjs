@@ -83,7 +83,7 @@ function img(src, L, { alt = "", sizes = "100vw", lazy = true, cls = "", defer =
 function media(p, L, { sizes = "100vw", lazy = false, still = false, wide = false } = {}) {
   if (p.loop?.src) {
     const tall = !wide && p.loop.mobile, src = (u) => esc(asset(u, L)), on = 'media="(max-aspect-ratio:1/1)"', [w, h] = dims(p.loop.poster);
-    return `<div class="med"><picture>${tall?.poster ? `<source ${on} srcset="${src(tall.poster)}">` : ""}<img src="${src(p.loop.poster)}" width="${w}" height="${h}" alt=""${lazy ? ' loading="lazy"' : ""}></picture><video muted loop playsinline${still ? "" : " autoplay"} preload="${lazy || still ? "none" : "auto"}" aria-hidden="true" tabindex="-1">${tall?.src ? `<source ${on} src="${src(tall.src)}" type="video/mp4">` : ""}<source src="${src(p.loop.src)}" type="video/mp4"></video></div>`;
+    return `<div class="med"${p.loop.focus ? ` style="--fx:${esc(p.loop.focus)}"` : ""}><picture>${tall?.poster ? `<source ${on} srcset="${src(tall.poster)}">` : ""}<img src="${src(p.loop.poster)}" width="${w}" height="${h}" alt=""${lazy ? ' loading="lazy"' : ""}></picture><video muted loop playsinline${still ? "" : " autoplay"} preload="${lazy || still ? "none" : "auto"}" aria-hidden="true" tabindex="-1">${tall?.src ? `<source ${on} src="${src(tall.src)}" type="video/mp4">` : ""}<source src="${src(p.loop.src)}" type="video/mp4"></video></div>`;
   }
   const list = p.stills?.length ? p.stills : [p.cover];
   return `<div class="med">${list.map((s, i) => img(s, L, { sizes, lazy, defer: i > 0, cls: `${i ? "" : "on"}${i % 2 ? "b" : ""}` })).join("")}</div>`;
@@ -175,7 +175,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
-${header || `<header class="bar${cls.includes("case") ? " cb" : ""}"><div><a class="me" href="${L("")}">${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}</p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>`}
+${header || `<header class="bar${cls.includes("case") ? " cb" : ""}"><div><a class="me" href="${L("")}">${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}<span>${esc(site.status || "")}</span></p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>`}
 <main id="main">
 ${body}
 </main>
@@ -185,7 +185,7 @@ ${footer ? `<footer class="foot"><p>© ${year} ${esc(site.name)}</p><div><a href
 </body>
 </html>`;
 }
-const contactLinks = (L) => `<div class="ct"><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a><div><a class="lk" href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a class="lk" href="${esc(site.instagram)}" rel="noopener">Instagram</a></div>${site.cv ? `<a class="go" href="${esc(asset(site.cv, L))}" download>Download CV</a>` : ""}</div>`;
+const contactLinks = (L) => `<div class="ct"><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a><div><a class="lk" href="${esc(site.linkedin)}" rel="noopener">LinkedIn</a><a class="lk" href="${esc(site.instagram)}" rel="noopener">Instagram</a></div>${site.cv ? `<a class="go" href="${esc(asset(site.cv, L))}" download>Download CV</a>` : ""}${site.cvFr ? `<div><a class="lk" href="${esc(asset(site.cvFr, L))}" hreflang="fr" download>CV en français</a></div>` : ""}</div>`;
 const person = { "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: site.role, url: BASE + "/", email: `mailto:${site.email}`, image: `${BASE}/${site.portrait}`, sameAs: [site.linkedin, site.instagram] };
 
 // ---------- páginas ----------
@@ -195,13 +195,14 @@ function home() {
   const L = makeLink(0);
   const list = [...projects.filter((p) => p.featured), photoTile];
   const tiles = list
-    .map((p, i) => `<a class="tile ${i ? "sm" : "lead"}" style="--s:${i}" data-id="${p.slug}" href="${L(p === photoTile ? "photography/" : `work/${p.slug}/`)}">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 60vw, 80vw", still: i > 0 })}<span class="cap"><span><b>${esc(p.title)}</b><i>${esc(p.role ? credit(p) : p.brand)}</i></span></span></a>`)
+    .map((p, i) => `<a class="tile ${i ? "sm" : "lead"}" style="--s:${i}" data-id="${p.slug}"${p.side ? " data-side" : ""} href="${L(p === photoTile ? "photography/" : `work/${p.slug}/`)}">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 60vw, 80vw", still: i > 0 })}<span class="cap"><span><b>${esc(p.title)}</b><i>${esc(p.role ? credit(p) : p.brand)}</i></span></span></a>`)
     .join("\n");
   const body = `<h1 class="vh">${esc(site.name)}, ${esc(site.shortRole.toLowerCase())}</h1>
 <section class="stage" aria-label="Work" style="--n:${list.length - 1}">
 ${tiles}
 <button class="pz" hidden aria-label="Pause moving images"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button>
 </section>
+<p class="st">${esc(site.shortRole)}. ${esc(site.status || "")}</p>
 <section class="sec" aria-label="Photographs">${wall(photos(photo.home), L, { target: 4.4, cls: "tight" })}</section>
 <section class="sec about"><div class="pic rise">${img(site.portrait, L, { alt: `Portrait of ${site.name}`, sizes: "(max-aspect-ratio:1/1) 100vw, 45vw" })}</div>
 <div><p class="big">${esc(site.homeAbout)}</p><p class="soft">${esc(site.location)}</p>${contactLinks(L)}</div></section>`;

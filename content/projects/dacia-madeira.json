@@ -1,6 +1,6 @@
 {
   "slug": "dacia-madeira",
-  "order": 2,
+  "order": 3,
   "featured": true,
   "title": "The Island Unfolds",
   "subtitle": "An independent automotive spec film in Madeira, where a road trip becomes a story about exploration, friendship and adventure.",
@@ -34,8 +34,8 @@
       "label": "production and post"
     },
     {
-      "value": "Barter",
-      "label": "car in exchange for content"
+      "value": "Published",
+      "label": "by the rental partner, on its own channels"
     }
   ],
   "resultsNote": "",

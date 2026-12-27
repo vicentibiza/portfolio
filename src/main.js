@@ -45,6 +45,8 @@
   const lead = (id) => { const t = tiles.findIndex((e) => e.dataset.id === id), i = order.indexOf(t); if (i > 0) { [order[0], order[i]] = [order[i], order[0]]; put(); } if (t >= 0) turn = t; };
   const box = (e) => ({ left: e.offsetLeft + "px", top: e.offsetTop + "px", width: e.offsetWidth + "px", height: e.offsetHeight + "px" });
   const setBusy = (v) => { busy = v; st.classList.toggle("busy", v); };
+  // data-side: stays beside the lead unless someone opens it
+  const after = (t) => { do t = (t + 1) % tiles.length; while (tiles[t].dataset.side !== undefined); return t; };
   const swap = async (i) => {
     if (busy || i < 1) return;
     setBusy(true);
@@ -68,8 +70,8 @@
     setInterval(() => {
       const idle = !paused && !busy && !document.hidden && scrollY < innerHeight * .5 && !st.matches(":hover") && !$(":focus-visible", st) && !$("dialog[open]");
       if (!idle) { last = performance.now(); return; }
-      if (performance.now() - last > 2500) { const v = $("video", tiles[(turn + 1) % tiles.length]); if (v) v.preload = "auto"; } // ready before it leads
-      if (performance.now() - last > 6200) { last = performance.now(); turn = (turn + 1) % tiles.length; swap(order.indexOf(turn)); }
+      if (performance.now() - last > 2500) { const v = $("video", tiles[after(turn)]); if (v) v.preload = "auto"; } // ready before it leads
+      if (performance.now() - last > 6200) { last = performance.now(); turn = after(turn); swap(order.indexOf(turn)); }
     }, 300);
   } else play();
 

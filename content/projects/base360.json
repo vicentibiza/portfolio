@@ -1,6 +1,6 @@
 {
   "slug": "base360",
-  "order": 5,
+  "order": 1,
   "featured": true,
   "title": "Already Done",
   "subtitle": "A 2:40 landing page film and three social cuts for Base360, an AI platform for short-term rental operators, made in 48 hours from raw footage to delivery.",
@@ -148,7 +148,8 @@
     "mobile": {
       "src": "media/loops/base360-m.mp4",
       "poster": "media/loops/base360-m.webp"
-    }
+    },
+    "focus": "0%"
   },
   "clipsFirst": true
 }

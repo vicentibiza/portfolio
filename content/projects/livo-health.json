@@ -1,6 +1,6 @@
 {
   "slug": "livo-health",
-  "order": 1,
+  "order": 2,
   "featured": true,
   "title": "The People Behind Care",
   "subtitle": "Social-first storytelling, brand campaigns and multidisciplinary creative production for a growing health-tech startup.",
@@ -57,6 +57,14 @@
       "body": [
         "I built an iterative content workflow grounded in audience research, creative experimentation and performance analysis: editorial calendars, planning, production, publishing and community management.",
         "Formats were tested continuously and the creative approach refined with the data. I worked across departments and brought in external creative specialists when the team needed extra capacity or specific skills, balancing hands-on execution with resource management."
+      ]
+    },
+    {
+      "heading": "Why the carousels worked",
+      "body": [
+        "Three carousels came close to one million views each between December 2025 and January 2026. They share one simple format: two images facing each other and very few words.",
+        "None of them sells anything. They talk about things every healthcare worker recognises: the people in a waiting room, the years of study behind a degree, or starting at 22 while others take longer to find their place. The one about effort and reward was saved more than 10,000 times.",
+        "Once the format proved itself, I kept it and changed the story each time."
       ]
     }
   ],
@@ -142,18 +150,19 @@
       "detail": "TikTok · 14.5K likes"
     },
     {
+      "url": "https://www.instagram.com/p/DRuqLtQDMFk/",
+      "cover": "images/livo-health/posts/normalise.webp",
+      "views": "322K views",
+      "title": "Time to normalise looking after yourself",
+      "detail": "Instagram carousel · 8.7K likes"
+    },
+    {
       "url": "https://www.instagram.com/reel/DLE6ck5s7x9/",
       "cover": "images/livo-health/posts/debate.webp",
       "views": "191K views",
       "title": "Opening the debate",
       "detail": "Instagram reel · 7.2K likes, 772 comments"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DRhx5PXDJBi/",
-      "cover": "images/livo-health/posts/humour.webp",
-      "views": "91K views",
-      "title": "Hospital humour",
-      "detail": "Instagram reel · 4.5K likes, 1.8K shares"
     }
-  ]
+  ],
+  "side": true
 }
