@@ -24,7 +24,20 @@
       "caption": ""
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "value": "5",
+      "label": "people, cast and crew"
+    },
+    {
+      "value": "3–4 days",
+      "label": "production and post"
+    },
+    {
+      "value": "Barter",
+      "label": "car in exchange for content"
+    }
+  ],
   "resultsNote": "",
   "sections": [
     {

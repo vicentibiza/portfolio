@@ -29,7 +29,7 @@
       "label": "interactions"
     },
     {
-      "value": "13K",
+      "value": "1K → 13K",
       "label": "combined followers"
     },
     {
@@ -37,7 +37,7 @@
       "label": "publications"
     }
   ],
-  "resultsNote": "Instagram and TikTok over one year, driven mainly by organic content. Several posts approached or passed one million views.",
+  "resultsNote": "Instagram and TikTok, January 2025 to January 2026, from Metricool. Driven mainly by organic content: three carousels came close to one million views each.",
   "sections": [
     {
       "heading": "Challenge",
@@ -82,25 +82,7 @@
   "credits": [],
   "disclaimer": "Some productions involved external creative specialists coordinated by me; credit for their work belongs to them.",
   "galleryTitle": "Highlights",
-  "social": [
-    {
-      "url": "https://www.instagram.com/reel/DQGwOYlDFc0/",
-      "likes": false
-    },
-    {
-      "url": "https://www.instagram.com/p/DSSnCBLjMT2/"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DN7_zPmDLcF/"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DLE6ck5s7x9/"
-    },
-    {
-      "url": "https://www.instagram.com/reel/DRhx5PXDJBi/"
-    }
-  ],
-  "socialTitle": "Selected posts",
+  "socialTitle": "What people watched",
   "stills": [
     "images/livo-health/cover.webp",
     "images/livo-health/run-club.webp",
@@ -115,5 +97,50 @@
       "poster": "media/loops/livo-m.webp"
     }
   },
-  "socialFirst": true
+  "socialFirst": true,
+  "socialIntro": "Six of the best performing pieces, with their figures from the Metricool yearly report. Each one opens the original post.",
+  "posts": [
+    {
+      "url": "https://www.instagram.com/p/DSSnCBLjMT2/",
+      "cover": "images/livo-health/posts/waiting-room.webp",
+      "views": "989K views",
+      "title": "The waiting room",
+      "detail": "Instagram carousel · 35K likes"
+    },
+    {
+      "url": "https://www.instagram.com/p/DTaoqEDDGe3/",
+      "cover": "images/livo-health/posts/reward.webp",
+      "views": "985K views",
+      "title": "The effort, the reward",
+      "detail": "Instagram carousel · 83K likes, 10K saves"
+    },
+    {
+      "url": "https://www.instagram.com/p/DSApsjsisKS/",
+      "cover": "images/livo-health/posts/own-pace.webp",
+      "views": "973K views",
+      "title": "Everyone has their own pace",
+      "detail": "Instagram carousel · 41K likes"
+    },
+    {
+      "url": "https://www.tiktok.com/@livohealth/video/7499069168365456662",
+      "cover": "images/livo-health/posts/street-quiz.webp",
+      "views": "557K views",
+      "title": "Street quiz: adrenaline",
+      "detail": "TikTok · 14.5K likes"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DLE6ck5s7x9/",
+      "cover": "images/livo-health/posts/debate.webp",
+      "views": "191K views",
+      "title": "Opening the debate",
+      "detail": "Instagram reel · 7.2K likes, 772 comments"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DRhx5PXDJBi/",
+      "cover": "images/livo-health/posts/humour.webp",
+      "views": "91K views",
+      "title": "Hospital humour",
+      "detail": "Instagram reel · 4.5K likes, 1.8K shares"
+    }
+  ]
 }

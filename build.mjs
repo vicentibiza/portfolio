@@ -239,7 +239,9 @@ function projectPage(p, i) {
     ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : playCard(c, L)}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
     : "";
   const films = p.showFilms ? `<section class="films" aria-label="Films">${p.videos.map((v) => `<figure style="--f:${ratio(v.poster).toFixed(4)}">${playCard(v, L, "(max-aspect-ratio:1/1) 100vw, 75vw")}<figcaption>${esc(v.caption || "")}</figcaption></figure>`).join("")}</section>` : "";
-  const social = p.social?.length
+  const social = p.posts?.length
+    ? block(p.socialTitle || "On social", `<div class="pubs">${p.posts.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="pc">${img(s.cover, L, { sizes: "(max-aspect-ratio:1/1) 50vw, 33vw" })}</span><b>${esc(s.views)}</b><span>${esc(s.title)}</span><i>${esc(s.detail)}</i></a>`).join("")}</div>`, p.socialIntro, "content")
+    : p.social?.length
     ? block(p.socialTitle || "On social", `<div class="posts" tabindex="0" role="region" aria-label="Posts">${p.social.map((s) => (typeof s === "string" ? { url: s } : s)).map((s) => { const e = igEmbed(s.url); return e ? `<div class="post"><div${s.likes === false ? ' class="nl"' : ""}><iframe src="${esc(e)}" title="${esc(s.caption || "Instagram post")}" loading="lazy" allowfullscreen scrolling="no"></iframe></div><a href="${esc(s.url)}" target="_blank" rel="noopener">Open on Instagram</a></div>` : ""; }).join("")}</div>`, p.socialIntro, "content")
     : "";
   const charts = p.charts?.length ? `<section class="blk charts">${p.charts.map((c) => `<figure><a class="shot" href="${esc(asset(c.src, L))}" data-lb data-cap="${esc(c.caption || "")}">${img(c.src, L, { alt: c.caption || "Results chart" })}</a><figcaption>${esc(c.caption || "")}</figcaption></figure>`).join("")}</section>` : "";
@@ -309,7 +311,7 @@ function contactPage() {
 function privacyPage() {
   const body = `<section class="head prose"><h1>Privacy</h1>
 <p>This website is a personal portfolio. It does not use analytics or contact forms, and it does not set cookies or collect personal data of its own.</p>
-<p>Some case pages include videos from Vimeo and posts from Instagram. When they load, those services receive technical data such as your IP address and may use cookies under their own privacy policies.</p>
+<p>Some case pages include videos from Vimeo. They load only when you play them; Vimeo then receives technical data such as your IP address and may use cookies under its own privacy policy. Links to Instagram and TikTok open those sites.</p>
 <p>If you email me, I&#39;ll use your message only to reply. Contact: <a class="in" href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p></section>`;
   return layout({ depth: 1, title: "Privacy", body, canonical: "privacy/" });
 }
