@@ -35,6 +35,7 @@ Campos útiles:
 - `stills`: si no hay `loop`, lista de 3–5 fotogramas que se van cortando solos.
 - `videos`: `type` puede ser `vimeo`, `youtube` o `mp4`.
 - `spec: true`: el trabajo no fue un encargo; pone "Spec film for…" en la portada, en Work y en el caso.
+- `from`: texto que sustituye a la marca en la portada, Work y el caso, por ejemplo "Selection test for Base360".
 - `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
 - `showFilms: true`: enseña los `videos` (mp4 con `poster`) en grande, debajo de la presentación.
 - `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `clipsFirst: true` los pone antes de las capturas.

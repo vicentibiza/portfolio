@@ -89,7 +89,8 @@ function media(p, L, { sizes = "100vw", lazy = false, still = false, wide = fals
   return `<div class="med">${list.map((s, i) => img(s, L, { sizes, lazy, defer: i > 0, cls: `${i ? "" : "on"}${i % 2 ? "b" : ""}` })).join("")}</div>`;
 }
 // spec: el trabajo no fue un encargo de la marca, y se dice también en la portada
-const credit = (p) => `${p.spec ? "Spec film for " : ""}${p.brand}. ${p.role}`;
+// from: texto propio en lugar de la marca (p. ej. "Selection test for Base360")
+const credit = (p) => `${p.from || (p.spec ? "Spec film for " : "") + p.brand}. ${p.role}`;
 
 // Reparte imágenes en filas de la misma altura sin recortar ninguna
 function rows(items, target) {
