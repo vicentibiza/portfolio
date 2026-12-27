@@ -278,13 +278,13 @@ function photographyPage() {
   const L = makeLink(1);
   const nav = photo.galleries.map((g) => `<a class="lk" href="#${esc(g.slug)}">${esc(g.title)}</a>`).join("");
   const body = `<section class="hero">${media({ stills: [photo.imageBase + photo.cover + photo.imageSuffix] }, L)}<div class="ht"><div><h1>Photography</h1><p>${esc(photo.intro)}</p></div><div class="fl">${nav}</div></div></section>
-${photo.galleries.map((g) => `<section class="blk" id="${esc(g.slug)}"><h2>${esc(g.title)}</h2>${wall(photos(g.images), L, { target: 3.2 })}</section>`).join("")}`;
+${photo.galleries.map((g) => `<section class="blk" id="${esc(g.slug)}"><h2>${esc(g.title)}</h2>${g.note ? `<p class="soft nt">${esc(g.note)}</p>` : ""}${wall(photos(g.images), L, { target: 3.2 })}</section>`).join("")}`;
   return layout({ depth: 1, title: "Photography", description: photo.intro, image: "images/og/photography.jpg", active: "photography", body, canonical: "photography/", cls: "case photo" });
 }
 
 function brandsList(L) {
-  const list = (site.brands || []).map((b) => (typeof b === "string" ? { name: b } : b));
-  return `<ul class="logos">${list.map((b) => { if (!b.logo) return `<li>${esc(b.name)}</li>`; const r = ratio(b.logo); return `<li><img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" loading="lazy" style="aspect-ratio:${r.toFixed(3)};height:${Math.min(30, 118 / r).toFixed(0)}px"></li>`; }).join("")}</ul>`;
+  const logo = (b) => { const r = ratio(b.logo); return `<img${b.mono === false ? ' class="keep"' : ""} src="${esc(asset(b.logo, L))}" alt="${esc(b.name)}" loading="lazy" style="aspect-ratio:${r.toFixed(3)};height:${Math.min(30, 118 / r).toFixed(0)}px">`; };
+  return `<dl class="logos">${site.brands.map((b) => `<dt>${b.logo ? logo(b) : esc(b.name)}</dt><dd>${esc(b.note || "")}</dd>`).join("")}</dl>`;
 }
 
 function aboutPage() {
@@ -298,6 +298,7 @@ ${row("Tools", `<dl class="tools">${(site.tools || []).map((g) => `<dt>${esc(g.g
 ${row("Languages", `<p>${site.languages.map(esc).join(", ")}</p>`)}
 ${row("Based in", `<p>${esc(site.location)}</p><p>${esc(site.work || "")}</p>`)}
 ${site.brands?.length ? row("Brands and collaborations", brandsList(L)) : ""}
+${site.artists ? row("Artists photographed", `<p>${esc(site.artists)}</p>`) : ""}
 </section>`;
   return layout({ depth: 1, title: "About", description: site.about[0], active: "about", body, canonical: "about/", jsonld: person });
 }

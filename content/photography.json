@@ -6,9 +6,22 @@
       "title": "Iran",
       "images": [
         "travel-12.webp",
+        "iran-2703.webp",
+        "iran-3221.webp",
+        "iran-0998.webp",
+        "iran-2573.webp",
+        "iran-2025.webp",
+        "iran-2847.webp",
+        "iran-1375.webp",
         "travel-11.webp",
-        "travel-10.webp"
-      ]
+        "iran-3179.webp",
+        "iran-2565.webp",
+        "travel-10.webp",
+        "iran-0325.webp",
+        "iran-2490.webp",
+        "iran-3746.webp"
+      ],
+      "note": "Taken in 2022, while filming a travel competition across the country for the agency Wander Expeditions."
     },
     {
       "slug": "live-music",
@@ -22,7 +35,8 @@
         "live-music-05.webp",
         "live-music-07.webp",
         "live-music-01.webp"
-      ]
+      ],
+      "note": "Artists photographed include Armin van Buuren, Arcángel, Jhayco, Omar Montes, Saiko, Juan Magán, Guitarricadelafuente, Lori Meyers and Miss Caffeina."
     },
     {
       "slug": "travel",
@@ -89,7 +103,19 @@
     "travel-08.webp": "Green fog in a pine forest",
     "travel-10.webp": "A woman waving from a stone terrace",
     "travel-11.webp": "Two silhouettes walking through a bazaar arch",
-    "travel-15.webp": "The Milky Way above a dark ridge"
+    "travel-15.webp": "The Milky Way above a dark ridge",
+    "iran-0325.webp": "A motorbike in the city at night",
+    "iran-0998.webp": "An old yellow car on a wet road",
+    "iran-1375.webp": "Village of ochre houses on a foggy hillside",
+    "iran-2025.webp": "A young woman in a patterned headscarf",
+    "iran-2490.webp": "A hand filling a glass of tea",
+    "iran-2565.webp": "A shopkeeper under red neon signs",
+    "iran-2573.webp": "A woman in a blue headscarf under brick arches",
+    "iran-2703.webp": "A man sitting in a patch of light on a mosque carpet",
+    "iran-2847.webp": "Carpet sellers under a vaulted brick bazaar",
+    "iran-3179.webp": "A man standing before a mountain hidden by dust",
+    "iran-3221.webp": "A man with crossed arms beside a yellow taxi",
+    "iran-3746.webp": "A street under awnings against the sun"
   },
   "cover": "travel-14.webp",
   "captions": {
@@ -113,6 +139,18 @@
     "travel-03.webp": "Algarve, 2023",
     "travel-04.webp": "Algarve, 2023",
     "travel-08.webp": "Madeira, 2024",
-    "travel-02.webp": "Florence, 2024"
+    "travel-02.webp": "Florence, 2024",
+    "iran-0325.webp": "A motorbike crossing the city at night. Iran, 2022",
+    "iran-0998.webp": "An old yellow car on a wet road. Iran, 2022",
+    "iran-1375.webp": "Masuleh under the fog. Iran, 2022",
+    "iran-2025.webp": "Portrait of a young woman. Iran, 2022",
+    "iran-2490.webp": "Tea from the samovar. Iran, 2022",
+    "iran-2565.webp": "A spice shop at the bazaar. Iran, 2022",
+    "iran-2573.webp": "Brick arches at a mosque. Iran, 2022",
+    "iran-2703.webp": "Morning light inside a mosque. Iran, 2022",
+    "iran-2847.webp": "Carpet sellers in a vaulted bazaar. Iran, 2022",
+    "iran-3179.webp": "A man looking into the dust. Iran, 2022",
+    "iran-3221.webp": "A man beside a yellow taxi. Iran, 2022",
+    "iran-3746.webp": "A covered street in the late sun. Iran, 2022"
   }
 }

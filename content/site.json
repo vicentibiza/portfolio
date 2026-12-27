@@ -27,41 +27,50 @@
   "ogImage": "images/luxury-wellness-resort/cover.webp",
   "brands": [
     {
-      "name": "Xiaomi",
-      "logo": "images/logos/xiaomi.svg",
-      "mono": false
+      "name": "Livo",
+      "logo": "images/logos/livo.svg",
+      "note": "In-house content creator and video producer. 2025–2026"
     },
     {
-      "name": "Livo",
-      "logo": "images/logos/livo.svg"
+      "name": "Xiaomi",
+      "logo": "images/logos/xiaomi.svg",
+      "mono": false,
+      "note": "Photographs taken with its new Leica camera phone, published by Xiaomi Portugal. Product collaboration, 2023"
     },
     {
       "name": "Skyscanner",
-      "logo": "images/logos/skyscanner.svg"
+      "logo": "images/logos/skyscanner.svg",
+      "note": "Filming in Barcelona: raw footage and social clips. 2024"
     },
     {
       "name": "Jose Cuervo",
-      "logo": "images/logos/jose-cuervo.svg"
+      "logo": "images/logos/jose-cuervo.svg",
+      "note": "Photo and video for a new tequila, over two nights in Valencia and Alicante"
     },
     {
       "name": "The Music Republic",
-      "logo": "images/logos/the-music-republic.png"
+      "logo": "images/logos/the-music-republic.png",
+      "note": "Festival de les Arts, as part of the festival’s photography team. 2022"
     },
     {
       "name": "Medusa",
-      "logo": "images/logos/medusa.svg"
+      "logo": "images/logos/medusa.svg",
+      "note": "Event coverage, including Medusa Beach Club"
     },
     {
       "name": "Wander Expeditions",
-      "logo": "images/logos/wander-expeditions.svg"
+      "logo": "images/logos/wander-expeditions.svg",
+      "note": "Camera and direction of a travel competition for social media, filmed across Iran. 2022"
     },
     {
       "name": "Dowylo",
-      "logo": "images/logos/dowylo.svg"
+      "logo": "images/logos/dowylo.svg",
+      "note": "Corporate events, festivals and live shows for this Madrid agency and production company"
     },
     {
       "name": "Amix",
-      "logo": "images/logos/amix.svg"
+      "logo": "images/logos/amix.svg",
+      "note": "Coverage of a corporate anniversary event, with Dowylo"
     }
   ],
   "capabilities": [
@@ -137,5 +146,6 @@
         "Google Analytics"
       ]
     }
-  ]
+  ],
+  "artists": "Armin van Buuren, Arcángel, Jhayco, Omar Montes, Saiko, Juan Magán, Guitarricadelafuente, Lori Meyers and Miss Caffeina"
 }

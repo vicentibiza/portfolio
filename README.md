@@ -46,7 +46,7 @@ Sube las imágenes a `images/nombre-del-proyecto/` (en GitHub: *Add file → Upl
 
 Después ejecuta `python3 tools/small-images.py`: crea en `images/_sm/` las copias ligeras para móvil. Si no lo haces, la web funciona igual, pero pesa más.
 
-En `content/photography.json`, `cover` es la foto que abre la página, `captions` el pie que sale al ampliar cada foto (`"travel-12.webp": "Kurdistan, Iran"`), `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
+En `content/photography.json`, `cover` es la foto que abre la página, `captions` el pie que sale al ampliar cada foto (`"travel-12.webp": "Kurdistan, Iran"`), `note` (en cada galería) la línea bajo el título, `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
 
 ## CV
 El PDF está en `files/CV_VicentIbiza.pdf` y se descarga desde la portada, About y Contact. El repositorio es público: no lleva teléfono. Se edita en `tools/cv/cv.html` y se genera con `node tools/cv/build.cjs`; ese archivo explica cómo sacar una copia con teléfono para enviar.

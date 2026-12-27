@@ -4,11 +4,11 @@
   "featured": true,
   "title": "The People Behind Care",
   "subtitle": "Social-first storytelling, brand campaigns and multidisciplinary creative production for a growing health-tech startup.",
-  "did": "I ran the content end to end: planning, production, publishing and community management, coordinating external creatives when needed.",
+  "did": "Everything audiovisual in the company: social content end to end, product and testimonial videos for B2B, Meta ads, and the visuals for in-app and newsletter campaigns. I also commissioned the brand film and supervised the agency that produced it.",
   "brand": "Livo",
   "sector": "Healthcare tech",
   "role": "Content Creator & Video Producer",
-  "format": "Social content & campaigns",
+  "format": "Social, B2B video, ads & a brand film",
   "year": "2025–2026",
   "label": "In-house",
   "tags": [
@@ -18,7 +18,14 @@
   ],
   "metric": "10M+ social views",
   "cover": "images/livo-health/cover.webp",
-  "videos": [],
+  "videos": [
+    {
+      "type": "mp4",
+      "src": "media/livo-brand-film.mp4",
+      "poster": "media/livo-brand-film.webp",
+      "caption": "Brand film"
+    }
+  ],
   "results": [
     {
       "value": "10M+",
@@ -79,7 +86,12 @@
       "caption": "Congress stand"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "role": "Brand film",
+      "name": "Produced by an external agency, commissioned and supervised by Vicent Ibiza"
+    }
+  ],
   "disclaimer": "Some productions involved external creative specialists coordinated by me; credit for their work belongs to them.",
   "galleryTitle": "Highlights",
   "socialTitle": "What people watched",

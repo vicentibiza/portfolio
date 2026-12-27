@@ -190,7 +190,8 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .charts .shot { background: #eee6d9; aspect-ratio: auto; padding: 14px; }
 .charts img { height: auto; }
-.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 30px 44px; }
+.logos { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 26px clamp(24px, 3vw, 48px); }
+.logos dd { color: #cfc5b7; }
 .logos img { width: auto; filter: grayscale(1) brightness(0) invert(.86); }
 .note { padding: clamp(50px, 6vw, 90px) var(--p) 0; font-size: 15px; max-width: 46em; }
 .nxt { position: relative; display: block; height: 62svh; margin: clamp(70px, 9vw, 150px) var(--p) 0; overflow: hidden; }
