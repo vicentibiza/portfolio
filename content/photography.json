@@ -13,6 +13,7 @@
         "iran-2025.webp",
         "iran-2847.webp",
         "iran-1375.webp",
+        "iran-9773.webp",
         "travel-11.webp",
         "iran-3179.webp",
         "iran-2565.webp",
@@ -115,7 +116,8 @@
     "iran-2847.webp": "Carpet sellers under a vaulted brick bazaar",
     "iran-3179.webp": "A man standing before a mountain hidden by dust",
     "iran-3221.webp": "A man with crossed arms beside a yellow taxi",
-    "iran-3746.webp": "A street under awnings against the sun"
+    "iran-3746.webp": "A street under awnings against the sun",
+    "iran-9773.webp": "Children in patterned headscarves sitting together on a pavement"
   },
   "cover": "travel-14.webp",
   "captions": {
@@ -147,10 +149,11 @@
     "iran-2490.webp": "Tea from the samovar. Iran, 2022",
     "iran-2565.webp": "A spice shop at the bazaar. Iran, 2022",
     "iran-2573.webp": "Brick arches at a mosque. Iran, 2022",
-    "iran-2703.webp": "Morning light inside a mosque. Iran, 2022",
-    "iran-2847.webp": "Carpet sellers in a vaulted bazaar. Iran, 2022",
+    "iran-2703.webp": "Morning light in the Blue Mosque. Tabriz, Iran, 2022",
+    "iran-2847.webp": "Carpet sellers in the bazaar of Tabriz. Iran, 2022",
     "iran-3179.webp": "A man looking into the dust. Iran, 2022",
     "iran-3221.webp": "A man beside a yellow taxi. Iran, 2022",
-    "iran-3746.webp": "A covered street in the late sun. Iran, 2022"
+    "iran-3746.webp": "A covered street in the late sun. Iran, 2022",
+    "iran-9773.webp": "Children on the pavement of a busy street. Iran, 2022"
   }
 }
