@@ -4,7 +4,7 @@
   "featured": true,
   "title": "Ibiza by Camper",
   "subtitle": "A vertical film and a photo series about three days around Ibiza in a campervan, made to feel lived rather than staged.",
-  "did": "Everything: the idea, the camera, the photographs, the edit and the grade.",
+  "did": "The idea, the direction, the photographs, the edit and the grade, and most of the camera work.",
   "from": "Spec film for a campervan host",
   "brand": "Independent campervan host",
   "spec": true,
@@ -52,10 +52,6 @@
   ],
   "gallery": [
     {
-      "src": "images/ibiza-camper/photo-01.webp",
-      "caption": ""
-    },
-    {
       "src": "images/ibiza-camper/photo-02.webp",
       "caption": ""
     },
@@ -64,15 +60,7 @@
       "caption": ""
     },
     {
-      "src": "images/ibiza-camper/photo-05.webp",
-      "caption": ""
-    },
-    {
       "src": "images/ibiza-camper/photo-07.webp",
-      "caption": ""
-    },
-    {
-      "src": "images/ibiza-camper/photo-04.webp",
       "caption": ""
     },
     {
@@ -80,15 +68,15 @@
       "caption": ""
     },
     {
+      "src": "images/ibiza-camper/photo-05.webp",
+      "caption": ""
+    },
+    {
       "src": "images/ibiza-camper/photo-09.webp",
       "caption": ""
     },
     {
-      "src": "images/ibiza-camper/photo-06.webp",
-      "caption": ""
-    },
-    {
-      "src": "images/ibiza-camper/photo-10.webp",
+      "src": "images/ibiza-camper/photo-01.webp",
       "caption": ""
     }
   ],
