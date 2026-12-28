@@ -164,5 +164,28 @@
       "detail": "Instagram reel · 7.2K likes, 772 comments"
     }
   ],
-  "side": true
+  "side": true,
+  "clipsFirst": true,
+  "clipsTitle": "Filmed for Livo",
+  "clipsIntro": "Street interviews and quizzes I filmed and edited for Livo's channels. In Spanish.",
+  "clips": [
+    {
+      "type": "mp4",
+      "src": "media/livo/retired-nurse.mp4",
+      "poster": "media/livo/retired-nurse.webp",
+      "caption": "A retired nurse has a message for the new ones"
+    },
+    {
+      "type": "mp4",
+      "src": "media/livo/ibuprofen.mp4",
+      "poster": "media/livo/ibuprofen.webp",
+      "caption": "Ibuprofen or paracetamol? 138K views on TikTok"
+    },
+    {
+      "type": "mp4",
+      "src": "media/livo/needle-quiz.mp4",
+      "poster": "media/livo/needle-quiz.webp",
+      "caption": "Needle quiz with nursing students. 56K views on TikTok"
+    }
+  ]
 }
