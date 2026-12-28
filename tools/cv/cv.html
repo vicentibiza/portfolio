@@ -20,8 +20,8 @@ h2 { font-size: 8.9pt; font-weight: 600; }
 h3 { font-size: 10pt; font-weight: 600; line-height: 1.3; }
 h3 span { font-weight: 430; color: #6b6257; }
 ul { list-style: none; margin-top: .8mm; }
-li { padding-left: 3.6mm; position: relative; margin-top: .6mm; }
-li::before { content: ""; position: absolute; left: 0; top: .66em; width: 1.7mm; height: .25mm; background: #6b6257; }
+li { padding-left: 3.6mm; margin-top: .6mm; } /* no "position" here: it would send the bullets to the end of the PDF text */
+li::before { content: ""; display: inline-block; vertical-align: .27em; width: 1.7mm; height: .25mm; margin: 0 1.9mm 0 -3.6mm; background: #6b6257; }
 b { font-weight: 600; }
 .full { grid-column: 2; }
 .w { display: grid; grid-template-columns: 1fr 11mm; gap: .7mm 5mm; }
@@ -52,7 +52,7 @@ b { font-weight: 600; }
 <li><b>The Island Unfolds</b>, spec film for Dacia shot in Madeira (2024): producer and assistant director, crew and cast of five.</li></ul></div></section>
 <section><h2>Skills</h2><p>Creative direction, audiovisual production, generative AI production, video editing and post-production, motion graphics, photography, brand content and social, content strategy</p></section>
 <section><h2>Tools</h2><dl class="k"><dt>Generative AI</dt><dd>Higgsfield, Google Flow &amp; AI Studio, Magnific, ElevenLabs, ChatGPT, Midjourney</dd><dt>AI systems</dt><dd>Claude, Claude Code</dd><dt>Post and design</dt><dd>Premiere Pro, DaVinci Resolve, CapCut, Photoshop, Lightroom, Figma</dd><dt>Social and analytics</dt><dd>Meta Business Suite, TikTok Studio, Metricool, Buffer, Google Analytics</dd></dl></section>
-<section><h2>Languages</h2><p>Spanish and Catalan (native), English (C1), French (B1)</p>
-<h2>Education</h2><p>Máster RBG Audiovisual, RBG Escuela / Rubén Guo. Professional online training, 2021–2022</p>
-<h2>Working in Switzerland</h2><p>Spanish and EU citizen: EU/EFTA free movement applies. Available immediately, ideally in Lausanne or French-speaking Switzerland</p></section>
+<section><h2>Languages</h2><p>Spanish and Catalan (native), English (C1), French (A2, working towards B1)</p>
+<h2>Education</h2><p>Audiovisual production, RBG Escuela / Rubén Guo (online), 2021–2022. Spanish Bachillerato</p>
+<h2>Working in Switzerland</h2><p>Spanish and EU citizen: EU/EFTA free movement applies. Available immediately, ideally in Lausanne or French-speaking Switzerland. References available on request</p></section>
 </body></html>
