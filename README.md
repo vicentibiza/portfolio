@@ -40,7 +40,7 @@ Campos útiles:
 - `side: true`: en la portada se queda en el lateral; no pasa solo a ser el principal.
 - `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
 - `showFilms: true`: enseña los `videos` (mp4 con `poster`) en grande, debajo de la presentación.
-- `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `clipsFirst: true` los pone antes de las capturas.
+- `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `wide: true` en un clip es para uno horizontal, que ocupa todo el ancho. `clipsFirst: true` los pone antes de las capturas.
 - `posts`: publicaciones de redes como tarjetas con portada, visitas y enlace (`url`, `cover`, `views`, `title`, `detail`). Sustituyen a los recuadros incrustados de `social`.
 - `socialFirst: true`: para casos sin film; pone las publicaciones (`social`) justo después de las cifras.
 

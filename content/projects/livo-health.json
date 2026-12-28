@@ -167,8 +167,15 @@
   "side": true,
   "clipsFirst": true,
   "clipsTitle": "Filmed for Livo",
-  "clipsIntro": "Street interviews and quizzes I filmed and edited for Livo's channels. In Spanish.",
+  "clipsIntro": "A client testimonial for LinkedIn, and street interviews and quizzes for Instagram and TikTok. I filmed and edited them. In Spanish.",
   "clips": [
+    {
+      "type": "mp4",
+      "src": "media/livo/testimonial.mp4",
+      "poster": "media/livo/testimonial.webp",
+      "wide": true,
+      "caption": "B2B testimonial: Marisa Carretero, head of nursing professional development at Badalona Serveis Assistencials, on using Livo"
+    },
     {
       "type": "mp4",
       "src": "media/livo/retired-nurse.mp4",
