@@ -1,0 +1,105 @@
+{
+  "slug": "ibiza-by-camper",
+  "order": 6,
+  "featured": true,
+  "title": "Ibiza by Camper",
+  "subtitle": "A vertical film and a photo series about three days around Ibiza in a campervan, made to feel lived rather than staged.",
+  "did": "Everything: the idea, the camera, the photographs, the edit and the grade.",
+  "from": "Spec film for a campervan host",
+  "brand": "Independent campervan host",
+  "spec": true,
+  "sector": "Travel & hospitality",
+  "role": "Director, Camera & Editor",
+  "format": "Vertical film & photo series",
+  "year": "2024",
+  "label": "Spec ad",
+  "tags": [
+    "film",
+    "photo",
+    "social"
+  ],
+  "cover": "media/loops/ibiza.webp",
+  "videos": [
+    {
+      "type": "mp4",
+      "src": "media/ibiza-camper.mp4",
+      "poster": "media/loops/ibiza-m.webp",
+      "caption": ""
+    }
+  ],
+  "results": [],
+  "resultsNote": "",
+  "sections": [
+    {
+      "heading": "Idea",
+      "body": [
+        "We had rented a campervan for three days, and I asked the owner if I could film what the trip is really like, so that he could use it for his own listing.",
+        "No script and no set-ups: driving, cooking under the pines, swimming, walking through the towns and opening the back doors to watch the sun go down."
+      ]
+    },
+    {
+      "heading": "Approach",
+      "body": [
+        "I shot vertical from the start, with the film and the photographs sharing the same warm, soft light. The edit moves in short glimpses, the way you remember a trip."
+      ]
+    },
+    {
+      "heading": "Outcome",
+      "body": [
+        "The owner published the film and told me it helped him get more bookings."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "images/ibiza-camper/photo-01.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-02.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-03.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-05.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-07.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-04.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-08.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-09.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-06.webp",
+      "caption": ""
+    },
+    {
+      "src": "images/ibiza-camper/photo-10.webp",
+      "caption": ""
+    }
+  ],
+  "credits": [],
+  "disclaimer": "Self-initiated project, not a paid commission.",
+  "loop": {
+    "src": "media/loops/ibiza.mp4",
+    "poster": "media/loops/ibiza.webp",
+    "mobile": {
+      "src": "media/loops/ibiza-m.mp4",
+      "poster": "media/loops/ibiza-m.webp"
+    }
+  }
+}

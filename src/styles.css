@@ -35,10 +35,10 @@ strong { font-weight: 560; }
 
 /* Media that moves: a loop, or stills cut like film */
 .med { position: absolute; inset: 0; overflow: hidden; transition: opacity .5s, transform 1.2s var(--o); }
-.med > * { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 50%; }
+.med > * { width: 100%; height: 100%; object-fit: cover; }
 .med > picture { display: block; }
-.med > picture > img { width: 100%; height: 100%; object-fit: cover; object-position: inherit; }
-.med > video { position: absolute; inset: 0; transition: opacity .5s; }
+.med > picture > img { width: 100%; height: 100%; object-fit: cover; }
+.med > video { position: absolute; inset: 0; object-position: var(--fx, 50%) 50%; transition: opacity .5s; }
 .tile.sm video, .med.wait > video { opacity: 0; }
 .med > img { position: absolute; inset: 0; opacity: 0; }
 .med > img.on { opacity: 1; }
