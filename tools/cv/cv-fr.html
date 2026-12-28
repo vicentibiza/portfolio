@@ -20,8 +20,8 @@ h2 { font-size: 8.9pt; font-weight: 600; }
 h3 { font-size: 10pt; font-weight: 600; line-height: 1.3; }
 h3 span { font-weight: 430; color: #6b6257; }
 ul { list-style: none; margin-top: .8mm; }
-li { padding-left: 3.6mm; position: relative; margin-top: .6mm; }
-li::before { content: ""; position: absolute; left: 0; top: .66em; width: 1.7mm; height: .25mm; background: #6b6257; }
+li { padding-left: 3.6mm; margin-top: .6mm; } /* no "position" here: it would send the bullets to the end of the PDF text */
+li::before { content: ""; display: inline-block; vertical-align: .27em; width: 1.7mm; height: .25mm; margin: 0 1.9mm 0 -3.6mm; background: #6b6257; }
 b { font-weight: 600; }
 .full { grid-column: 2; }
 .w { display: grid; grid-template-columns: 1fr 11mm; gap: .7mm 5mm; }
@@ -52,7 +52,7 @@ b { font-weight: 600; }
 <li><b>The Island Unfolds</b>, spec film pour Dacia tourné à Madère (2024)&nbsp;: producteur et assistant réalisateur, équipe de cinq personnes, acteurs compris.</li></ul></div></section>
 <section><h2>Compétences</h2><p>Direction créative, production audiovisuelle, production avec IA générative, montage, postproduction, motion design, photographie, contenu de marque, réseaux sociaux, stratégie de contenu</p></section>
 <section><h2>Outils</h2><dl class="k"><dt>IA générative</dt><dd>Higgsfield, Google Flow &amp; AI Studio, Magnific, ElevenLabs, ChatGPT, Midjourney</dd><dt>Systèmes d’IA</dt><dd>Claude, Claude Code</dd><dt>Postprod et design</dt><dd>Premiere Pro, DaVinci Resolve, CapCut, Photoshop, Lightroom, Figma</dd><dt>Réseaux et données</dt><dd>Meta Business Suite, TikTok Studio, Metricool, Buffer, Google Analytics</dd></dl></section>
-<section><h2>Langues</h2><p>Espagnol et catalan (langues maternelles), anglais (C1), français (B1)</p>
-<h2>Formation</h2><p>Máster RBG Audiovisual, RBG Escuela / Rubén Guo. Formation en ligne, 2021–2022</p>
-<h2>Travailler en Suisse</h2><p>Citoyen espagnol (UE)&nbsp;: libre circulation des personnes (ALCP). Disponible immédiatement, de préférence à Lausanne ou ailleurs en Suisse romande</p></section>
+<section><h2>Langues</h2><p>Espagnol et catalan (langues maternelles), anglais (C1), français (A2, B1 en cours)</p>
+<h2>Formation</h2><p>Production audiovisuelle, RBG Escuela (en ligne), 2021–2022. Baccalauréat espagnol</p>
+<h2>Travailler en Suisse</h2><p>Citoyen espagnol (UE)&nbsp;: libre circulation des personnes (ALCP). Disponible immédiatement, de préférence à Lausanne ou ailleurs en Suisse romande. Références sur demande</p></section>
 </body></html>
