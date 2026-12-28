@@ -34,8 +34,8 @@ for p in pages:
 for q in sorted(used):
     if not os.path.isfile(q): print('MISSING',q);continue
     o=O+q[len(R+'/_site'):];os.makedirs(os.path.dirname(o),exist_ok=True)
-    if q.endswith('.mp4') and os.path.getsize(q)>5e6:
+    if q.endswith('.mp4') and os.path.getsize(q)>7e6:
         c=C+'/'+os.path.basename(q)
-        if not os.path.exists(c): subprocess.run(['ffmpeg','-v','error','-i',q,'-vf','scale=iw*2/3:-2','-c:v','libx264','-crf','25','-preset','medium','-c:a','aac','-b:a','128k','-movflags','+faststart',c],check=True)
+        if not os.path.exists(c): subprocess.run(['ffmpeg','-v','error','-i',q,'-vf','scale=trunc(iw/3)*2:-2','-c:v','libx264','-crf','25','-preset','medium','-c:a','aac','-b:a','128k','-movflags','+faststart',c],check=True)
         q=c
     shutil.copyfile(q,o)
