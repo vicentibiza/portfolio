@@ -135,7 +135,7 @@ function filmLink(v, i, L) {
 }
 
 // Imagen con botón de play que abre el vídeo en grande
-const playCard = (v, L, sizes = "310px") => `<a class="clip" href="${esc(asset(v.src, L))}" data-film="${esc(asset(v.src, L))}" data-kind="file" style="--r:${ratio(v.poster).toFixed(4)}" aria-label="Play ${esc(v.caption || "film")}">${img(v.poster, L, { sizes })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`;
+const playCard = (v, L, sizes = "310px") => `<a class="clip" href="${esc(asset(v.src, L))}" data-film="${esc(asset(v.src, L))}" data-kind="file" style="--r:${ratio(v.poster).toFixed(4)}${v.max ? `;--mw:${+v.max}px` : ""}" aria-label="Play ${esc(v.caption || "film")}">${img(v.poster, L, { sizes })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`;
 
 // ---------- plantilla común ----------
 function layout({ depth, title, description, image, active, body, canonical = "", noindex = false, cls = "", header, footer = true, jsonld }) {
@@ -238,7 +238,7 @@ function projectPage(p, i) {
   const results = p.results?.length ? `<section class="res"><dl>${p.results.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join("")}</dl>${p.resultsNote ? `<p class="soft">${esc(p.resultsNote)}</p>` : ""}</section>` : "";
   const story = p.sections?.length ? `<section class="story">${p.sections.map((s) => `<div><h2>${esc(s.heading)}</h2><div>${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>`).join("")}</section>` : "";
   const clips = p.clips?.length
-    ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure${c.wide ? ' class="w"' : ""}><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : playCard(c, L, c.wide ? "(max-aspect-ratio:1/1) 100vw, 940px" : undefined)}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
+    ? block(p.clipsTitle || "Social cuts", `<div class="clips">${p.clips.map((c) => `<figure${c.wide ? ' class="w"' : ""}><div>${c.type === "vimeo" ? `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(c.src))}?dnt=1" title="${esc(c.caption || "Video")}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : playCard(c, L, c.wide ? "(max-aspect-ratio:1/1) 100vw, 720px" : undefined)}</div>${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`, p.clipsIntro)
     : "";
   const films = p.showFilms ? `<section class="films" aria-label="Films">${p.videos.map((v) => `<figure style="--f:${ratio(v.poster).toFixed(4)}">${playCard(v, L, "(max-aspect-ratio:1/1) 100vw, 75vw")}<figcaption>${esc(v.caption || "")}</figcaption></figure>`).join("")}</section>` : "";
   const social = p.posts?.length
