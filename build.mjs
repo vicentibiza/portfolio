@@ -135,10 +135,10 @@ function filmLink(v, i, L) {
 }
 
 // Imagen con botón de play que abre el vídeo en grande
-const playCard = (v, L, sizes = "310px") => `<a class="clip" href="${esc(asset(v.src, L))}" data-film="${esc(asset(v.src, L))}" data-kind="file" style="--r:${ratio(v.poster).toFixed(4)}${v.max ? `;--mw:${+v.max}px` : ""}" aria-label="Play ${esc(v.caption || "film")}">${img(v.poster, L, { sizes })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`;
+const playCard = (v, L, sizes = "310px") => `<a class="clip" href="${esc(asset(v.src, L))}" data-film="${esc(asset(v.src, L))}" data-kind="file" style="--r:${ratio(v.poster).toFixed(4)}${v.max ? `;--mw:${+v.max}px` : ""}"${v.subs ? ` data-vtt="${esc(asset(v.subs, L))}"` : ""} aria-label="Play ${esc(v.caption || "film")}">${img(v.poster, L, { sizes })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`;
 
 // ---------- plantilla común ----------
-function layout({ depth, title, description, image, active, body, canonical = "", noindex = false, cls = "", header, footer = true, jsonld }) {
+function layout({ depth, title, description, image, active, body, canonical = "", noindex = false, cls = "", close = false, footer = true, jsonld }) {
   const L = makeLink(depth);
   const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
   const desc = description || site.intro;
@@ -175,7 +175,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
-${header || `<header class="bar${cls.includes("case") ? " cb" : ""}"><div><a class="me" href="${L("")}">${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}<span>${esc(site.status || "")}</span></p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>`}
+<header class="bar${cls.includes("case") ? " cb" : ""}"><div><a class="me" href="${L("")}"${close ? " data-close" : ""}>${esc(site.name)}</a>${active === "home" ? `<p>${esc(site.shortRole)}<span>${esc(site.status || "")}</span></p>` : ""}</div><nav aria-label="Main">${nav}</nav></header>
 <main id="main">
 ${body}
 </main>
@@ -248,7 +248,7 @@ function projectPage(p, i) {
     : "";
   const charts = p.charts?.length ? `<section class="blk charts">${p.charts.map((c) => `<figure><a class="shot" href="${esc(asset(c.src, L))}" data-lb data-cap="${esc(c.caption || "")}">${img(c.src, L, { alt: c.caption || "Results chart" })}</a><figcaption>${esc(c.caption || "")}</figcaption></figure>`).join("")}</section>` : "";
   const proc = (Array.isArray(p.process) ? p.process : p.process?.images?.length ? [p.process] : [])
-    .map((r) => `<figure class="proc">${wall(r.images.map((src) => ({ src, alt: "" })), L, { target: r.images.length > 3 ? 5.3 : 99, cls: "ps" })}${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ""}</figure>`)
+    .map((r) => `<figure class="proc">${wall(r.images.map((i) => (typeof i === "string" ? { src: i } : i)), L, { target: r.images.length > 3 ? 5.3 : 99, cls: "ps" })}${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ""}</figure>`)
     .join("");
   const gal = p.gallery || [];
   const alt = (g) => ({ ...g, alt: g.caption || `Frame from ${p.title}` });
@@ -269,11 +269,11 @@ ${charts}
 ${proc ? block("From reference to frame", proc) : ""}
 ${p.disclaimer ? `<p class="soft note">${esc(p.disclaimer)}</p>` : ""}
 </article>
+<section class="blk" aria-label="Contact"><p class="big">Tell me what you&#39;re working on.</p>${contactLinks(L)}</section>
 ${next.slug !== p.slug ? `<a class="nxt" data-id="${next.slug}" href="${L(`work/${next.slug}/`)}">${media({ ...next, stills: next.stills?.slice(0, 1) }, L, { lazy: true })}<span class="cap"><span><b>${esc(next.title)}</b><i>${esc(credit(next))}</i></span></span></a>` : ""}`;
-  const header = `<header class="bar cb"><div><a class="me" href="${L("")}">${esc(site.name)}</a></div><nav aria-label="Main"><a href="${L("work/")}">Work</a><a href="${L("")}" data-close>Close</a></nav></header>`;
   const og = `images/og/${p.slug}.jpg`;
   const jsonld = { "@context": "https://schema.org", "@type": "CreativeWork", name: p.title, description: p.subtitle, url: `${BASE}/work/${p.slug}/`, image: `${BASE}/${exists(og) ? og : p.cover}`, creator: { "@type": "Person", name: site.name, url: BASE + "/" } };
-  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, header, cls: "case", jsonld });
+  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, close: true, cls: p.bigTitle ? "case bt" : "case", jsonld });
 }
 
 function photographyPage() {

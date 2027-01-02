@@ -95,16 +95,31 @@
     {
       "caption": "Real product, never mock-ups: the live component on base360.ai → recorded as a 2880 px plate → choreographed to the voice.",
       "images": [
-        "images/base360/process-live.webp",
-        "images/base360/process-plate.webp",
-        "images/base360/process-final.webp"
+        {
+          "src": "images/base360/process-live.webp",
+          "alt": "The Base360 website with its product dashboard"
+        },
+        {
+          "src": "images/base360/process-plate.webp",
+          "alt": "Inbox screen recorded from the product, with a reply proposed by the AI"
+        },
+        {
+          "src": "images/base360/process-final.webp",
+          "alt": "Final frame: the list of guest conversations"
+        }
       ]
     },
     {
       "caption": "The motion engine: each chapter is a web page coded with Claude, rendered in Chrome and edited as separate layers in DaVinci Resolve.",
       "images": [
-        "images/base360/process-engine.webp",
-        "images/base360/process-davinci.webp"
+        {
+          "src": "images/base360/process-engine.webp",
+          "alt": "A chapter of the film as a web page, next to its code"
+        },
+        {
+          "src": "images/base360/process-davinci.webp",
+          "alt": "The film’s timeline in DaVinci Resolve"
+        }
       ]
     }
   ],

@@ -45,7 +45,7 @@
       "heading": "Process",
       "body": [
         "Raw volcanic textures against luminous blues and organic underwater detail. Naturalistic light, restrained camera movement and deliberate pacing, with product moments built into the character's actions. The film moves from anticipation to a quieter, contemplative ending.",
-        "I developed the concept, references and shot-by-shot sequence before editing. Tools: Nano Banana Pro for reference development, Higgsfield and Seedance for video generation, then traditional post. The hardest part was continuity across the diver, the watch, the coastline and the underwater world."
+        "I developed the concept, references and shot-by-shot sequence before editing. Tools: Higgsfield for video generation, then traditional post. The hardest part was continuity across the diver, the watch, the coastline and the underwater world."
       ]
     }
   ],
@@ -85,12 +85,30 @@
   "process": {
     "caption": "Reference sheets (top) for the diver, the watch and the reef, built before generation to hold continuity across every shot (bottom).",
     "images": [
-      "images/seiko-prospex/process-model-reference.webp",
-      "images/seiko-prospex/process-product-reference.webp",
-      "images/seiko-prospex/process-coralreef-reference.webp",
-      "images/seiko-prospex/process-model-result.webp",
-      "images/seiko-prospex/process-product-result.webp",
-      "images/seiko-prospex/process-coralreef-result.webp"
+      {
+        "src": "images/seiko-prospex/process-model-reference.webp",
+        "alt": "Reference sheet of the diver: full body from four sides and three close-ups"
+      },
+      {
+        "src": "images/seiko-prospex/process-product-reference.webp",
+        "alt": "Reference sheet of the watch: front, sides, back and three close-ups"
+      },
+      {
+        "src": "images/seiko-prospex/process-coralreef-reference.webp",
+        "alt": "Reference sheet of the reef: seven views of the coral"
+      },
+      {
+        "src": "images/seiko-prospex/process-model-result.webp",
+        "alt": "Final frame: the diver looks at the camera"
+      },
+      {
+        "src": "images/seiko-prospex/process-product-result.webp",
+        "alt": "Final frame: the watch on the diver’s wrist"
+      },
+      {
+        "src": "images/seiko-prospex/process-coralreef-result.webp",
+        "alt": "Final frame: the coral reef under the surface"
+      }
     ]
   },
   "loop": {

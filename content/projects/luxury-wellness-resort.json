@@ -93,27 +93,50 @@
   "disclaimer": "Concept campaign created as part of a recruitment exercise. Any recognisable public-figure likenesses are used only as fictional creative references and imply no endorsement, participation or affiliation.",
   "process": [
     {
-      "caption": "Real location → AI environment sheet → final frame. The cooking studio keeps its stained glass, workstation layout and dark stone surfaces.",
+      "caption": "AI environment sheet → final frame. The cooking studio keeps its stained glass, workstation layout and dark stone surfaces from every angle.",
       "images": [
-        "images/luxury-wellness-resort/process-kitchen-real.webp",
-        "images/luxury-wellness-resort/process-kitchen-sheet.webp",
-        "images/luxury-wellness-resort/frame-04.webp"
+        {
+          "src": "images/luxury-wellness-resort/process-kitchen-sheet.webp",
+          "alt": "Environment sheet of the cooking studio: seven angles and details"
+        },
+        {
+          "src": "images/luxury-wellness-resort/frame-04.webp",
+          "alt": "Final frame: the lead character cooks beside the chef"
+        }
       ]
     },
     {
       "caption": "Lead character: one reference sheet per outfit (home, business, spa), so the face and wardrobe stay identical in every scene.",
       "images": [
-        "images/luxury-wellness-resort/process-lead-homeoutfit-sheet.webp",
-        "images/luxury-wellness-resort/process-lead-suit-sheet.webp",
-        "images/luxury-wellness-resort/process-lead-swim-sheet.webp"
+        {
+          "src": "images/luxury-wellness-resort/process-lead-homeoutfit-sheet.webp",
+          "alt": "Reference sheet of the lead character in her home outfit"
+        },
+        {
+          "src": "images/luxury-wellness-resort/process-lead-suit-sheet.webp",
+          "alt": "Reference sheet of the lead character in a green suit"
+        },
+        {
+          "src": "images/luxury-wellness-resort/process-lead-swim-sheet.webp",
+          "alt": "Reference sheet of the lead character in a swimsuit"
+        }
       ]
     },
     {
       "caption": "Supporting cast sheets (chef and receptionist) and the reception scene they feed into.",
       "images": [
-        "images/luxury-wellness-resort/process-chef-sheet.webp",
-        "images/luxury-wellness-resort/process-receptionist-sheet.webp",
-        "images/luxury-wellness-resort/frame-03.webp"
+        {
+          "src": "images/luxury-wellness-resort/process-chef-sheet.webp",
+          "alt": "Reference sheet of the chef"
+        },
+        {
+          "src": "images/luxury-wellness-resort/process-receptionist-sheet.webp",
+          "alt": "Reference sheet of the receptionist"
+        },
+        {
+          "src": "images/luxury-wellness-resort/frame-03.webp",
+          "alt": "Final frame: the lead character at the reception desk"
+        }
       ]
     }
   ],
