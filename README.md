@@ -42,7 +42,7 @@ Campos útiles:
 - `shade: true`: oscurece más el pie de la imagen del caso en móvil, para vídeos con letras que pasan por detrás del título.
 - `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
 - `showFilms: true`: enseña los `videos` (mp4 con `poster`) en grande, debajo de la presentación.
-- `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `wide: true` en un clip es para uno horizontal. `max` limita el ancho en píxeles al abrirlo, para vídeos de poca resolución. `clipsFirst: true` los pone antes de las capturas. `subs` es el archivo de subtítulos en inglés (`media/…/nombre.en.vtt`); salen al abrir el vídeo. Se edita como texto: cada frase lleva su hora de entrada y salida. En los verticales, líneas de 30 letras como mucho, porque no se parten solas.
+- `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `wide: true` en un clip es para uno horizontal. `max` limita el ancho en píxeles al abrirlo, para vídeos de poca resolución. `clipsFirst: true` los pone antes de las capturas.
 - `process`: imágenes de «From reference to frame». Cada una, `{ "src": "…", "alt": "qué se ve, en inglés" }`.
 - `posts`: publicaciones de redes como tarjetas con portada, visitas y enlace (`url`, `cover`, `views`, `title`, `detail`). Sustituyen a los recuadros incrustados de `social`.
 - `socialFirst: true`: para casos sin film; pone las publicaciones (`social`) justo después de las cifras.
