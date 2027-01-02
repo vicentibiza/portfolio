@@ -135,7 +135,7 @@ function filmLink(v, i, L) {
 }
 
 // Imagen con botón de play que abre el vídeo en grande
-const playCard = (v, L, sizes = "310px") => `<a class="clip" href="${esc(asset(v.src, L))}" data-film="${esc(asset(v.src, L))}" data-kind="file" style="--r:${ratio(v.poster).toFixed(4)}${v.max ? `;--mw:${+v.max}px` : ""}"${v.subs ? ` data-vtt="${esc(asset(v.subs, L))}"` : ""} aria-label="Play ${esc(v.caption || "film")}">${img(v.poster, L, { sizes })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`;
+const playCard = (v, L, sizes = "310px") => `<a class="clip" href="${esc(asset(v.src, L))}" data-film="${esc(asset(v.src, L))}" data-kind="file" style="--r:${ratio(v.poster).toFixed(4)}${v.max ? `;--mw:${+v.max}px` : ""}" aria-label="Play ${esc(v.caption || "film")}">${img(v.poster, L, { sizes })}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a>`;
 
 // ---------- plantilla común ----------
 function layout({ depth, title, description, image, active, body, canonical = "", noindex = false, cls = "", close = false, footer = true, jsonld }) {

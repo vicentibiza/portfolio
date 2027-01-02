@@ -151,7 +151,6 @@
     d.innerHTML = '<div class="bar"><button data-q="0">Close</button></div><div class="scr"></div>';
     const v = document.createElement(embed ? "iframe" : "video");
     if (embed) { v.allow = "autoplay; fullscreen; picture-in-picture"; v.title = "Film"; } else { v.controls = v.playsInline = true; }
-    if (a.dataset.vtt) { const t = document.createElement("track"); t.kind = "subtitles"; t.srclang = "en"; t.label = "English"; t.default = true; t.src = a.dataset.vtt; v.append(t); }
     v.src = a.dataset.film; ["--r", "--mw"].forEach((k) => v.style.setProperty(k, a.style.getPropertyValue(k)));
     $(".scr", d).append(v);
     d.addEventListener("close", () => d.remove());
