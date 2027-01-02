@@ -26,18 +26,27 @@ build.mjs              ← genera la web (no hace falta tocarlo)
 3. Rellena los campos. Cambia `"draft": true` a `false` (o bórralo) cuando quieras que se vea.
 4. *Commit changes*. En un par de minutos está publicado.
 
+La portada es un proyector: una sala oscura donde un haz de luz lleva cada trabajo a la pantalla, y al bajar la película pasa al siguiente. Salen los trabajos con `featured: true` y, al final, Photography. El orden lo da `homeOrder` en `content/site.json` (lista de nombres de archivo sin `.json`); los que no estén en la lista van detrás. La frase de la portada es `homeAbout`. Debajo hay una lista con todos los trabajos, que se genera sola.
+
+El proyector que se ve en la portada es un modelo 3D hecho con código en Blender (`tools/projector/projector.py`) y guardado como cinco imágenes en `media/projector/`: el cuerpo iluminado por la sala, por la pantalla y por su propia lámpara, y las bobinas en doce posiciones de giro. La página suma esas luces en directo con el color del vídeo que se proyecta. La sala (suelo, paredes, techo) se calcula en la propia página. Si falta `media/projector/kit.json`, la portada funciona igual, solo con el haz. Para volver a generarlo hace falta Python con el paquete `bpy` (Blender; solo para esta herramienta, la web no lo usa):
+
+```
+SPP=160 SCALE=2 python tools/projector/projector.py final renders
+python tools/projector/pack.py renders media/projector
+```
+
 Campos útiles:
-- `order`: posición (1 = primero). `featured: true` = aparece en la portada.
+- `order`: posición (1 = primero). `featured: true` = aparece en la portada. Un trabajo de portada necesita `loop`.
 - `tags`: `film`, `genai`, `social`, `photo` → alimentan los filtros de /work.
 - `label`: Spec ad, In-house, Concept… Solo cambia la ficha del caso; no se ve en la portada.
-- `loop`: vídeo corto, sin sonido, que se mueve en la portada y abre el caso: `{ "src": "media/loops/nombre.mp4", "poster": "media/loops/nombre.webp" }`. 8–12 s, 1440 px de ancho, menos de 4 MB.
-  Para móvil, dentro de `loop` puedes añadir una versión vertical (810×1440): `"mobile": { "src": "…-m.mp4", "poster": "…-m.webp" }`. El `poster` es la portada fija del trabajo (1440×810, no hace falta que salga en el vídeo): se ve en el lateral de la portada y en Work.
+- `loop`: vídeo corto, sin sonido, que se proyecta en la portada y abre el caso: `{ "src": "media/loops/nombre.mp4", "poster": "media/loops/nombre.webp" }`. 8–12 s, 1440 px de ancho, menos de 4 MB.
+  Para móvil, dentro de `loop` puedes añadir una versión vertical (810×1440): `"mobile": { "src": "…-m.mp4", "poster": "…-m.webp" }`. El `poster` es la portada fija del trabajo (1440×810, no hace falta que salga en el vídeo): se ve en la portada mientras carga el vídeo y en Work.
 - `loop.focus`: qué lado se conserva cuando el vídeo se recorta (`"0%"` izquierda, `"100%"` derecha; centro si no se pone).
 - `stills`: si no hay `loop`, lista de 3–5 fotogramas que se van cortando solos.
 - `videos`: `type` puede ser `vimeo`, `youtube` o `mp4`.
 - `spec: true`: el trabajo no fue un encargo; pone "Spec film for…" en la portada, en Work y en el caso.
 - `from`: texto que sustituye a la marca en la portada, Work y el caso, por ejemplo "Selection test for Base360".
-- `side: true`: en la portada se queda en el lateral; no pasa solo a ser el principal.
+- `homeCredit`: crédito que se lee en la portada junto al nombre cuando el vídeo que se proyecta lo hizo otro equipo, por ejemplo "Film produced by Universe Pixel Studio".
 - `lead: true`: el trabajo que manda en Work; sale primero y más grande. Solo en uno. No cambia la portada.
 - `shade: true`: oscurece más el pie de la imagen del caso en móvil, para vídeos con letras que pasan por detrás del título.
 - `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
@@ -52,7 +61,7 @@ Sube las imágenes a `images/nombre-del-proyecto/` (en GitHub: *Add file → Upl
 
 Después ejecuta `python3 tools/small-images.py`: crea en `images/_sm/` las copias ligeras para móvil. Si no lo haces, la web funciona igual, pero pesa más.
 
-En `content/photography.json`, `cover` es la foto que abre la página, `captions` el pie que sale al ampliar cada foto (`"travel-12.webp": "Kurdistan, Iran"`), `note` (en cada galería) la línea bajo el título, `home` son las fotos de la portada, `tile` las que se mueven en el escenario y `alt` la descripción de cada una.
+En `content/photography.json`, `cover` es la foto que abre la página, `captions` el pie que sale al ampliar cada foto (`"travel-12.webp": "Kurdistan, Iran"`), `note` (en cada galería) la línea bajo el título, `home` son las fotos de la portada (las cinco primeras apaisadas pasan también por el proyector, y las cinco primeras verticales en el móvil), `tile` las que se mueven en la tarjeta de Work y `alt` la descripción de cada una.
 
 ## CV
 El PDF está en `files/CV_VicentIbiza.pdf` y se descarga desde la portada, About y Contact. El repositorio es público: no lleva teléfono. Hay versión en francés (`CV_VicentIbiza_FR.pdf`, de `tools/cv/cv-fr.html`): si cambias uno, cambia el otro. Se edita en `tools/cv/cv.html` y se genera con `node tools/cv/build.cjs`; ese archivo explica cómo sacar una copia con teléfono para enviar.

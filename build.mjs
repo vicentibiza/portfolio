@@ -193,19 +193,33 @@ const photoTile = { slug: "photography", title: "Photography", brand: "Live musi
 
 function home() {
   const L = makeLink(0);
-  const list = [...projects.filter((p) => p.featured), photoTile];
-  const tiles = list
-    .map((p, i) => `<a class="tile ${i ? "sm" : "lead"}" style="--s:${i}" data-id="${p.slug}"${p.side ? " data-side" : ""} href="${L(p === photoTile ? "photography/" : `work/${p.slug}/`)}">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 60vw, 80vw", still: i > 0 })}<span class="cap"><span><b>${esc(p.title)}</b><i>${esc(p.role ? credit(p) : p.brand)}</i></span></span></a>`)
-    .join("\n");
+  // homeOrder (site.json): el orden en que pasan por el proyector; los demás destacados van detrás
+  const at = (p) => { const i = (site.homeOrder || []).indexOf(p.slug); return i < 0 ? 99 : i; };
+  const list = [...projects.filter((p) => p.featured).sort((x, y) => at(x) - at(y)), photoTile];
+  const to = (p) => L(p === photoTile ? "photography/" : `work/${p.slug}/`), by = (p) => (p.role ? p.from || (p.spec ? "Spec film for " : "") + p.brand : p.brand) + (p.homeCredit ? `. ${p.homeCredit}` : ""); // homeCredit: quién hizo el vídeo que sale en la portada, si no fue Vicent
+  // Las fotos pasan enteras: las apaisadas en pantallas anchas y las verticales en el móvil
+  const pics = photos(photo.home).map((p) => p.src), wide = pics.filter((s) => ratio(s) > 1).slice(0, 5), tall = pics.filter((s) => ratio(s) < 1).slice(0, 5);
+  const small = (s) => { const sm = s.replace(/^images\//, "images/_sm/"); return exists(sm) ? sm : s; };
+  const data = (p) => {
+    const a = (k, v) => (v ? ` data-${k}="${esc(v)}"` : ""), m = p.loop?.mobile;
+    if (p === photoTile) return a("s", wide.map((s) => L(s)).join("|")) + a("sm", tall.map((s) => L(small(s))).join("|"));
+    if (!p.loop?.src) throw new Error(`${p.slug}: un trabajo de portada necesita "loop"`);
+    return a("v", asset(p.loop.src, L)) + a("p", asset(p.loop.poster, L)) + a("vm", asset(m?.src, L)) + a("pm", asset(m?.poster, L));
+  };
+  const names = list.map((p, i) => `<button type="button"${i ? "" : ' aria-current="true"'} data-u="${to(p)}" data-t="${esc(p.title)}"${data(p)}><b>${esc(p.title)}</b><span><i>${esc(by(p))}</i></span></button>`).join("");
+  const rows = list.map((p) => `<a href="${to(p)}"><b>${esc(p.title)}</b><span>${esc(by(p))}</span></a>`).join("\n");
+  // El proyector renderizado (tools/projector): cinco imágenes y sus medidas
+  const K = "media/projector/", kit = exists(K + "kit.json") ? ` data-k="${["body-room", "body-screen", "body-lamp", "reels-room", "reels-screen"].map((n) => L(`${K}${n}.webp`)).join("|")}" data-m="${esc(fs.readFileSync(path.join(ROOT, K, "kit.json"), "utf8"))}"` : "";
+  const first = list[0], say = `<p class="big">${esc(site.homeAbout)}</p>`;
   const body = `<h1 class="vh">${esc(site.name)}, ${esc(site.shortRole.toLowerCase())}</h1>
-<section class="stage" aria-label="Work" style="--n:${list.length - 1}">
-${tiles}
-<button class="pz" hidden aria-label="Pause moving images"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button>
-</section>
-<p class="st">${esc(site.shortRole)}. ${esc(site.status || "")}</p>
+<section class="hz" aria-label="Selected work" style="--n:${list.length - 1}"${kit}><div class="hzpin"><canvas aria-hidden="true"></canvas><img class="fb" src="${esc(asset(first.loop.poster, L))}" alt=""><a class="open" href="${to(first)}" aria-label="See the work: ${esc(first.title)}"></a>
+<div class="hznames" role="group" aria-label="Choose a work">${names}</div>
+<div class="hzfoot">${say}<div class="r"><a href="mailto:${site.email}">${site.email}</a><a class="see" href="${to(first)}">See this work</a><button class="stop" type="button">Pause</button></div></div></div></section>
+<div class="hzsay">${say}</div>
+<section class="sec list" aria-label="All work">${rows}</section>
 <section class="sec" aria-label="Photographs">${wall(photos(photo.home), L, { target: 4.4, cls: "tight" })}</section>
 <section class="sec about"><div class="pic rise">${img(site.portrait, L, { alt: `Portrait of ${site.name}`, sizes: "(max-aspect-ratio:1/1) 100vw, 45vw" })}</div>
-<div><p class="big">${esc(site.homeAbout)}</p><p class="soft">${esc(site.location)}</p>${contactLinks(L)}</div></section>`;
+<div><p class="big">${esc(site.about[0])}</p><p class="soft">${esc(site.location)}</p>${contactLinks(L)}</div></section>`;
   return layout({ depth: 0, body, active: "home", cls: "home", jsonld: person });
 }
 
