@@ -136,7 +136,7 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .ht { position: absolute; inset: auto 0 0; padding: 120px var(--p) 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; background: linear-gradient(transparent, rgba(14, 10, 7, .74)); line-height: 1.35; }
 .ht > div:first-child { padding-bottom: 9px; }
 .ht h1 { font-weight: 560; }
-.bt .ht h1 { font-size: clamp(30px, 3.1vw, 50px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 6px; }
+.case:not(.photo) .ht h1 { font-size: clamp(30px, 3.1vw, 50px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 6px; }
 .ht p { color: #d5cabb; }
 .ht .lk { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: rgba(255, 255, 255, .5); }
 .ht .lk:hover { text-decoration-color: #fff; }

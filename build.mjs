@@ -274,7 +274,7 @@ ${p.disclaimer ? `<p class="soft note">${esc(p.disclaimer)}</p>` : ""}
 ${next.slug !== p.slug ? `<a class="nxt" data-id="${next.slug}" href="${L(`work/${next.slug}/`)}">${media({ ...next, stills: next.stills?.slice(0, 1) }, L, { lazy: true })}<span class="cap"><span><b>${esc(next.title)}</b><i>${esc(credit(next))}</i></span></span></a>` : ""}`;
   const og = `images/og/${p.slug}.jpg`;
   const jsonld = { "@context": "https://schema.org", "@type": "CreativeWork", name: p.title, description: p.subtitle, url: `${BASE}/work/${p.slug}/`, image: `${BASE}/${exists(og) ? og : p.cover}`, creator: { "@type": "Person", name: site.name, url: BASE + "/" } };
-  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, close: true, cls: `case${p.bigTitle ? " bt" : ""}${p.shade ? " sh" : ""}`, jsonld });
+  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, close: true, cls: `case${p.shade ? " sh" : ""}`, jsonld });
 }
 
 function photographyPage() {
