@@ -46,49 +46,66 @@
   const VS = `#version 300 es
   in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
   const HEAD = `#version 300 es
-  precision highp float; out vec4 o; uniform sampler2D a, b; uniform vec4 F; uniform vec2 L, res, cur; uniform float px, f, on, time, amp, touch; uniform int ns;
-  const float GAP = .055;
-  // The strip in the gate: film a, a dark frame line, film b
-  vec3 strip(vec2 uv, float lod){ float y = uv.y + f * (1. + GAP); vec3 c = vec3(0.);
+  precision highp float; out vec4 o; uniform sampler2D a, b; uniform vec4 F; uniform vec2 L, res; uniform float px, f, on, time, wv; uniform int ns;
+  const float GAP = .055; const vec3 WARM = vec3(1., .93, .82);
+  // The strip in the gate: film a, a black frame line, film b
+  vec3 strip(vec2 uv, float lod){ float y = uv.y + wv + f * (1. + GAP); vec3 c = vec3(0.);
     if (y <= 1.) c = textureLod(a, vec2(uv.x, y), lod).rgb; else if (y >= 1. + GAP) c = textureLod(b, vec2(uv.x, y - 1. - GAP), lod).rgb; return c; }
-  float seg(vec2 p, vec2 a, vec2 b){ vec2 d = b - a; return length(p - a - d * clamp(dot(p - a, d) / dot(d, d), 0., 1.)); }
-  // A hand in the beam: a finger held where the pointer is throws its shadow on the screen
-  float hand(vec2 q, float s){ if (touch <= 0.) return 1.; const float D = .6; vec2 z = (q - L - (cur - L) / D) / (F.w / 720.);
-    float d = seg(z, vec2(0., 12.), vec2(30., 96.)) - 12.; d = min(d, seg(z, vec2(52., 128.), vec2(84., 150.)) - 34.); d = min(d, seg(z, vec2(74., 102.), vec2(108., 132.)) - 19.); d = min(d, seg(z, vec2(8., 132.), vec2(44., 158.)) - 11.); d = min(d, seg(z, vec2(86., 170.), vec2(250., 620.)) - 31.); return mix(1., smoothstep(-4., 6., d), step(D, s) * touch); }
   float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float noise(vec2 p){ vec2 i = floor(p), u = fract(p); u = u * u * (3. - 2. * u); return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), u.x), u.y); }
+  float fbm(vec2 p){ float v = 0., k = .5; for (int i = 0; i < 3; i++) { v += k * noise(p); p = p * 2.03 + 17.; k *= .5; } return v; }
   vec2 P(){ return vec2(gl_FragCoord.x, res.y * px - gl_FragCoord.y) / px; }`;
-  // The beam: every slice of the air between lens and screen carries the same picture, only smaller
+  // The beam: every slice of the air between lens and screen carries the same picture, only smaller, and the smoke in the room shows it
   const BEAM = HEAD + `
-  void main(){ vec2 p = P(); vec3 c = vec3(0.); const int M = 72; float Mf = float(ns); float j = hash(gl_FragCoord.xy + fract(time) * 61.);
-    for (int i = 0; i < M; i++) { if (i >= ns) break; float s = (float(i) + j) / Mf; s = .015 + .985 * s; vec2 q = L + (p - L) / s, uv = (q - F.xy) / F.zw;
-      vec2 e = smoothstep(vec2(-.012), vec2(.012), uv) * smoothstep(vec2(-.012), vec2(.012), 1. - uv); float in_ = e.x * e.y; if (in_ <= 0.) continue;
-      vec3 t = strip(clamp(uv, .002, .998), 3.4); t *= t;
-      float smoke = .3 + 2.1 * noise(p * .0065 / (.4 + s) + vec2(time * .05, -time * .035) + s * 3.1) * noise(p * .016 + vec2(-time * .04, time * .02) + s * 5.);
-      c += (t * 1.5 + .03) * in_ * smoke * hand(q, s) * (.95 / (s + .06)); }
-    c /= Mf;
+  void main(){ vec2 p = P(); vec3 c = vec3(0.); const int M = 64; float Mf = float(ns); float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy + fract(time * 7.) * 37., vec2(.06711056, .00583715))));
+    vec2 drift = vec2(time * .035, -time * .022); float warp = fbm(p * .006 + drift * .6);
+    for (int i = 0; i < M; i++) { if (i >= ns) break; float s = (float(i) + j) / Mf; s = .02 + .98 * s; vec2 q = L + (p - L) / s, uv = (q - F.xy) / F.zw;
+      float w = min(.16, .011 / s); vec2 e = smoothstep(vec2(-w), vec2(w), uv) * smoothstep(vec2(-w), vec2(w), 1. - uv); float in_ = e.x * e.y; if (in_ <= 0.) continue;
+      vec3 t = strip(clamp(uv, .002, .998), 3.6); t *= t;
+      float n = fbm(p * .0045 / (.45 + s) + drift + warp * .7 + s * 3.1), smoke = .12 + 2.8 * n * n;
+      c += (t * 1.5 + .025) * in_ * smoke * exp(-1.2 * (1. - s)) / (s + .22); }
+    c *= 1.9 / Mf;
+    // Light the screen throws back on the wall around it
     vec2 d = max(vec2(0.), abs(p - F.xy - F.zw * .5) - F.zw * .5); float g = length(d) / F.w; vec2 n = clamp((p - F.xy) / F.zw, .04, .96);
-    vec3 amb = strip(n, 7.5) * .6 + strip(mix(n, vec2(.5), .5), 8.5) * .4; amb *= amb; c += amb * .07 * exp(-g * 5.);
+    vec3 amb = strip(n, 7.5) * .6 + strip(mix(n, vec2(.5), .5), 8.5) * .4; amb *= amb; c += mix(amb, WARM * dot(amb, vec3(.3, .6, .1)), .25) * .05 / (1. + 34. * g * g);
     c = c * on; o = vec4(sqrt(1. - exp(-c * 1.5)), 1.); }`;
   const MAIN = HEAD + `
-  uniform sampler2D s; uniform float vel, bar; uniform vec4 N;
-  float dust(vec2 p, float k, float sp){ vec2 g = p / k + vec2(sin(time * .11 + k) * .7 + time * .03 * sp, -time * .05 * sp); vec2 i = floor(g), u = fract(g) - .5; float h = hash(i + k); vec2 w = vec2(h, hash(i + 7.3 + k)) * .7 - .35; float r = length(u - w) * k; return h > .62 ? smoothstep(1.5, .2, r) * (.5 + .5 * sin(time * (1. + h) + h * 40.)) : 0.; }
-  void main(){ vec2 p = P(), uv = (p - F.xy) / F.zw; vec3 bm = texture(s, gl_FragCoord.xy / (res * px)).rgb; bm *= bm;
-    vec2 h = F.zw * .5, d2 = abs(p - F.xy - h) - h + 2.5; float d = length(max(d2, 0.)) + min(max(d2.x, d2.y), 0.) - 2.5, m = 1. - smoothstep(-1., .8, d);
+  uniform sampler2D s; uniform float vel, bar, nk, rot, fy, sc; uniform vec4 N;
+  float box(vec2 p, vec2 c, vec2 h, float r){ vec2 q = abs(p - c) - h + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+  // Dust hangs in the room at three depths and only shows where the light catches it
+  float dust(vec2 p, float k, float r, float soft, float sp){ vec2 g = p / k + vec2(sin(time * .07 + k) * .3 + time * .012 * sp, -time * .02 * sp), i = floor(g), u = fract(g) - .5; float h = hash(i + k); if (h < .78) return 0.; vec2 w = vec2(h * 7.3, hash(i + 7.3 + k)); w = fract(w) * .7 - .35; return smoothstep(r, r * soft, length(u - w) * k); }
+  // A reel: a rim, a hub and three spokes, turning
+  float reel(vec2 z, vec2 c, float R, float ang){ vec2 q = z - c; float r = length(q), an = atan(q.y, q.x) + ang, spoke = abs(sin(an * 1.5)) * r - R * .11; float d = min(abs(r - R * .9) - R * .1, r - R * .26); d = min(d, max(spoke, r - R)); return d; }
+  // The projector from the side: lamp house, lens barrel, two reels, on the edge of a table
+  float proj(vec2 z){ float d = box(z, vec2(-92., 8.), vec2(44., 34.), 5.); d = min(d, box(z, vec2(-27., 0.), vec2(25., 12.), 2.)); d = min(d, box(z, vec2(-5., 0.), vec2(5., 16.), 2.5)); d = min(d, box(z, vec2(-70., 44.), vec2(6., 4.), 1.)); d = min(d, box(z, vec2(-116., 44.), vec2(6., 4.), 1.));
+    d = min(d, box(z, vec2(-330., 56.), vec2(300., 7.), 1.5)); return min(d, min(reel(z, vec2(-122., -48.), 42., rot), reel(z, vec2(-58., -42.), 33., -rot * 1.27 + 1.))); }
+  void main(){ vec2 p = P(), uv = (p - F.xy) / F.zw, fc = gl_FragCoord.xy / (res * px), tx = 1.2 / (res * px);
+    vec3 bm = (texture(s, fc + tx * vec2(1., .5)).rgb + texture(s, fc + tx * vec2(-.5, 1.)).rgb + texture(s, fc + tx * vec2(-1., -.5)).rgb + texture(s, fc + tx * vec2(.5, -1.)).rgb) * .25; bm *= bm;
+    vec2 h = F.zw * .5, d2 = abs(p - F.xy - h) - h; float d = length(max(d2, 0.)) + min(max(d2.x, d2.y), 0.), m = 1. - smoothstep(-.6, .6, d);
     vec3 c = bm;
+    // The floor: a line under the screen and the picture lying faintly on it
+    float dy = (p.y - fy) / F.w; if (dy > 0.) { vec2 r = vec2(uv.x, 1. - dy * 1.6); float in_ = smoothstep(-.12, .04, r.x) * smoothstep(-.12, .04, 1. - r.x) * step(0., r.y);
+      vec3 fl = (strip(clamp(r, .01, .99), 6.) * 2. + strip(clamp(r + vec2(.05, 0.), .01, .99), 6.5) + strip(clamp(r - vec2(.05, 0.), .01, .99), 6.5)) * .25; fl *= fl; c = c * .55 + fl * .1 * exp(-dy * 4.) * in_ * on; }
+    c += bm * .25 * smoothstep(1.4, 0., abs(p.y - fy));
+    float lum = dot(bm, vec3(.3, .6, .1)), ds = dust(p, 64., 1.1, .35, 1.) + dust(p + 31., 118., 2.4, .2, 1.6) * .6 + dust(p + 77., 270., 6.5, .75, 2.4) * .014; c += bm * ds * 6. * smoothstep(.004, .03, lum) * (1. - m);
+    float mk = 0.;
     if (m > 0.) { vec3 t = vec3(0.); float B = abs(vel) * .9; if (B < .003) t = strip(uv, 0.); else { float j = hash(gl_FragCoord.xy); for (int i = 0; i < 14; i++) t += strip(vec2(uv.x, clamp(uv.y + ((float(i) + j) / 14. - .5) * B, 0., 1.)), 1.); t /= 14.; }
-      t *= t; float vig = 1. - .16 * dot(uv - .5, uv - .5) * 2.; t *= vig * hand(p, 1.) * on; c = mix(c, t + bm * .05, m); }
-    float ds = dust(p, 46., 1.) + dust(p + 31., 74., 1.7) * 1.3 + dust(p + 77., 120., 2.6) * 1.8; c += bm * ds * (1. - m) * 7.;
-    // The lens
-    vec2 l = p - L; float r = length(l); vec3 tint = strip(vec2(.5), 8.); tint = mix(vec3(1., .93, .82), tint * tint * 2.2, .35);
-    c += tint * on * (2. * smoothstep(9., 5., r) + .9 * exp(-r * .07) + .16 * exp(-r * .016) + .1 * exp(-abs(l.y) * .6) * exp(-abs(l.x) * .02)) * amp;
-    c *= smoothstep(bar * .75, bar * 2.1, p.y); vec2 nd = max(vec2(0.), abs(p - N.xy - N.zw * .5) - N.zw * .5); c *= 1. - .72 * smoothstep(70., 0., length(nd)); c = sqrt(max(c, 0.)); c += (hash(gl_FragCoord.xy + fract(time * .7) * 91.) - .5) * .014; vec3 base = mix(vec3(.039, .031, .027), vec3(.0784, .0667, .0549), smoothstep(.72, 1., p.y / res.y)); o = vec4(max(c, base * (1. - m)), 1.); }`;
+      t *= t; float vig = 1. - .16 * dot(uv - .5, uv - .5) * 2.; t *= vig * on; c = mix(c, t + bm * .04, m); }
+    // The projector: a dark body you read only by the light on its edges
+    vec2 l = p - L, z = l / sc; vec3 tint = strip(vec2(.5), 8.); float tl = dot(tint * tint, vec3(.3, .6, .1)); tint = mix(WARM, tint * tint * 2.2, .35);
+    if (sc > 0. && z.x < 12. && z.y < 70. && z.y > -100.) { vec2 e = vec2(1.2, 0.); float pd = proj(z), fill = smoothstep(.7, -.7, pd * sc);
+      // Lit from the screen side and a little from above, like metal in a dark room
+      vec2 nr = normalize(vec2(proj(z + e.xy) - proj(z - e.xy), proj(z + e.yx) - proj(z - e.yx)) + 1e-5); float edge = smoothstep(-5., -.3, pd) * fill, key = max(0., dot(nr, normalize(vec2(.9, -.45)))), top = max(0., -nr.y);
+      vec3 metal = vec3(.0034, .0028, .0022) * (1. + .5 * smoothstep(40., -90., z.y)); c = mix(c, metal, fill); c += (tint * on * (.05 * key + .012) + WARM * .01 * top) * edge; }
+    float r = length(l); c += tint * on * (2.2 * smoothstep(5.5, 2.5, r) + .5 * exp(-r * .09) + .07 * exp(-r * .018) + (.1 + .5 * tl) * exp(-abs(l.y) * .7) * exp(-abs(l.x) * .022));
+    if (bar > 0.) c *= smoothstep(bar * .75, bar * 2.1, p.y); vec2 nd = max(vec2(0.), abs(p - N.xy - N.zw * .5) - N.zw * .5); c *= 1. - nk * smoothstep(70., 0., length(nd));
+    c = sqrt(max(c, 0.)); c += (hash(gl_FragCoord.xy + fract(time * .7) * 91.) - .5) * .014; vec3 base = mix(vec3(.039, .031, .027), vec3(.0784, .0667, .0549), smoothstep(.72, 1., p.y / res.y)); o = vec4(max(c, base * (1. - m) * (1. - mk)), 1.); }`;
   const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
   const tex = mip => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); const P = (a, b) => gl.texParameteri(gl.TEXTURE_2D, a, b); P(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_MAG_FILTER, gl.LINEAR); P(gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
   let PB, PM, fbo, ft, bw, bh, q = 1, ql = matchMedia('(pointer: coarse)').matches ? 1 : 0, slow = 0;
   if (gl) { PB = prog(BEAM); PM = prog(MAIN); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); ft = tex(false); fbo = gl.createFramebuffer(); cv.addEventListener('webglcontextlost', () => location.reload()); }
 
-  let NR = [0, 0, 0, 0], hdH = 56, lim = null, up = null, W = 1, H = 1, F = [0, 0, 1, 1], L0 = [0, 0], L = null, mouse = null, touch = 0;
+  let SC = 0, FY = 1e5, rot = 0, wv = 0, chg = 0, NR = [0, 0, 0, 0], hdH = 56, lim = null, up = null, W = 1, H = 1, F = [0, 0, 1, 1], L0 = [0, 0], L = null, mouse = null;
   const put = (e, s) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, s); gl.generateMipmap(gl.TEXTURE_2D); };
   // A film has a loop and its poster; photographs are stills, shown whole on a frame of the screen's shape
   const pics = e => e.d.s ? ((up && e.d.sm) || e.d.s).split('|') : null, poster = e => pics(e)?.[0] || (up && e.d.pm) || e.d.p;
@@ -103,8 +120,8 @@
     const tight = H - hd - ft_ - (up ? 150 : 64) < (up ? 170 : 150); if (tight) { sec.classList.add('tight'); ft_ = foot.offsetHeight; }
     // When the whole list does not fit beside the screen, only the film that is showing keeps its name
     const solo = !up && nm.offsetHeight > H - hd - ft_ - 40; if (solo) sec.classList.add('solo'); if (up || solo) nm.style.bottom = ft_ + 6 + 'px';
-    if (up) { const top = hd + (tight ? 52 : 84), h = Math.max(60, Math.min(H - top - ft_ - 70, (W - 36) * 16 / 9, 1440 / 2)), w = h * 9 / 16; F = [(W - w) / 2, top, w, h]; L0 = [W / 2, hd + (tight ? 22 : 40)]; const n = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); NR = [W * .2, n.top - pr.top + 16, W * .6, n.height - 32]; }
-    else { const top = hd + 34, room = Math.max(80, H - top - ft_ - (solo ? 84 : 30)), w = Math.min(W * .75, room * 16 / 9, 1440 / (devicePixelRatio > 1.5 ? 1.5 : 1)), h = w * 9 / 16, p = parseFloat(getComputedStyle(foot).paddingLeft); F = [W - p - w, top + Math.max(0, (room - h) * .5), w, h]; const nb = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); lim = { x: nb.right - pr.left + 14, y: nb.top - pr.top - 10 }; NR = [nb.left - pr.left, nb.top - pr.top, nb.width * .7, nb.height]; L0 = [Math.max(p + 40, F[0] * .3), F[1] + h * .05]; }
+    if (up) { const top = hd + (tight ? 52 : 84), h = Math.max(60, Math.min(H - top - ft_ - 70, (W - 36) * 16 / 9, 1440 / 2)), w = h * 9 / 16; F = [(W - w) / 2, top, w, h]; L0 = [W / 2, hd + (tight ? 22 : 40)]; SC = 0; FY = 1e5; const n = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); NR = [W * .2, n.top - pr.top + 16, W * .6, n.height - 32]; }
+    else { const top = hd + 34, room = Math.max(80, H - top - ft_ - (solo ? 84 : 30)), w = Math.min(W * .72, room * 16 / 9, 1440 / (devicePixelRatio > 1.5 ? 1.5 : 1)), h = w * 9 / 16, p = parseFloat(getComputedStyle(foot).paddingLeft); F = [W - p - w, top + Math.max(0, (room - h) * .5), w, h]; const nb = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); lim = { x: nb.right - pr.left + 14, y: nb.top - pr.top - 10 }; NR = [nb.left - pr.left, nb.top - pr.top, nb.width * .7, nb.height]; SC = clamp(F[0] / 400, .6, 1.1); L0 = [Math.max(p + 172 * SC, F[0] * .47), F[1] + h * .24]; FY = F[1] + h + 26; }
     L = null; [[open, 0], [fb, 0]].forEach(([e]) => Object.assign(e.style, { left: F[0] + 'px', top: F[1] + 'px', width: F[2] + 'px', height: F[3] + 'px' }));
     q = Math.min(devicePixelRatio || 1, 1.5); cv.width = W * q; cv.height = H * q; bw = Math.round(cv.width / [2, 2.6, 3.4][ql] / (q > 1 ? 1.3 : 1)); bh = Math.round(bw * cv.height / cv.width);
     if (gl) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ft); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, bw, bh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ft, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
@@ -115,7 +132,7 @@
     const live = e => { if (e.v && e.v.readyState >= 2 && (!e.v.paused || !e.live) && e.v.currentTime !== e.at) { e.at = e.v.currentTime; put(e, e.v); e.live = true; } };
     live(A); if (f > .001) live(B);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tx); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tx);
-    const go = (P, w, h) => { gl.viewport(0, 0, w, h); gl.useProgram(P.p); const u = P.u; gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform4f(u.F, ...F); gl.uniform2f(u.L, ...L); gl.uniform2f(u.res, W, H); gl.uniform2f(u.cur, ...(mouse || [0, 0])); gl.uniform1f(u.px, w / W); gl.uniform1f(u.f, f); gl.uniform1f(u.on, on); gl.uniform1f(u.time, now / 1000 % 1000); gl.uniform1f(u.touch, touch); gl.uniform1i(u.ns, [72, 48, 30][ql]); if (u.amp) gl.uniform1f(u.amp, 1); if (u.s) gl.uniform1i(u.s, 2); if (u.vel) gl.uniform1f(u.vel, vel); if (u.bar) { gl.uniform1f(u.bar, hdH); gl.uniform4f(u.N, ...NR); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const go = (P, w, h) => { gl.viewport(0, 0, w, h); gl.useProgram(P.p); const u = P.u; gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform4f(u.F, ...F); gl.uniform2f(u.L, ...L); gl.uniform2f(u.res, W, H); gl.uniform1f(u.px, w / W); gl.uniform1f(u.f, f); gl.uniform1f(u.on, on); gl.uniform1f(u.time, now / 1000 % 1000); gl.uniform1f(u.wv, wv); gl.uniform1i(u.ns, [56, 40, 28][ql]); if (u.s) gl.uniform1i(u.s, 2); if (u.vel) gl.uniform1f(u.vel, vel); if (u.N) { gl.uniform1f(u.bar, up ? hdH : 0); gl.uniform4f(u.N, ...NR); gl.uniform1f(u.nk, up ? .72 : 0); gl.uniform1f(u.rot, rot); gl.uniform1f(u.fy, FY); gl.uniform1f(u.sc, SC); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); go(PB, bw, bh); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ft); go(PM, cv.width, cv.height);
     return lead;
   };
@@ -138,10 +155,11 @@
     if (t0) { const f = Math.min(1, (now - t0) / DUR), k = 1 - (1 - sm(.1, 1, f)) ** 2.2; t = cur + (N - 1 - cur) * (1 - k); on = sm(.04, .3, f) * (f < .3 ? .72 + .28 * Math.sin(now * .05) * Math.sin(now * .031) : 1); if (f === 1) t0 = 0; }
     if (still.matches) t = Math.round(t); else on *= 1 - .025 * (.5 + .5 * Math.sin(now * .021) * Math.sin(now * .0137)); if (window.__hold != null) { t = window.__hold; on = 1; }
     const vel = still.matches || window.__hold != null ? 0 : clamp((t - lastP) * .7, -.5, .5); lastP = t;
-    // The projector leans gently towards the pointer
-    const gx = mouse && !up ? clamp((mouse[0] / W - .5) * 2, -1, 1) : Math.sin(now / 5200) * .5, gy = mouse && !up ? clamp((mouse[1] / H - .5) * 2, -1, 1) : Math.cos(now / 6900) * .5, g = still.matches ? [0, 0] : up ? [gx * 46, 0] : [gx * 34, gy * 60 + 30];
-    const goal = [L0[0] + g[0], L0[1] + g[1]]; if (lim && !up && F[0] - lim.x > 40) { const bx = F[0], by = F[1] + F[3]; goal[1] = Math.max(hdH + 46, Math.min(goal[1], by - (by - lim.y) * (bx - goal[0]) / (bx - lim.x))); } if (!L) L = goal; else { const k = 1 - Math.exp(-dt * 3.2); L = [L[0] + (goal[0] - L[0]) * k, L[1] + (goal[1] - L[1]) * k]; }
-    const inBeam = mouse && !up && mouse[0] > L[0] + 50 && mouse[0] < F[0] - 6 && mouse[1] > 70 && mouse[1] < F[1] + F[3]; touch += ((inBeam && !still.matches ? 1 : 0) - touch) * (1 - Math.exp(-dt * 9)); if (touch < .004) touch = 0;
+    const gx = mouse && !up ? clamp((mouse[0] / W - .5) * 2, -1, 1) : Math.sin(now / 5200) * .5, gy = mouse && !up ? clamp((mouse[1] / H - .5) * 2, -1, 1) : Math.cos(now / 6900) * .5, g = still.matches || !up ? [0, 0] : [gx * 46, 0];
+    const goal = [L0[0] + g[0], L0[1] + g[1]]; if (lim && !up && F[0] - lim.x > 40) { const bx = F[0], by = F[1] + F[3]; goal[1] = Math.max(hdH + 46 + 62 * SC, Math.min(goal[1], by - (by - lim.y) * (bx - goal[0]) / (bx - lim.x))); } if (!L) L = goal; else { const k = 1 - Math.exp(-dt * 3.2); L = [L[0] + (goal[0] - L[0]) * k, L[1] + (goal[1] - L[1]) * k]; }
+    // A change of film: the lamp dips and comes back a little too bright, the shutter flickers, the picture weaves in the gate and the reels run
+    const lead = items[clamp(Math.round(t), 0, N - 1)]; if (lead !== active && active && !t0) chg = now;
+    if (!still.matches && window.__hold == null) { const x = (now - chg) / 180, run = Math.min(1, Math.abs(vel) * 30); if (chg) on *= x < 1 ? .4 + .72 * sm(0, 1, x) : 1 + .12 * Math.exp(-(x - 1) * 2.5); on *= 1 + .08 * run * Math.sign(Math.sin(now * .39)); wv = (Math.sin(now * .083) * .0014 + Math.sin(now * .031) * .0008) * Math.max(run, chg ? Math.exp(-(now - chg) / 300) : 0); if (!paused) rot += dt * (.5 + Math.abs(vel) * 60); } else wv = 0;
     set(paint(t, vel, on, now));
     const i = Math.floor(t + 1e-5), near = t0 ? [0] : [i, t - i > .02 ? i + 1 : i];
     items.forEach((e, n) => { if (near.includes(n) || (!t0 && Math.abs(n - t) < 1.1)) film(e); const go = near.includes(n) && !paused; if (go) cut(e, now); else e.at = 0; if (!e.v) return; if (go && e.v.paused) e.v.play().catch(() => {}); else if (!go && !e.v.paused) e.v.pause(); });
@@ -149,8 +167,6 @@
   addEventListener('touchstart', () => { finger = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { finger = false; idle = performance.now(); }, { passive: true }));
   addEventListener('scroll', () => { if (!glide) idle = performance.now(); }, { passive: true });
   ['wheel', 'touchstart', 'keydown'].forEach(n => addEventListener(n, () => { glide = null; idle = performance.now(); if (t0) { t0 = 0; } }, { passive: true, capture: true }));
-  pin.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const r = pin.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; } });
-  pin.addEventListener('pointerleave', () => { mouse = null; });
   items.forEach((e, i) => e.b.addEventListener('click', () => { if (t0) { t0 = 0; } if (Math.abs(i - target()) < .1) location.href = e.u; else to(i, 480 + 150 * Math.abs(i - target())); }));
   const say = () => { stop.textContent = paused ? 'Play' : 'Pause'; }; say();
   stop.addEventListener('click', () => { paused = !paused; store('paused', paused ? '1' : '0'); say(); });
