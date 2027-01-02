@@ -46,7 +46,7 @@
   const VS = `#version 300 es
   in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
   const HEAD = `#version 300 es
-  precision highp float; out vec4 o; uniform sampler2D a, b; uniform vec4 F; uniform vec2 L, res; uniform float px, f, on, time, wv; uniform int ns;
+  precision highp float; out vec4 o; uniform sampler2D a, b; uniform vec4 F; uniform vec2 L, res; uniform float px, f, on, time, wv, ak; uniform int ns;
   const float GAP = .055; const vec3 WARM = vec3(1., .93, .82);
   // The strip in the gate: film a, a black frame line, film b
   vec3 strip(vec2 uv, float lod){ float y = uv.y + wv + f * (1. + GAP); vec3 c = vec3(0.);
@@ -67,23 +67,44 @@
     c *= 1.9 / Mf;
     // Light the screen throws back on the wall around it
     vec2 d = max(vec2(0.), abs(p - F.xy - F.zw * .5) - F.zw * .5); float g = length(d) / F.w; vec2 n = clamp((p - F.xy) / F.zw, .04, .96);
-    vec3 amb = strip(n, 7.5) * .6 + strip(mix(n, vec2(.5), .5), 8.5) * .4; amb *= amb; c += mix(amb, WARM * dot(amb, vec3(.3, .6, .1)), .25) * .05 / (1. + 34. * g * g);
+    vec3 amb = strip(n, 7.5) * .6 + strip(mix(n, vec2(.5), .5), 8.5) * .4; amb *= amb; c += mix(amb, WARM * dot(amb, vec3(.3, .6, .1)), .25) * ak / (1. + 34. * g * g);
     c = c * on; o = vec4(sqrt(1. - exp(-c * 1.5)), 1.); }`;
   const MAIN = HEAD + `
   uniform sampler2D s; uniform float vel, bar, nk, rot, fy, sc; uniform vec4 N;
   float box(vec2 p, vec2 c, vec2 h, float r){ vec2 q = abs(p - c) - h + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
   // Dust hangs in the room at three depths and only shows where the light catches it
   float dust(vec2 p, float k, float r, float soft, float sp){ vec2 g = p / k + vec2(sin(time * .07 + k) * .3 + time * .012 * sp, -time * .02 * sp), i = floor(g), u = fract(g) - .5; float h = hash(i + k); if (h < .78) return 0.; vec2 w = vec2(h * 7.3, hash(i + 7.3 + k)); w = fract(w) * .7 - .35; return smoothstep(r, r * soft, length(u - w) * k); }
-  // A reel: a rim, a hub and three spokes, turning
-  float reel(vec2 z, vec2 c, float R, float ang){ vec2 q = z - c; float r = length(q), an = atan(q.y, q.x) + ang, spoke = abs(sin(an * 1.5)) * r - R * .11; float d = min(abs(r - R * .9) - R * .1, r - R * .26); d = min(d, max(spoke, r - R)); return d; }
-  // The projector from the side: lamp house, lens barrel, two reels, on the edge of a table
-  float proj(vec2 z){ float d = box(z, vec2(-92., 8.), vec2(44., 34.), 5.); d = min(d, box(z, vec2(-27., 0.), vec2(25., 12.), 2.)); d = min(d, box(z, vec2(-5., 0.), vec2(5., 16.), 2.5)); d = min(d, box(z, vec2(-70., 44.), vec2(6., 4.), 1.)); d = min(d, box(z, vec2(-116., 44.), vec2(6., 4.), 1.));
-    d = min(d, box(z, vec2(-330., 56.), vec2(300., 7.), 1.5)); return min(d, min(reel(z, vec2(-122., -48.), 42., rot), reel(z, vec2(-58., -42.), 33., -rot * 1.27 + 1.))); }
+  // The room, in metres: the viewer stands 9 m from the screen wall. It is lit by the picture itself
+  uniform sampler2D kA, kS, kL, rA, rS; uniform vec4 SP, RR; uniform vec3 CAM; uniform float rf, kit;
+  const float WY = 9., LX = -2.88, RX = 5.4, CZ = 4.86, EZ = 2.3; const vec4 SQ = vec4(-2.453, .276, 5.098, 4.52);
+  vec3 film(vec2 uv, float lod){ vec3 t = strip(clamp(uv, .01, .99), lod); return t * t; }
+  vec2 onScreen(vec3 Q){ return vec2((Q.x - SQ.x) / (SQ.z - SQ.x), (SQ.w - Q.z) / (SQ.w - SQ.y)); }
+  // Light from the screen on a point of the room: six patches of the picture, each a small lamp
+  vec3 spill(vec3 Q, vec3 n){ vec3 c = vec3(0.); for (int i = 0; i < 6; i++) { vec2 u = (vec2(float(i % 3), float(i / 3)) + .5) / vec2(3., 2.); vec3 l = vec3(mix(SQ.x, SQ.z, u.x), WY, mix(SQ.w, SQ.y, u.y)) - Q; float r2 = dot(l, l); l /= sqrt(r2);
+      c += film(u, 7.) * max(dot(n, l), 0.) * (.15 + .85 * max(l.y, 0.)) / (r2 + 1.5); } return c * 5.; }
+  vec3 room(vec2 p){ vec3 d = vec3((p.x - CAM.x) / CAM.z, 1., -(p.y - CAM.y) / CAM.z); float tb = WY, tl = d.x < 0. ? LX / d.x : 1e9, tr = d.x > 0. ? RX / d.x : 1e9, tf = d.z < 0. ? -EZ / d.z : 1e9, tc = d.z > 0. ? (CZ - EZ) / d.z : 1e9, t = min(min(tb, min(tl, tr)), min(tf, tc));
+    vec3 Q = vec3(0., 0., EZ) + d * t, c = vec3(0.);
+    if (t == tf) { // the floor: dark boards running to the screen, and the picture lying on their varnish
+      float bx = Q.x / .19, id = floor(bx), seam = smoothstep(.0, .035, abs(fract(bx) - .5) * 2. - .93), tone = .75 + .5 * hash(vec2(id, 3.)), rough = noise(vec2(Q.x * 3., Q.y * .6) + id) ;
+      c = spill(Q, vec3(0., 0., 1.)) * .05 * tone * (1. - .6 * seam);
+      vec3 r = vec3(d.x, d.y, -d.z); vec3 H = Q + r * ((WY - Q.y) / r.y); vec2 u = onScreen(H); float far = WY - Q.y, fres = .045 + .5 * pow(1. - abs(d.z) / length(d), 4.), w = .03 + far * .012;
+      float in_ = smoothstep(-w, w, u.x) * smoothstep(-w, w, 1. - u.x) * smoothstep(-w, w, u.y) * smoothstep(-w, w, 1. - u.y);
+      c += film(u + vec2((rough - .5) * .02, 0.), 3. + far * .45 + rough) * fres * in_ * (1. - .5 * seam) * (.7 + .3 * tone); }
+    else if (t == tc) { // the ceiling: beams across the room
+      float by = Q.y / 1.8, bm_ = smoothstep(.06, .0, abs(fract(by) - .5) - .42); c = spill(Q, vec3(0., 0., -1.)) * .035 * (1. - .55 * bm_); }
+    else if (t == tb) { // the screen wall: black masking, and curtains drawn back at the sides
+      vec2 u = onScreen(Q); vec2 e = max(vec2(0.), abs(u - .5) - .5) * vec2(SQ.z - SQ.x, SQ.w - SQ.y); float g = length(e);
+      float side = step(.5, abs(u.x - .5)), fold = .5 + .5 * sin(Q.x * 34. + sin(Q.z * 1.1 + Q.x * 3.) * 1.2), folds = mix(1., .25 + 1.1 * fold * fold, side);
+      c = film(clamp(u, .05, .95), 7.5) * .02 / (1. + 6. * g * g) * folds * smoothstep(.0, .12, g); }
+    else { // the side walls: fabric panels between dark battens
+      float s_ = t == tl ? 1. : -1.; float py = Q.y / 1.2, batten = smoothstep(.0, .02, abs(fract(py) - .5) * 2. - .9), weave = .85 + .3 * noise(vec2(Q.y * 90., Q.z * 90.)), dado = smoothstep(1.02, 1.0, Q.z);
+      c = spill(Q, vec3(s_, 0., 0.)) * .075 * weave * (1. - .7 * batten) * (1. - .45 * dado) * (1. - .8 * smoothstep(.012, .0, abs(Q.z - 1.02))); }
+    return c * on; }
   void main(){ vec2 p = P(), uv = (p - F.xy) / F.zw, fc = gl_FragCoord.xy / (res * px), tx = 1.2 / (res * px);
     vec3 bm = (texture(s, fc + tx * vec2(1., .5)).rgb + texture(s, fc + tx * vec2(-.5, 1.)).rgb + texture(s, fc + tx * vec2(-1., -.5)).rgb + texture(s, fc + tx * vec2(.5, -1.)).rgb) * .25; bm *= bm;
     vec2 h = F.zw * .5, d2 = abs(p - F.xy - h) - h; float d = length(max(d2, 0.)) + min(max(d2.x, d2.y), 0.), m = 1. - smoothstep(-.6, .6, d);
-    vec3 c = bm;
-    // The floor: a line under the screen and the picture lying faintly on it
+    vec3 c = bm; if (sc > 0.) c += room(p);
+    // Upright screens keep the plain floor line
     float dy = (p.y - fy) / F.w; if (dy > 0.) { vec2 r = vec2(uv.x, 1. - dy * 1.6); float in_ = smoothstep(-.12, .04, r.x) * smoothstep(-.12, .04, 1. - r.x) * step(0., r.y);
       vec3 fl = (strip(clamp(r, .01, .99), 6.) * 2. + strip(clamp(r + vec2(.05, 0.), .01, .99), 6.5) + strip(clamp(r - vec2(.05, 0.), .01, .99), 6.5)) * .25; fl *= fl; c = c * .55 + fl * .1 * exp(-dy * 4.) * in_ * on; }
     c += bm * .25 * smoothstep(1.4, 0., abs(p.y - fy));
@@ -91,21 +112,24 @@
     float mk = 0.;
     if (m > 0.) { vec3 t = vec3(0.); float B = abs(vel) * .9; if (B < .003) t = strip(uv, 0.); else { float j = hash(gl_FragCoord.xy); for (int i = 0; i < 14; i++) t += strip(vec2(uv.x, clamp(uv.y + ((float(i) + j) / 14. - .5) * B, 0., 1.)), 1.); t /= 14.; }
       t *= t; float vig = 1. - .16 * dot(uv - .5, uv - .5) * 2.; t *= vig * on; c = mix(c, t + bm * .04, m); }
-    // The projector: a dark body you read only by the light on its edges
     vec2 l = p - L, z = l / sc; vec3 tint = strip(vec2(.5), 8.); float tl = dot(tint * tint, vec3(.3, .6, .1)); tint = mix(WARM, tint * tint * 2.2, .35);
-    if (sc > 0. && z.x < 12. && z.y < 70. && z.y > -100.) { vec2 e = vec2(1.2, 0.); float pd = proj(z), fill = smoothstep(.7, -.7, pd * sc);
-      // Lit from the screen side and a little from above, like metal in a dark room
-      vec2 nr = normalize(vec2(proj(z + e.xy) - proj(z - e.xy), proj(z + e.yx) - proj(z - e.yx)) + 1e-5); float edge = smoothstep(-5., -.3, pd) * fill, key = max(0., dot(nr, normalize(vec2(.9, -.45)))), top = max(0., -nr.y);
-      vec3 metal = vec3(.0034, .0028, .0022) * (1. + .5 * smoothstep(40., -90., z.y)); c = mix(c, metal, fill); c += (tint * on * (.05 * key + .012) + WARM * .01 * top) * edge; }
-    float r = length(l); c += tint * on * (2.2 * smoothstep(5.5, 2.5, r) + .5 * exp(-r * .09) + .07 * exp(-r * .018) + (.1 + .5 * tl) * exp(-abs(l.y) * .7) * exp(-abs(l.x) * .022));
+    // The projector itself: path traced once under three lights, and relit here by the picture on the screen
+    vec2 q = (p - SP.xy) / SP.zw; float core = 1.;
+    if (kit > 0. && q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1.) { vec4 A = texture(kA, q); vec3 S = texture(kS, q).rgb, Lm = texture(kL, q).rgb; vec2 e = (q - RR.xy) / RR.zw, gx = dFdx(q) / RR.zw / vec2(4., 3.), gy2 = dFdy(q) / RR.zw / vec2(4., 3.);
+      if (e.x > 0. && e.x < 1. && e.y > 0. && e.y < 1.) { e = clamp(e, .012, .988); float k0 = floor(rf), k1 = mod(k0 + 1., 12.), fr = rf - k0; vec2 u0 = (vec2(mod(k0, 4.), floor(k0 / 4.)) + e) / vec2(4., 3.), u1 = (vec2(mod(k1, 4.), floor(k1 / 4.)) + e) / vec2(4., 3.);
+        A = mix(textureGrad(rA, u0, gx, gy2), textureGrad(rA, u1, gx, gy2), fr); S = mix(textureGrad(rS, u0, gx, gy2).rgb, textureGrad(rS, u1, gx, gy2).rgb, fr); }
+      float fade = smoothstep(1., .9, q.y) * smoothstep(0., .03, q.x); vec3 mean = film(vec2(.5), 8.) * .75 + film(vec2(.25, .5), 7.) * .25;
+      c = c * (1. - A.a * fade) + (A.rgb * A.rgb * 1.5 + S * S * (mean * 2.4 + .05) * on + Lm * Lm * (.8 + .2 * on) * 1.1) * fade; core = 0.; }
+    float r = length(l); c += tint * on * (2.2 * smoothstep(5.5, 2.5, r) * core + (.2 + .3 * core) * exp(-r * .09) + .07 * exp(-r * .018) + (.1 + .5 * tl) * exp(-abs(l.y) * .7) * exp(-abs(l.x) * .022));
     if (bar > 0.) c *= smoothstep(bar * .75, bar * 2.1, p.y); vec2 nd = max(vec2(0.), abs(p - N.xy - N.zw * .5) - N.zw * .5); c *= 1. - nk * smoothstep(70., 0., length(nd));
-    c = sqrt(max(c, 0.)); c += (hash(gl_FragCoord.xy + fract(time * .7) * 91.) - .5) * .014; vec3 base = mix(vec3(.039, .031, .027), vec3(.0784, .0667, .0549), smoothstep(.72, 1., p.y / res.y)); o = vec4(max(c, base * (1. - m) * (1. - mk)), 1.); }`;
+    if (sc > 0.) { vec2 vq = (p / res - .5) * vec2(1., .82); c *= mix(1. - .36 * smoothstep(.38, .8, length(vq)), 1., m); c = c / (1. + .22 * c * (1. - m)); c *= 1. - .7 * smoothstep(res.y - 200., res.y - 96., p.y); }
+    c = sqrt(max(c, 0.)); float gy = dot(c, vec3(.3, .6, .1)); c += (hash(gl_FragCoord.xy + fract(time * .7) * 91.) - .5) * (.01 + .016 * (1. - m) * smoothstep(0., .25, gy) * smoothstep(.9, .3, gy)); vec3 base = mix(vec3(.039, .031, .027), vec3(.0784, .0667, .0549), smoothstep(.72, 1., p.y / res.y)); o = vec4(max(c, base * (1. - m) * (1. - mk)), 1.); }`;
   const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
-  const tex = mip => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); const P = (a, b) => gl.texParameteri(gl.TEXTURE_2D, a, b); P(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_MAG_FILTER, gl.LINEAR); P(gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
+  const tex = mip => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, t); const P = (a, b) => gl.texParameteri(gl.TEXTURE_2D, a, b); P(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_MAG_FILTER, gl.LINEAR); P(gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
   let PB, PM, fbo, ft, bw, bh, q = 1, ql = matchMedia('(pointer: coarse)').matches ? 1 : 0, slow = 0;
   if (gl) { PB = prog(BEAM); PM = prog(MAIN); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); ft = tex(false); fbo = gl.createFramebuffer(); cv.addEventListener('webglcontextlost', () => location.reload()); }
 
-  let SC = 0, FY = 1e5, rot = 0, wv = 0, chg = 0, NR = [0, 0, 0, 0], hdH = 56, lim = null, up = null, W = 1, H = 1, F = [0, 0, 1, 1], L0 = [0, 0], L = null, mouse = null;
+  let SC = 0, FY = 1e5, rot = 0, wv = 0, chg = 0, CAM = [0, 0, 1], SP = [0, 0, 1, 1], RRu = [0, 0, 1, 1], kit = null, NR = [0, 0, 0, 0], hdH = 56, lim = null, up = null, W = 1, H = 1, F = [0, 0, 1, 1], L0 = [0, 0], L = null, mouse = null;
   const put = (e, s) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, s); gl.generateMipmap(gl.TEXTURE_2D); };
   // A film has a loop and its poster; photographs are stills, shown whole on a frame of the screen's shape
   const pics = e => e.d.s ? ((up && e.d.sm) || e.d.s).split('|') : null, poster = e => pics(e)?.[0] || (up && e.d.pm) || e.d.p;
@@ -114,6 +138,9 @@
   const film = e => { if (still.matches || !gl) return; if (pics(e)) { if (!e.ims) e.ims = pics(e).map((u, i) => { if (!i) return e.im; const m = new Image(); m.src = u; return m; }); return; } if (e.v) return; const v = e.v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = (up && e.d.vm) || e.d.v; };
   // Stills cut like film: the next photograph every second and a half
   const cut = (e, now) => { if (!e.ims || !e.ready || now - (e.at || (e.at = now)) < 1600) return; const m = e.ims[(e.n + 1) % e.ims.length]; if (!m.complete || !m.naturalWidth) return; e.n = (e.n + 1) % e.ims.length; e.at = now; put(e, frame(e, m)); };
+  // The rendered projector: three light passes and the reels turning, loaded once the films are on their way
+  const KIT = JSON.parse(sec.dataset.m || 'null');
+  const fetchKit = () => { if (kit || !gl || !KIT) return; kit = sec.dataset.k.split('|').map((u, i) => { const k = { ok: false }, im = new Image(); im.src = u; im.decode().then(() => { const x = tex(true); gl.activeTexture(gl.TEXTURE3 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); k.ok = true; }).catch(() => {}); return k; }); };
   const size = () => {
     const was = up; up = innerWidth <= innerHeight; W = pin.clientWidth; H = pin.clientHeight; const hd = hdH = bar.offsetHeight; sec.classList.remove('tight', 'solo'); const nm = pin.querySelector('.hznames'); nm.style.bottom = ''; let ft_ = foot.offsetHeight;
     // Large text on a small screen: the sentence steps out of the room so the film keeps its place
@@ -121,18 +148,21 @@
     // When the whole list does not fit beside the screen, only the film that is showing keeps its name
     const solo = !up && nm.offsetHeight > H - hd - ft_ - 40; if (solo) sec.classList.add('solo'); if (up || solo) nm.style.bottom = ft_ + 6 + 'px';
     if (up) { const top = hd + (tight ? 52 : 84), h = Math.max(60, Math.min(H - top - ft_ - 70, (W - 36) * 16 / 9, 1440 / 2)), w = h * 9 / 16; F = [(W - w) / 2, top, w, h]; L0 = [W / 2, hd + (tight ? 22 : 40)]; SC = 0; FY = 1e5; const n = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); NR = [W * .2, n.top - pr.top + 16, W * .6, n.height - 32]; }
-    else { const top = hd + 34, room = Math.max(80, H - top - ft_ - (solo ? 84 : 30)), w = Math.min(W * .72, room * 16 / 9, 1440 / (devicePixelRatio > 1.5 ? 1.5 : 1)), h = w * 9 / 16, p = parseFloat(getComputedStyle(foot).paddingLeft); F = [W - p - w, top + Math.max(0, (room - h) * .5), w, h]; const nb = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); lim = { x: nb.right - pr.left + 14, y: nb.top - pr.top - 10 }; NR = [nb.left - pr.left, nb.top - pr.top, nb.width * .7, nb.height]; SC = clamp(F[0] / 400, .6, 1.1); L0 = [Math.max(p + 172 * SC, F[0] * .47), F[1] + h * .24]; FY = F[1] + h + 26; }
+    else { const top = hd + 34, room = Math.max(80, H - top - ft_ - (solo ? 84 : 30)), w = Math.min(W * .72, room * 16 / 9, 1440 / (devicePixelRatio > 1.5 ? 1.5 : 1)), h = w * 9 / 16, p = parseFloat(getComputedStyle(foot).paddingLeft); F = [W - p - w, top + Math.max(0, (room - h) * .5), w, h]; const nb = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); lim = { x: nb.right - pr.left + 14, y: nb.top - pr.top - 10 }; NR = [nb.left - pr.left, nb.top - pr.top, nb.width * .7, nb.height]; const s = w / 1037, cx = F[0] + 337 * s, cy = F[1] + 305 * s, K = KIT || { rect: [0, 0, 1, 1], reels: [0, 0, 1, 1], lens: [207, 300], top: [0] }, tp = hd + 6, nat = cy + (K.top[0] - 450) * s, need = (K.lens[1] - K.top[0] + 84) * s, avail = nb.top - pr.top - 12 - tp, ps = s * Math.min(1, avail / need), fits = ps === s && nat >= tp;
+      // The projector stands where the room plan puts it; in a low window it comes down and gets smaller so it clears the bar and the names
+      lim = null; SC = ps; CAM = [cx, cy, 1236 * s]; L0 = [Math.max(fits ? cx + (K.lens[0] - 720) * s : 0, (K.lens[0] - K.rect[0]) * ps + 2), fits ? cy + (K.lens[1] - 450) * s : tp + (K.lens[1] - K.top[0]) * ps];
+      SP = [L0[0] + (K.rect[0] - K.lens[0]) * ps, L0[1] + (K.rect[1] - K.lens[1]) * ps, (K.rect[2] - K.rect[0]) * ps, (K.rect[3] - K.rect[1]) * ps]; RRu = [(K.reels[0] - K.rect[0]) / (K.rect[2] - K.rect[0]), (K.reels[1] - K.rect[1]) / (K.rect[3] - K.rect[1]), (K.reels[2] - K.reels[0]) / (K.rect[2] - K.rect[0]), (K.reels[3] - K.reels[1]) / (K.rect[3] - K.rect[1])]; FY = 1e5; }
     L = null; [[open, 0], [fb, 0]].forEach(([e]) => Object.assign(e.style, { left: F[0] + 'px', top: F[1] + 'px', width: F[2] + 'px', height: F[3] + 'px' }));
     q = Math.min(devicePixelRatio || 1, 1.5); cv.width = W * q; cv.height = H * q; bw = Math.round(cv.width / [2, 2.6, 3.4][ql] / (q > 1 ? 1.3 : 1)); bh = Math.round(bw * cv.height / cv.width);
     if (gl) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ft); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, bw, bh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ft, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
-    if (was !== up) items.forEach(load);
+    if (was !== up) items.forEach(load); if (!up) fetchKit();
   };
   const paint = (t, vel, on, now) => {
     const i = clamp(Math.floor(t + 1e-5), 0, N - 1), j = Math.min(i + 1, N - 1), f = clamp(t - i, 0, 1), A = items[i], B = items[j], lead = f < .5 ? A : B; if (!gl || !A.ready || !B.ready) return lead;
     const live = e => { if (e.v && e.v.readyState >= 2 && (!e.v.paused || !e.live) && e.v.currentTime !== e.at) { e.at = e.v.currentTime; put(e, e.v); e.live = true; } };
     live(A); if (f > .001) live(B);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tx); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tx);
-    const go = (P, w, h) => { gl.viewport(0, 0, w, h); gl.useProgram(P.p); const u = P.u; gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform4f(u.F, ...F); gl.uniform2f(u.L, ...L); gl.uniform2f(u.res, W, H); gl.uniform1f(u.px, w / W); gl.uniform1f(u.f, f); gl.uniform1f(u.on, on); gl.uniform1f(u.time, now / 1000 % 1000); gl.uniform1f(u.wv, wv); gl.uniform1i(u.ns, [56, 40, 28][ql]); if (u.s) gl.uniform1i(u.s, 2); if (u.vel) gl.uniform1f(u.vel, vel); if (u.N) { gl.uniform1f(u.bar, up ? hdH : 0); gl.uniform4f(u.N, ...NR); gl.uniform1f(u.nk, up ? .72 : 0); gl.uniform1f(u.rot, rot); gl.uniform1f(u.fy, FY); gl.uniform1f(u.sc, SC); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const go = (P, w, h) => { gl.viewport(0, 0, w, h); gl.useProgram(P.p); const u = P.u; gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform4f(u.F, ...F); gl.uniform2f(u.L, ...L); gl.uniform2f(u.res, W, H); gl.uniform1f(u.px, w / W); gl.uniform1f(u.f, f); gl.uniform1f(u.on, on); gl.uniform1f(u.time, now / 1000 % 1000); gl.uniform1f(u.wv, wv); gl.uniform1f(u.ak, up ? .05 : .016); gl.uniform1i(u.ns, [56, 40, 28][ql]); if (u.s) gl.uniform1i(u.s, 2); if (u.vel) gl.uniform1f(u.vel, vel); if (u.N) { gl.uniform1f(u.bar, up ? hdH : 0); gl.uniform4f(u.N, ...NR); gl.uniform1f(u.nk, up ? .72 : .4); gl.uniform1f(u.fy, FY); gl.uniform1f(u.sc, SC); gl.uniform3f(u.CAM, ...CAM); gl.uniform4f(u.SP, ...SP); gl.uniform4f(u.RR, ...RRu); gl.uniform1f(u.rf, (rot / (2 * Math.PI / 3) % 1) * 12); gl.uniform1f(u.kit, kit && kit.every(k => k.ok) && !up ? 1 : 0); ['kA', 'kS', 'kL', 'rA', 'rS'].forEach((n, i) => gl.uniform1i(u[n], 3 + i)); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); go(PB, bw, bh); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ft); go(PM, cv.width, cv.height);
     return lead;
   };

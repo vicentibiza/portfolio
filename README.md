@@ -28,6 +28,13 @@ build.mjs              ← genera la web (no hace falta tocarlo)
 
 La portada es un proyector: una sala oscura donde un haz de luz lleva cada trabajo a la pantalla, y al bajar la película pasa al siguiente. Salen los trabajos con `featured: true` y, al final, Photography. El orden lo da `homeOrder` en `content/site.json` (lista de nombres de archivo sin `.json`); los que no estén en la lista van detrás. La frase de la portada es `homeAbout`. Debajo hay una lista con todos los trabajos, que se genera sola.
 
+El proyector que se ve en la portada es un modelo 3D hecho con código en Blender (`tools/projector/projector.py`) y guardado como cinco imágenes en `media/projector/`: el cuerpo iluminado por la sala, por la pantalla y por su propia lámpara, y las bobinas en doce posiciones de giro. La página suma esas luces en directo con el color del vídeo que se proyecta. La sala (suelo, paredes, techo) se calcula en la propia página. Si falta `media/projector/kit.json`, la portada funciona igual, solo con el haz. Para volver a generarlo hace falta Python con el paquete `bpy` (Blender; solo para esta herramienta, la web no lo usa):
+
+```
+SPP=160 SCALE=2 python tools/projector/projector.py final renders
+python tools/projector/pack.py renders media/projector
+```
+
 Campos útiles:
 - `order`: posición (1 = primero). `featured: true` = aparece en la portada. Un trabajo de portada necesita `loop`.
 - `tags`: `film`, `genai`, `social`, `photo` → alimentan los filtros de /work.

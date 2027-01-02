@@ -208,9 +208,11 @@ function home() {
   };
   const names = list.map((p, i) => `<button type="button"${i ? "" : ' aria-current="true"'} data-u="${to(p)}" data-t="${esc(p.title)}"${data(p)}><b>${esc(p.title)}</b><span><i>${esc(by(p))}</i></span></button>`).join("");
   const rows = list.map((p) => `<a href="${to(p)}"><b>${esc(p.title)}</b><span>${esc(by(p))}</span></a>`).join("\n");
+  // El proyector renderizado (tools/projector): cinco imágenes y sus medidas
+  const K = "media/projector/", kit = exists(K + "kit.json") ? ` data-k="${["body-room", "body-screen", "body-lamp", "reels-room", "reels-screen"].map((n) => L(`${K}${n}.webp`)).join("|")}" data-m="${esc(fs.readFileSync(path.join(ROOT, K, "kit.json"), "utf8"))}"` : "";
   const first = list[0], say = `<p class="big">${esc(site.homeAbout)}</p>`;
   const body = `<h1 class="vh">${esc(site.name)}, ${esc(site.shortRole.toLowerCase())}</h1>
-<section class="hz" aria-label="Selected work" style="--n:${list.length - 1}"><div class="hzpin"><canvas aria-hidden="true"></canvas><img class="fb" src="${esc(asset(first.loop.poster, L))}" alt=""><a class="open" href="${to(first)}" aria-label="See the work: ${esc(first.title)}"></a>
+<section class="hz" aria-label="Selected work" style="--n:${list.length - 1}"${kit}><div class="hzpin"><canvas aria-hidden="true"></canvas><img class="fb" src="${esc(asset(first.loop.poster, L))}" alt=""><a class="open" href="${to(first)}" aria-label="See the work: ${esc(first.title)}"></a>
 <div class="hznames" role="group" aria-label="Choose a work">${names}</div>
 <div class="hzfoot">${say}<div class="r"><a href="mailto:${site.email}">${site.email}</a><a class="see" href="${to(first)}">See this work</a><button class="stop" type="button">Pause</button></div></div></div></section>
 <div class="hzsay">${say}</div>
