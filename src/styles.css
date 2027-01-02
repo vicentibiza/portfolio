@@ -262,7 +262,7 @@ dialog > p { padding: 12px var(--p); text-align: center; color: var(--soft); min
   .hznames span { contain: none; width: auto; }
   .hznames button { position: absolute; inset: 0; min-height: 44px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .3s; padding: 0 var(--p); }
   .hznames button[aria-current="true"] { opacity: 1; visibility: visible; }
-  .hzfoot { display: block; padding-bottom: 6px; }
+  .hzfoot { display: block; padding-bottom: 38px; }
   .hzfoot .big { font-size: 16px; line-height: 1.36; }
   .hzfoot .r { justify-content: space-between; margin-top: 4px; }
   .list a { display: block; font-size: 19px; padding: 9px 0; }

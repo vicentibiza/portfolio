@@ -71,7 +71,7 @@
     vec3 amb = strip(n, 7.5) * .6 + strip(mix(n, vec2(.5), .5), 8.5) * .4; amb *= amb; c += amb * .07 * exp(-g * 5.);
     c = c * on; o = vec4(sqrt(1. - exp(-c * 1.5)), 1.); }`;
   const MAIN = HEAD + `
-  uniform sampler2D s; uniform float vel, bar; uniform vec4 N;
+  uniform sampler2D s; uniform float vel, bar, nk; uniform vec4 N;
   float dust(vec2 p, float k, float sp){ vec2 g = p / k + vec2(sin(time * .11 + k) * .7 + time * .03 * sp, -time * .05 * sp); vec2 i = floor(g), u = fract(g) - .5; float h = hash(i + k); vec2 w = vec2(h, hash(i + 7.3 + k)) * .7 - .35; float r = length(u - w) * k; return h > .62 ? smoothstep(1.5, .2, r) * (.5 + .5 * sin(time * (1. + h) + h * 40.)) : 0.; }
   void main(){ vec2 p = P(), uv = (p - F.xy) / F.zw; vec3 bm = texture(s, gl_FragCoord.xy / (res * px)).rgb; bm *= bm;
     vec2 h = F.zw * .5, d2 = abs(p - F.xy - h) - h + 2.5; float d = length(max(d2, 0.)) + min(max(d2.x, d2.y), 0.) - 2.5, m = 1. - smoothstep(-1., .8, d);
@@ -82,12 +82,13 @@
     // The lens
     vec2 l = p - L; float r = length(l); vec3 tint = strip(vec2(.5), 8.); tint = mix(vec3(1., .93, .82), tint * tint * 2.2, .35);
     c += tint * on * (2. * smoothstep(9., 5., r) + .9 * exp(-r * .07) + .16 * exp(-r * .016) + .1 * exp(-abs(l.y) * .6) * exp(-abs(l.x) * .02)) * amp;
-    c *= smoothstep(bar * .75, bar * 2.1, p.y); vec2 nd = max(vec2(0.), abs(p - N.xy - N.zw * .5) - N.zw * .5); c *= 1. - .72 * smoothstep(70., 0., length(nd)); c = sqrt(max(c, 0.)); c += (hash(gl_FragCoord.xy + fract(time * .7) * 91.) - .5) * .014; vec3 base = mix(vec3(.039, .031, .027), vec3(.0784, .0667, .0549), smoothstep(.72, 1., p.y / res.y)); o = vec4(max(c, base * (1. - m)), 1.); }`;
+    c *= smoothstep(bar * .75, bar * 2.1, p.y); vec2 nd = max(vec2(0.), abs(p - N.xy - N.zw * .5) - N.zw * .5); float nw = smoothstep(70., 0., length(nd)); if (nk > 0.) c *= 1. - nk * nw; else c *= mix(1., min(1., -nk / max(max(c.r, c.g), max(c.b, .001))), nw); c = sqrt(max(c, 0.)); c += (hash(gl_FragCoord.xy + fract(time * .7) * 91.) - .5) * .014; vec3 base = mix(vec3(.039, .031, .027), vec3(.0784, .0667, .0549), smoothstep(.72, 1., p.y / res.y)); o = vec4(max(c, base * (1. - m)), 1.); }`;
   const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
   const tex = mip => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); const P = (a, b) => gl.texParameteri(gl.TEXTURE_2D, a, b); P(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); P(gl.TEXTURE_MAG_FILTER, gl.LINEAR); P(gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
   let PB, PM, fbo, ft, bw, bh, q = 1, ql = matchMedia('(pointer: coarse)').matches ? 1 : 0, slow = 0;
   if (gl) { PB = prog(BEAM); PM = prog(MAIN); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); ft = tex(false); fbo = gl.createFramebuffer(); cv.addEventListener('webglcontextlost', () => location.reload()); }
 
+  const NK = window.__nk ?? .085;
   let NR = [0, 0, 0, 0], hdH = 56, lim = null, up = null, W = 1, H = 1, F = [0, 0, 1, 1], L0 = [0, 0], L = null, mouse = null, touch = 0;
   const put = (e, s) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, s); gl.generateMipmap(gl.TEXTURE_2D); };
   // A film has a loop and its poster; photographs are stills, shown whole on a frame of the screen's shape
@@ -103,7 +104,8 @@
     const tight = H - hd - ft_ - (up ? 150 : 64) < (up ? 170 : 150); if (tight) { sec.classList.add('tight'); ft_ = foot.offsetHeight; }
     // When the whole list does not fit beside the screen, only the film that is showing keeps its name
     const solo = !up && nm.offsetHeight > H - hd - ft_ - 40; if (solo) sec.classList.add('solo'); if (up || solo) nm.style.bottom = ft_ + 6 + 'px';
-    if (up) { const top = hd + (tight ? 52 : 84), h = Math.max(60, Math.min(H - top - ft_ - 70, (W - 36) * 16 / 9, 1440 / 2)), w = h * 9 / 16; F = [(W - w) / 2, top, w, h]; L0 = [W / 2, hd + (tight ? 22 : 40)]; const n = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); NR = [W * .2, n.top - pr.top + 16, W * .6, n.height - 32]; }
+    // Upright screens: the projector sits at the foot of the room and throws its light up through the words to the film
+    if (up) { const top = hd + 10, n = nm.getBoundingClientRect(), pr = pin.getBoundingClientRect(), h = Math.max(60, Math.min(n.top - pr.top - top - 8, (W - 28) * 16 / 9, 1440 / 2)), w = h * 9 / 16; F = [(W - w) / 2, top, w, h]; L0 = [W / 2, H - 17]; NR = [0, n.top - pr.top + 6, W, H - (n.top - pr.top) - 46]; }
     else { const top = hd + 34, room = Math.max(80, H - top - ft_ - (solo ? 84 : 30)), w = Math.min(W * .75, room * 16 / 9, 1440 / (devicePixelRatio > 1.5 ? 1.5 : 1)), h = w * 9 / 16, p = parseFloat(getComputedStyle(foot).paddingLeft); F = [W - p - w, top + Math.max(0, (room - h) * .5), w, h]; const nb = pin.querySelector('.hznames').getBoundingClientRect(), pr = pin.getBoundingClientRect(); lim = { x: nb.right - pr.left + 14, y: nb.top - pr.top - 10 }; NR = [nb.left - pr.left, nb.top - pr.top, nb.width * .7, nb.height]; L0 = [Math.max(p + 40, F[0] * .3), F[1] + h * .05]; }
     L = null; [[open, 0], [fb, 0]].forEach(([e]) => Object.assign(e.style, { left: F[0] + 'px', top: F[1] + 'px', width: F[2] + 'px', height: F[3] + 'px' }));
     q = Math.min(devicePixelRatio || 1, 1.5); cv.width = W * q; cv.height = H * q; bw = Math.round(cv.width / [2, 2.6, 3.4][ql] / (q > 1 ? 1.3 : 1)); bh = Math.round(bw * cv.height / cv.width);
@@ -115,7 +117,7 @@
     const live = e => { if (e.v && e.v.readyState >= 2 && (!e.v.paused || !e.live) && e.v.currentTime !== e.at) { e.at = e.v.currentTime; put(e, e.v); e.live = true; } };
     live(A); if (f > .001) live(B);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tx); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tx);
-    const go = (P, w, h) => { gl.viewport(0, 0, w, h); gl.useProgram(P.p); const u = P.u; gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform4f(u.F, ...F); gl.uniform2f(u.L, ...L); gl.uniform2f(u.res, W, H); gl.uniform2f(u.cur, ...(mouse || [0, 0])); gl.uniform1f(u.px, w / W); gl.uniform1f(u.f, f); gl.uniform1f(u.on, on); gl.uniform1f(u.time, now / 1000 % 1000); gl.uniform1f(u.touch, touch); gl.uniform1i(u.ns, [72, 48, 30][ql]); if (u.amp) gl.uniform1f(u.amp, 1); if (u.s) gl.uniform1i(u.s, 2); if (u.vel) gl.uniform1f(u.vel, vel); if (u.bar) { gl.uniform1f(u.bar, hdH); gl.uniform4f(u.N, ...NR); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const go = (P, w, h) => { gl.viewport(0, 0, w, h); gl.useProgram(P.p); const u = P.u; gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1); gl.uniform4f(u.F, ...F); gl.uniform2f(u.L, ...L); gl.uniform2f(u.res, W, H); gl.uniform2f(u.cur, ...(mouse || [0, 0])); gl.uniform1f(u.px, w / W); gl.uniform1f(u.f, f); gl.uniform1f(u.on, on); gl.uniform1f(u.time, now / 1000 % 1000); gl.uniform1f(u.touch, touch); gl.uniform1i(u.ns, [72, 48, 30][ql]); if (u.amp) gl.uniform1f(u.amp, 1); if (u.s) gl.uniform1i(u.s, 2); if (u.vel) gl.uniform1f(u.vel, vel); if (u.bar) { gl.uniform1f(u.bar, hdH); gl.uniform4f(u.N, ...NR); gl.uniform1f(u.nk, up ? -NK : .72); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); go(PB, bw, bh); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, ft); go(PM, cv.width, cv.height);
     return lead;
   };
