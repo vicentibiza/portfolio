@@ -121,6 +121,10 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .fr { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #1d1814; margin-bottom: 11px; }
 .card h2 { font-weight: 560; line-height: 1.35; }
 .card p { color: var(--soft); line-height: 1.35; }
+/* The work that leads the page: twice as wide, its title beside it */
+.card.top { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(14px, 1.8vw, 28px); align-items: end; }
+.card.top .fr { margin: 0; }
+.card.top h2 { font-size: clamp(21px, 1.75vw, 28px); letter-spacing: -.008em; margin-bottom: 4px; }
 @media (hover: hover) { .cards:has(.card:hover) .card:not(:hover) .med { opacity: .42; } .card:hover .med { transform: scale(1.03); } }
 .sig { background: #fff; padding: 28px; margin: 24px 0; max-width: 640px; overflow-x: auto; }
 
@@ -132,6 +136,7 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .ht { position: absolute; inset: auto 0 0; padding: 120px var(--p) 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; background: linear-gradient(transparent, rgba(14, 10, 7, .74)); line-height: 1.35; }
 .ht > div:first-child { padding-bottom: 9px; }
 .ht h1 { font-weight: 560; }
+.bt .ht h1 { font-size: clamp(30px, 3.1vw, 50px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 6px; }
 .ht p { color: #d5cabb; }
 .ht .lk { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: rgba(255, 255, 255, .5); }
 .ht .lk:hover { text-decoration-color: #fff; }
@@ -219,6 +224,7 @@ dialog > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 dialog > p { padding: 12px var(--p); text-align: center; color: var(--soft); min-height: 48px; }
 .scr { display: grid; place-items: center; min-height: 0; padding: 0 var(--p) var(--p); container-type: size; grid-row: 2 / 4; }
 .scr > * { width: min(100cqw, 100cqh * var(--r), var(--mw, 9999px)); height: auto; aspect-ratio: var(--r); background: #000; }
+video::cue { font-family: Hanken, system-ui, sans-serif; background: rgba(20, 17, 14, .72); color: #fff; }
 @keyframes fade { from { opacity: 0; } }
 
 @supports (animation-timeline: view()) {
@@ -277,11 +283,15 @@ dialog > p { padding: 12px var(--p); text-align: center; color: var(--soft); min
   .ht { flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 8px; }
   .ht > div:first-child { padding-bottom: 0; }
   .ht .go { margin: 12px 0 8px; }
+  .sh .ht { background: linear-gradient(transparent, rgba(14, 10, 7, .97) 90px); }
+  .card.top { display: block; }
+  .card.top .fr { margin: 0 calc(-1 * var(--p)) 11px; }
   .facts, .tools { grid-template-columns: 7em minmax(0, 1fr); }
   .tools dd { margin-bottom: 6px; }
   .nxt { height: 56svh; margin-inline: 0; }
   .res dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 }
+@media (max-width: 359px) { .bar { padding: 0 10px; gap: 8px; } .bar > * { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before { animation: none !important; transition-duration: .01ms !important; }

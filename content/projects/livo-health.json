@@ -3,7 +3,7 @@
   "order": 2,
   "featured": true,
   "title": "The People Behind Care",
-  "subtitle": "Social-first storytelling, brand campaigns and multidisciplinary creative production for a growing health-tech startup.",
+  "subtitle": "Social content, B2B video, ads and a brand film for a startup that connects healthcare workers with jobs.",
   "did": "Everything audiovisual in the company: social content end to end, product and testimonial videos for B2B, Meta ads, and the visuals for in-app and newsletter campaigns. I also commissioned the brand film and supervised the studio that produced it.",
   "brand": "Livo",
   "sector": "Healthcare tech",
@@ -44,19 +44,19 @@
       "label": "publications"
     }
   ],
-  "resultsNote": "Instagram and TikTok, January 2025 to January 2026, from Metricool. Driven mainly by organic content: three carousels came close to one million views each.",
+  "resultsNote": "Instagram and TikTok, January 2025 to January 2026, from Metricool. I joined in February 2025. Driven mainly by organic content: three carousels came close to one million views each.",
   "sections": [
     {
       "heading": "Challenge",
       "body": [
-        "Livo connects healthcare professionals with jobs and healthcare organisations. It needed a recognisable, engaging presence among healthcare workers that went beyond job listings and product messaging, while covering the everyday marketing needs of a fast-growing company."
+        "Livo connects healthcare professionals with jobs and healthcare organisations. Its channels had to be about more than job listings and product messages, and a fast-growing company still needed its everyday marketing covered."
       ]
     },
     {
       "heading": "Approach",
       "body": [
-        "I built an iterative content workflow grounded in audience research, creative experimentation and performance analysis: editorial calendars, planning, production, publishing and community management.",
-        "Formats were tested continuously and the creative approach refined with the data. I worked across departments and brought in external creative specialists when the team needed extra capacity or specific skills, balancing hands-on execution with resource management."
+        "I ran social content from start to finish: audience research, editorial calendar, production, editing, publishing and community management. I kept testing formats, read the figures and adjusted.",
+        "I worked across departments, and brought in outside specialists when the team needed more hands or a specific skill."
       ]
     },
     {
@@ -167,7 +167,7 @@
   "side": true,
   "clipsFirst": true,
   "clipsTitle": "Filmed for Livo",
-  "clipsIntro": "A client testimonial for LinkedIn, and street interviews and quizzes for Instagram and TikTok. I filmed and edited them. In Spanish.",
+  "clipsIntro": "A client testimonial for LinkedIn, and street interviews and quizzes for Instagram and TikTok. I filmed and edited them. In Spanish, with English subtitles.",
   "clips": [
     {
       "type": "mp4",
@@ -175,27 +175,33 @@
       "poster": "media/livo/testimonial.webp",
       "wide": true,
       "caption": "B2B testimonial: Marisa Carretero, head of nursing professional development at Badalona Serveis Assistencials, on using Livo",
-      "max": 960
+      "max": 960,
+      "subs": "media/livo/testimonial.en.vtt"
     },
     {
       "type": "mp4",
       "src": "media/livo/retired-nurse.mp4",
       "poster": "media/livo/retired-nurse.webp",
       "caption": "A retired nurse has a message for the new ones",
-      "max": 440
+      "max": 440,
+      "subs": "media/livo/retired-nurse.en.vtt"
     },
     {
       "type": "mp4",
       "src": "media/livo/ibuprofen.mp4",
       "poster": "media/livo/ibuprofen.webp",
-      "caption": "Ibuprofen or paracetamol? 138K views on TikTok"
+      "caption": "Ibuprofen or paracetamol? 138K views on TikTok",
+      "subs": "media/livo/ibuprofen.en.vtt"
     },
     {
       "type": "mp4",
       "src": "media/livo/needle-quiz.mp4",
       "poster": "media/livo/needle-quiz.webp",
       "caption": "Needle quiz with nursing students. 56K views on TikTok",
-      "max": 400
+      "max": 400,
+      "subs": "media/livo/needle-quiz.en.vtt"
     }
-  ]
+  ],
+  "bigTitle": true,
+  "lead": true
 }

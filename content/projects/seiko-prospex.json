@@ -3,7 +3,7 @@
   "order": 4,
   "featured": true,
   "title": "Beneath The Surface",
-  "subtitle": "An independent AI-generated spec film about time, human purpose and ocean conservation.",
+  "subtitle": "A spec film made with AI: a diver, his watch and a coral reef.",
   "did": "I developed the concept, the references and the shot-by-shot sequence, generated the film with AI and finished it in post.",
   "brand": "Seiko",
   "sector": "Watches & luxury goods",
@@ -32,20 +32,20 @@
     {
       "heading": "Challenge",
       "body": [
-        "Make a dive watch essential to the story instead of relying on conventional product close-ups. A self-initiated brief built around exploration, precision and environmental responsibility."
+        "I set the brief myself: make a film where the dive watch is part of the story."
       ]
     },
     {
       "heading": "Concept",
       "body": [
-        "A diver reaches a remote coastline, checks his watch and enters the ocean. Underwater he explores a coral reef and performs a symbolic act of care before returning to the surface. The watch is the visual thread: time matters most when it's given a purpose."
+        "A diver reaches a remote coastline, checks his watch and enters the ocean. Underwater he explores a coral reef and performs a symbolic act of care before returning to the surface. The watch ties the scenes together."
       ]
     },
     {
       "heading": "Process",
       "body": [
-        "Raw volcanic textures against luminous blues and organic underwater detail. Naturalistic light, restrained camera movement and deliberate pacing, with product moments built into the character's actions. The film moves from anticipation to a quieter, contemplative ending.",
-        "I developed the concept, references and shot-by-shot sequence before editing. Tools: Nano Banana Pro for reference development, Higgsfield and Seedance for video generation, then traditional post. The hardest part was continuity across the diver, the watch, the coastline and the underwater world."
+        "Volcanic rock above the water, bright blues and coral below. Natural light, little camera movement and a slow pace. The watch is shown through what the diver does, and the film ends more quietly than it begins.",
+        "I developed the concept, references and shot-by-shot sequence before editing. Tools: Higgsfield for video generation, then traditional post. The hardest part was continuity across the diver, the watch, the coastline and the underwater world."
       ]
     }
   ],
@@ -85,12 +85,30 @@
   "process": {
     "caption": "Reference sheets (top) for the diver, the watch and the reef, built before generation to hold continuity across every shot (bottom).",
     "images": [
-      "images/seiko-prospex/process-model-reference.webp",
-      "images/seiko-prospex/process-product-reference.webp",
-      "images/seiko-prospex/process-coralreef-reference.webp",
-      "images/seiko-prospex/process-model-result.webp",
-      "images/seiko-prospex/process-product-result.webp",
-      "images/seiko-prospex/process-coralreef-result.webp"
+      {
+        "src": "images/seiko-prospex/process-model-reference.webp",
+        "alt": "Reference sheet of the diver: full body from four sides and three close-ups"
+      },
+      {
+        "src": "images/seiko-prospex/process-product-reference.webp",
+        "alt": "Reference sheet of the watch: front, sides, back and three close-ups"
+      },
+      {
+        "src": "images/seiko-prospex/process-coralreef-reference.webp",
+        "alt": "Reference sheet of the reef: seven views of the coral"
+      },
+      {
+        "src": "images/seiko-prospex/process-model-result.webp",
+        "alt": "Final frame: the diver looks at the camera"
+      },
+      {
+        "src": "images/seiko-prospex/process-product-result.webp",
+        "alt": "Final frame: the watch on the diver’s wrist"
+      },
+      {
+        "src": "images/seiko-prospex/process-coralreef-result.webp",
+        "alt": "Final frame: the coral reef under the surface"
+      }
     ]
   },
   "loop": {
