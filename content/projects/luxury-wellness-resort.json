@@ -3,7 +3,7 @@
   "order": 5,
   "featured": true,
   "title": "The Art of Renewal",
-  "subtitle": "A recruitment challenge for a luxury wellness resort, turned into a complete GenAI campaign system in a ~48-hour production sprint.",
+  "subtitle": "A recruitment test for a luxury wellness resort: a narrative film and a vertical ad, made with AI in about 48 hours.",
   "did": "I developed the concept, built the characters and environments with AI and produced both films.",
   "from": "Selection test for a luxury wellness resort",
   "brand": "Luxury wellness resort",
@@ -39,22 +39,22 @@
       "heading": "Challenge",
       "body": [
         "The brief asked for a short vertical social ad for a new programme focused on emotional wellbeing and mood. AI wasn't part of the brief; I chose it as the production solution.",
-        "In about 48 hours I delivered the requested campaign plus a wider visual system: an extended narrative film and full character and environment development."
+        "In about 48 hours I delivered the vertical ad they asked for, plus a longer narrative film and the characters and places built for both."
       ]
     },
     {
       "heading": "Concept",
       "body": [
-        "The programme is framed as a transformation rather than a treatment, told through an aspirational, wellness-conscious couple close to the resort's audience.",
-        "The long film travels from everyday emotional friction to the retreat and a simple payoff. The short cut drops most of the setup and focuses on arrival, treatment, atmosphere and emotional change."
+        "The story follows a couple close to the resort's audience and how they change during their stay.",
+        "The long film starts with the friction of their everyday life and follows them to the retreat. The short one drops most of that and goes to the arrival, the treatments and the change in mood."
       ]
     },
     {
       "heading": "Process",
       "body": [
-        "The visual language is quiet luxury: slow rhythm, natural light, refined materials, generous compositions. Experiential rather than overtly promotional.",
-        "I treated it as world-building rather than generating isolated shots. I studied the resort's architecture, interiors, materials and light, then built consistent AI environments that could be seen from several angles and reused across scenes. Some spaces reconstruct real places; others are new locations designed in the same language.",
-        "Character continuity relied on anchor portraits, outfit-specific reference sheets and scene-by-scene application instead of regenerating each shot from scratch."
+        "Slow rhythm, natural light, refined materials and open compositions. The films show the experience and keep the selling low.",
+        "I built the places before the shots. I studied the resort's architecture, interiors, materials and light, then made AI environments that could be seen from several angles and reused across scenes. Some reconstruct real places; others are new, designed in the same style.",
+        "To keep each character the same from scene to scene, I worked from anchor portraits and one reference sheet per outfit."
       ]
     }
   ],

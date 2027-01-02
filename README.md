@@ -38,6 +38,8 @@ Campos útiles:
 - `spec: true`: el trabajo no fue un encargo; pone "Spec film for…" en la portada, en Work y en el caso.
 - `from`: texto que sustituye a la marca en la portada, Work y el caso, por ejemplo "Selection test for Base360".
 - `side: true`: en la portada se queda en el lateral; no pasa solo a ser el principal.
+- `lead: true`: el trabajo que manda en Work; sale primero y más grande. Solo en uno. No cambia la portada.
+- `shade: true`: oscurece más el pie de la imagen del caso en móvil, para vídeos con letras que pasan por detrás del título.
 - `did`: una frase con lo que hiciste tú; sale arriba, bajo la presentación.
 - `showFilms: true`: enseña los `videos` (mp4 con `poster`) en grande, debajo de la presentación.
 - `clips`: vídeos verticales; con `mp4` y `poster` se abren en grande al pulsarlos. `wide: true` en un clip es para uno horizontal. `max` limita el ancho en píxeles al abrirlo, para vídeos de poca resolución. `clipsFirst: true` los pone antes de las capturas. `subs` es el archivo de subtítulos en inglés (`media/…/nombre.en.vtt`); salen al abrir el vídeo. Se edita como texto: cada frase lleva su hora de entrada y salida. En los verticales, líneas de 30 letras como mucho, porque no se parten solas.
