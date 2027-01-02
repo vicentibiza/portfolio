@@ -121,6 +121,10 @@ figcaption { padding: 9px 0 16px; color: var(--soft); font-size: 15px; line-heig
 .fr { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #1d1814; margin-bottom: 11px; }
 .card h2 { font-weight: 560; line-height: 1.35; }
 .card p { color: var(--soft); line-height: 1.35; }
+/* The work that leads the page: twice as wide, its title beside it */
+.card.top { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(14px, 1.8vw, 28px); align-items: end; }
+.card.top .fr { margin: 0; }
+.card.top h2 { font-size: clamp(21px, 1.75vw, 28px); letter-spacing: -.008em; margin-bottom: 4px; }
 @media (hover: hover) { .cards:has(.card:hover) .card:not(:hover) .med { opacity: .42; } .card:hover .med { transform: scale(1.03); } }
 .sig { background: #fff; padding: 28px; margin: 24px 0; max-width: 640px; overflow-x: auto; }
 
@@ -279,6 +283,9 @@ video::cue { font-family: Hanken, system-ui, sans-serif; background: rgba(20, 17
   .ht { flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 8px; }
   .ht > div:first-child { padding-bottom: 0; }
   .ht .go { margin: 12px 0 8px; }
+  .sh .ht { background: linear-gradient(transparent, rgba(14, 10, 7, .97) 90px); }
+  .card.top { display: block; }
+  .card.top .fr { margin: 0 calc(-1 * var(--p)) 11px; }
   .facts, .tools { grid-template-columns: 7em minmax(0, 1fr); }
   .tools dd { margin-bottom: 6px; }
   .nxt { height: 56svh; margin-inline: 0; }

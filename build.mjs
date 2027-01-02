@@ -211,11 +211,12 @@ ${tiles}
 
 function workIndex() {
   const L = makeLink(1);
-  const list = [...projects, { ...photoTile, tags: ["photo"] }];
+  // lead: el trabajo que manda en Work sale primero y más grande
+  const list = [...projects.filter((p) => p.lead), ...projects.filter((p) => !p.lead), { ...photoTile, tags: ["photo"] }];
   const used = [...new Set(list.flatMap((p) => p.tags || []))];
   const body = `<section class="head"><h1>Work</h1><div class="filters" role="group" aria-label="Filter work" hidden><button aria-pressed="true" data-f="all">All</button>${used.map((t) => `<button aria-pressed="false" data-f="${esc(t)}">${esc(TAGS[t] || t)}</button>`).join("")}</div></section>
 <div class="cards">${list
-    .map((p) => `<a class="card" data-id="${p.slug}" data-tags="${esc((p.tags || []).join(" "))}" href="${L(p.slug === "photography" ? "photography/" : `work/${p.slug}/`)}"><div class="fr">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 100vw, 50vw", lazy: true, still: true, wide: true })}</div><h2>${esc(p.title)}</h2><p>${esc(p.role ? credit(p) : p.brand)}</p></a>`)
+    .map((p) => `<a class="card${p.lead ? " top" : ""}" data-id="${p.slug}" data-tags="${esc((p.tags || []).join(" "))}" href="${L(p.slug === "photography" ? "photography/" : `work/${p.slug}/`)}"><div class="fr">${media(p, L, { sizes: "(max-aspect-ratio:1/1) 100vw, 50vw", lazy: true, still: true, wide: true })}</div><div><h2>${esc(p.title)}</h2><p>${esc(p.role ? credit(p) : p.brand)}</p></div></a>`)
     .join("")}</div>`;
   return layout({ depth: 1, title: "Work", description: "Brand films, campaigns, social content and generative AI productions.", body, active: "work", canonical: "work/" });
 }
@@ -273,7 +274,7 @@ ${p.disclaimer ? `<p class="soft note">${esc(p.disclaimer)}</p>` : ""}
 ${next.slug !== p.slug ? `<a class="nxt" data-id="${next.slug}" href="${L(`work/${next.slug}/`)}">${media({ ...next, stills: next.stills?.slice(0, 1) }, L, { lazy: true })}<span class="cap"><span><b>${esc(next.title)}</b><i>${esc(credit(next))}</i></span></span></a>` : ""}`;
   const og = `images/og/${p.slug}.jpg`;
   const jsonld = { "@context": "https://schema.org", "@type": "CreativeWork", name: p.title, description: p.subtitle, url: `${BASE}/work/${p.slug}/`, image: `${BASE}/${exists(og) ? og : p.cover}`, creator: { "@type": "Person", name: site.name, url: BASE + "/" } };
-  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, close: true, cls: p.bigTitle ? "case bt" : "case", jsonld });
+  return layout({ depth: 2, title: p.title, description: p.subtitle, image: exists(og) ? og : p.cover, body, canonical: `work/${p.slug}/`, close: true, cls: `case${p.bigTitle ? " bt" : ""}${p.shade ? " sh" : ""}`, jsonld });
 }
 
 function photographyPage() {

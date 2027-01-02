@@ -39,13 +39,13 @@
       "type": "mp4",
       "src": "media/base360/guests.mp4",
       "poster": "media/base360/guests.webp",
-      "caption": "01 · Guests"
+      "caption": "Guests"
     },
     {
       "type": "mp4",
       "src": "media/base360/claude.mp4",
       "poster": "media/base360/claude.webp",
-      "caption": "06 · Claude"
+      "caption": "Claude"
     }
   ],
   "results": [
@@ -131,15 +131,15 @@
     },
     {
       "src": "images/base360/frame-04.webp",
-      "caption": "03 · Cleaning"
+      "caption": "Cleaning"
     },
     {
       "src": "images/base360/frame-06.webp",
-      "caption": "05 · Finance"
+      "caption": "Finance"
     },
     {
       "src": "images/base360/frame-07.webp",
-      "caption": "06 · Claude"
+      "caption": "Claude"
     }
   ],
   "credits": [
@@ -166,5 +166,6 @@
     },
     "focus": "0%"
   },
-  "clipsFirst": true
+  "clipsFirst": true,
+  "shade": true
 }

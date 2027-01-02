@@ -202,5 +202,6 @@
       "subs": "media/livo/needle-quiz.en.vtt"
     }
   ],
-  "bigTitle": true
+  "bigTitle": true,
+  "lead": true
 }
