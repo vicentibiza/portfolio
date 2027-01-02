@@ -9,7 +9,7 @@ import bpy, bmesh, math, sys, json, os
 from mathutils import Vector, Matrix
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
-OUT = sys.argv[2] if len(sys.argv) > 2 else '/home/user/cine/out'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'renders'
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------------------------------------------------------- 1. The room, measured
